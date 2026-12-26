@@ -38,7 +38,10 @@
         <p class="text-base">
           <span class="font-semibold text-ink-muted">{{ t("web.translate.nativeMeaning") }}:</span> {{ word.meaning }}
         </p>
-        <ExampleList :examples="[{ context: '', ...word.example }]" />
+        <div class="space-y-1 border-l-2 border-line pl-3 text-base">
+          <p class="font-medium" :lang="word.lang">{{ word.example.target }}</p>
+          <TranslationLines class="text-ink-muted" :lines="examples" />
+        </div>
         <p v-if="notice" role="alert" class="rounded-2xl bg-warning-soft px-4 py-3 text-sm text-warning-fg">{{ t(notice) }}</p>
       </div>
       <template #footer>
@@ -55,13 +58,12 @@
 
 <script setup lang="ts">
 import { BookmarkPlus, Trash2 } from "lucide-vue-next";
-import { onMounted } from "vue";
+import { computed, onMounted } from "vue";
 import { createWordOfDay } from "../client/word-of-day";
 import { t } from "../vue/i18n";
 import { showPlansFor } from "../vue/paid-features";
 import { fieldsOf, useScreen } from "../vue/use-screen";
 import BottomSheet from "./BottomSheet.vue";
-import ExampleList from "./ExampleList.vue";
 import LangBadge from "./LangBadge.vue";
 import LangFlag from "./LangFlag.vue";
 import SpeakButton from "./SpeakButton.vue";
@@ -70,5 +72,6 @@ import WordHeadline from "./word/WordHeadline.vue";
 
 const day = useScreen(createWordOfDay);
 const { word, open, saved, pending, notice } = fieldsOf(day);
+const examples = computed(() => word.value?.translations.map(({ lang, example }) => ({ lang, text: example })) ?? []);
 onMounted(day.load);
 </script>

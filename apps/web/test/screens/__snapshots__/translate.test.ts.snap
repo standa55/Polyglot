@@ -2604,6 +2604,7 @@ focus web.translate.placeholder
 + web.translate.nativeMeaning: разноцветная дуга на небе после дождя
 + Nach dem Regen sahen wir einen Regenbogen.
 + После дождя мы увидели радугу.
++ We saw a rainbow after the rain.
 + button "web.translate.save"
 focus web.dictionary.close
 

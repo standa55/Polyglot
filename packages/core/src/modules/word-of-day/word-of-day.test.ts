@@ -10,6 +10,7 @@
  * 7. A shown word rests for 30 days. When the level has no other new word, the next level up fills in; when every
  *    level is used up, the goal level starts over instead of showing nothing.
  * 8. A word is named by id only in a language the learner studies.
+ * 9. The example comes in every language the word is translated into, not only in the native one.
  */
 import { describe, expect, it } from "vitest";
 import type { ShownDailyWord } from "../../ports/word-of-day.repository.js";
@@ -139,5 +140,16 @@ describe("wordOfDay", () => {
     });
     expect(await findWordOfDay(learner(), 1, 1, "en")).toBeNull();
     expect(await findWordOfDay(learner(), 1, 99_999, "de")).toBeNull();
+  });
+
+  it("gives the example in every language of the learner", async () => {
+    const word = await findWordOfDay(learner({ learningLangs: ["de", "en", "cs"] }), 1, 1, "de");
+    const examples = TABLE[0]?.examples;
+    expect(word?.example).toEqual({ target: examples?.de, native: examples?.ru });
+    expect(word?.translations.map(({ lang, example }) => [lang, example])).toEqual([
+      ["ru", examples?.ru],
+      ["en", examples?.en],
+      ["cs", examples?.cs],
+    ]);
   });
 });
