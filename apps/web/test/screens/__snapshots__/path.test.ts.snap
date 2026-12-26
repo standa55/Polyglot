@@ -67,6 +67,9 @@ button "web.dictionary.more" [expanded=false]
 button "web.climb.invite"
 link "web.path.history.title" [/path/history/]
 button "web.path.settings"
+button "web.path.change"
+button "web.path.topics.mine"
+button "web.path.reminders"
 
 == wait 500 ms
 "
@@ -147,6 +150,9 @@ button "web.common.retry"
 + button "web.climb.invite"
 + link "web.path.history.title" [/path/history/]
 + button "web.path.settings"
++ button "web.path.change"
++ button "web.path.topics.mine"
++ button "web.path.reminders"
 focus lost
 "
 `;
@@ -231,6 +237,9 @@ button "web.dictionary.more" [expanded=false]
 button "web.climb.invite"
 link "web.path.history.title" [/path/history/]
 button "web.path.settings"
+button "web.path.change"
+button "web.path.topics.mine"
+button "web.path.reminders"
 "
 `;
 
@@ -352,6 +361,9 @@ button "web.dictionary.more" [expanded=false]
 button "web.climb.invite"
 link "web.path.history.title" [/path/history/]
 button "web.path.settings"
+button "web.path.change"
+button "web.path.topics.mine"
+button "web.path.reminders"
 
 == press web.climb.join: Brave Crab
 > PUT /path/together/2 {"yes":true}
@@ -472,6 +484,9 @@ link "Clear up a cultural misunderstanding" [/path/?lang=en&skill=B2.4.5]
 link "Give a short talk and take questions" [/path/?lang=en&skill=B2.4.6]
 link "web.path.history.title" [/path/history/]
 button "web.path.settings"
+button "web.path.change"
+button "web.path.topics.mine"
+button "web.path.reminders"
 "
 `;
 
@@ -532,6 +547,9 @@ web.climb.text
 button "web.climb.invite"
 link "web.path.history.title" [/path/history/]
 button "web.path.settings"
+button "web.path.change"
+button "web.path.topics.mine"
+button "web.path.reminders"
 
 == press web.climb.title
 
@@ -615,6 +633,9 @@ button "web.dictionary.more" [expanded=false]
 button "web.climb.invite"
 link "web.path.history.title" [/path/history/]
 button "web.path.settings"
+button "web.path.change"
+button "web.path.topics.mine"
+button "web.path.reminders"
 
 == press web.friends.decline: Brave Crab
 > PUT /path/together/2 {"yes":false}
@@ -692,6 +713,9 @@ button "web.dictionary.more" [expanded=false]
 button "web.climb.invite"
 link "web.path.history.title" [/path/history/]
 button "web.path.settings"
+button "web.path.change"
+button "web.path.topics.mine"
+button "web.path.reminders"
 
 == press web.path.level.change
 + dialog ""
@@ -776,6 +800,9 @@ focus web.dictionary.close
 - button "web.climb.invite"
 - link "web.path.history.title" [/path/history/]
 - button "web.path.settings"
+- button "web.path.change"
+- button "web.path.topics.mine"
+- button "web.path.reminders"
 - dialog ""
 - ## web.path.change
 - button "web.dictionary.close"
@@ -903,6 +930,9 @@ focus web.short.howLong
 + button "web.climb.invite"
 + link "web.path.history.title" [/path/history/]
 + button "web.path.settings"
++ button "web.path.changeShort"
++ button "web.path.topics.mine"
++ button "web.path.reminders"
 focus web.short.day(day=1, days=14)
 
 == wait 500 ms
@@ -1061,6 +1091,9 @@ button "web.dictionary.more" [expanded=false]
 button "web.climb.invite"
 link "web.path.history.title" [/path/history/]
 button "web.path.settings"
+button "web.path.change"
+button "web.path.topics.mine"
+button "web.path.reminders"
 "
 `;
 
@@ -1426,6 +1459,9 @@ focus lost
 + link "Give a short talk and take questions" [/path/?lang=en&skill=B2.4.6]
 + link "web.path.history.title" [/path/history/]
 + button "web.path.settings"
++ button "web.path.changeShort"
++ button "web.path.topics.mine"
++ button "web.path.reminders"
 focus web.short.day(day=1, days=7)
 "
 `;
@@ -1729,6 +1765,9 @@ focus web.path.topics.title
 + button "web.climb.invite"
 + link "web.path.history.title" [/path/history/]
 + button "web.path.settings"
++ button "web.path.change"
++ button "web.path.topics.mine"
++ button "web.path.reminders"
 focus web.path.today
 "
 `;
@@ -2805,6 +2844,9 @@ button "web.dictionary.more" [expanded=false]
 button "web.climb.invite"
 link "web.path.history.title" [/path/history/]
 button "web.path.settings"
+button "web.path.change"
+button "web.path.topics.mine"
+button "web.path.reminders"
 "
 `;
 
@@ -2874,6 +2916,9 @@ button "web.dictionary.more" [expanded=false]
 button "web.climb.invite"
 link "web.path.history.title" [/path/history/]
 button "web.path.settings"
+button "web.path.change"
+button "web.path.topics.mine"
+button "web.path.reminders"
 "
 `;
 
@@ -2943,6 +2988,9 @@ button "web.dictionary.more" [expanded=false]
 button "web.climb.invite"
 link "web.path.history.title" [/path/history/]
 button "web.path.settings"
+button "web.path.change"
+button "web.path.topics.mine"
+button "web.path.reminders"
 "
 `;
 
@@ -3012,6 +3060,9 @@ button "web.dictionary.more" [expanded=false]
 button "web.climb.invite"
 link "web.path.history.title" [/path/history/]
 button "web.path.settings"
+button "web.path.change"
+button "web.path.topics.mine"
+button "web.path.reminders"
 
 == press web.path.advice.pace(n=10)
 > PUT /path {"lang":"en","minutes":10}
@@ -3105,22 +3156,11 @@ focus web.dictionary.close
 focus web.path.level.change
 
 == press web.path.settings
-+ dialog ""
-+ ## web.path.settings
-+ button "web.dictionary.close"
-+ button "web.path.change"
-+ button "web.path.topics.mine"
-+ button "web.path.reminders"
-+ button "web.dictionary.close"
-focus web.dictionary.close
 
 == press web.path.topics.mine
-- ## web.path.settings
-- button "web.dictionary.close"
-- button "web.path.change"
-- button "web.path.topics.mine"
-- button "web.path.reminders"
++ dialog ""
 + ## web.path.topics.mine
++ button "web.dictionary.close"
 + web.path.topics.text
 + button "web.path.topic.everyday" [pressed=false]
 + button "web.path.topic.work" [pressed=false]
@@ -3153,8 +3193,9 @@ focus web.dictionary.close
 
 == press web.common.done
 > PUT /path/topics {"topics":["travel","Pottery"]}
+- dialog ""
 - ## web.path.topics.mine
-+ ## web.path.settings
+- button "web.dictionary.close"
 - web.path.topics.text
 - button "web.path.topic.everyday" [pressed=false]
 - button "web.path.topic.work" [pressed=false]
@@ -3172,19 +3213,12 @@ focus web.dictionary.close
 - input "web.path.topics.own" [value="Pottery"]
 - button "web.friends.add"
 - button "web.common.done"
-+ button "web.path.change"
-+ button "web.path.topics.mine"
-+ button "web.path.reminders"
-+ button "web.dictionary.close"
 focus web.path.topics.mine
 
 == press web.path.reminders
-- ## web.path.settings
-- button "web.dictionary.close"
-- button "web.path.change"
-- button "web.path.topics.mine"
-- button "web.path.reminders"
++ dialog ""
 + ## web.path.reminders
++ button "web.dictionary.close"
 + web.path.remindersHint
 + switch "web.notif.enabled" [checked]
 + web.notif.enabled
@@ -3200,8 +3234,9 @@ focus web.path.topics.mine
 focus web.dictionary.close
 
 == press web.common.done
+- dialog ""
 - ## web.path.reminders
-+ ## web.path.settings
+- button "web.dictionary.close"
 - web.path.remindersHint
 - switch "web.notif.enabled" [checked]
 - web.notif.enabled
@@ -3214,21 +3249,7 @@ focus web.dictionary.close
 - combobox "Europe/Prague" [expanded=false]
 - button "web.notif.useMyZone(zone=UTC)"
 - button "web.common.done"
-+ button "web.path.change"
-+ button "web.path.topics.mine"
-+ button "web.path.reminders"
-+ button "web.dictionary.close"
 focus web.path.reminders
-
-== press web.dictionary.close
-- dialog ""
-- ## web.path.settings
-- button "web.dictionary.close"
-- button "web.path.change"
-- button "web.path.topics.mine"
-- button "web.path.reminders"
-- button "web.dictionary.close"
-focus web.path.settings
 
 == press Deutsch
 - button "English" [pressed=true]
@@ -3288,6 +3309,9 @@ focus web.path.settings
 - button "web.climb.invite"
 - link "web.path.history.title" [/path/history/]
 - button "web.path.settings"
+- button "web.path.change"
+- button "web.path.topics.mine"
+- button "web.path.reminders"
 + button "English" [pressed=false]
 + button "Deutsch" [pressed=true]
 + link "web.path.choice.title" [/path/]
@@ -3359,24 +3383,14 @@ focus web.path.settings
 + button "web.climb.invite"
 + link "web.path.history.title" [/path/history/]
 + button "web.path.settings"
-
-== press web.path.settings
-+ dialog ""
-+ ## web.path.settings
-+ button "web.dictionary.close"
 + button "web.path.change"
 + button "web.path.topics.mine"
 + button "web.path.reminders"
-+ button "web.dictionary.close"
-focus web.dictionary.close
 
 == press web.path.change
-- ## web.path.settings
-- button "web.dictionary.close"
-- button "web.path.change"
-- button "web.path.topics.mine"
-- button "web.path.reminders"
++ dialog ""
 + ## web.path.change
++ button "web.dictionary.close"
 + web.path.level.mine
 + combobox "B1 · web.level.B1" [expanded=false]
 + web.path.level.mineHint
@@ -3458,6 +3472,9 @@ focus web.dictionary.close
 - button "web.climb.invite"
 - link "web.path.history.title" [/path/history/]
 - button "web.path.settings"
+- button "web.path.change"
+- button "web.path.topics.mine"
+- button "web.path.reminders"
 - dialog ""
 - ## web.path.change
 - button "web.dictionary.close"
@@ -3558,6 +3575,9 @@ focus Gestern (web.path.level.gap) ich ins Kino gegangen.
 + button "web.climb.invite"
 + link "web.path.history.title" [/path/history/]
 + button "web.path.settings"
++ button "web.path.change"
++ button "web.path.topics.mine"
++ button "web.path.reminders"
 + web.common.error
 focus lost
 
@@ -3646,6 +3666,9 @@ focus web.dictionary.close
 - button "web.climb.invite"
 - link "web.path.history.title" [/path/history/]
 - button "web.path.settings"
+- button "web.path.change"
+- button "web.path.topics.mine"
+- button "web.path.reminders"
 - dialog ""
 - ## web.path.change
 - button "web.dictionary.close"
@@ -3744,6 +3767,9 @@ focus web.path.choice.title
 + button "web.climb.invite"
 + link "web.path.history.title" [/path/history/]
 + button "web.path.settings"
++ button "web.path.change"
++ button "web.path.topics.mine"
++ button "web.path.reminders"
 + web.common.error
 focus web.learn.hub.path.title web.common.error English Deutsch we
 "

@@ -106,10 +106,8 @@ it("shows the plan of the day and keeps what is changed in it", async () => {
   await screen.press("web.common.done");
   await screen.press("web.path.reminders");
   await screen.press("web.common.done");
-  await screen.press("web.dictionary.close");
   await screen.press("Deutsch");
   await screen.press("English");
-  await screen.press("web.path.settings");
   await screen.press("web.path.change");
   await screen.press("web.path.level.again");
   await screen.press("web.push.noticeClose");

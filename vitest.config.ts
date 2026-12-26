@@ -31,7 +31,14 @@ export default defineConfig({
         // The Vue plugin looks for one `vue` from the root, and only the site has it.
         root: "apps/web",
         css: { postcss: { plugins: [] } },
-        test: { ...shared, name: "screens", include: ["test/screens/**/*.test.ts"], environment: "happy-dom" },
+        test: {
+          ...shared,
+          name: "screens",
+          include: ["test/screens/**/*.test.ts"],
+          environment: "happy-dom",
+          // The first scenario of a file also compiles the whole site, which takes over 15 seconds beside the other tests.
+          testTimeout: 60_000,
+        },
       },
     ],
   },
