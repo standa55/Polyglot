@@ -4,7 +4,9 @@
  * 2. On the map, in the flat and in the week a press chooses one, and chooses another instead.
  * 3. At the stall one kind of each good is chosen; the answer is there once every good has its kind.
  * 4. What was found wrong is no answer.
+ * 5. Everything on a board has its picture in public/path.
  */
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { answerOf, pressed } from "./scene-game";
 import type { SceneGame } from "./types";
@@ -44,5 +46,21 @@ describe("the board", () => {
       ],
     };
     expect([play(stall, [0, 2]), play(stall, [0, 2, 4]), play(stall, [5, 0, 1, 2])]).toEqual([null, 0, 5]);
+  });
+
+  it("has its pictures", () => {
+    const numbered = (name: string, count: number) => Array.from({ length: count }, (_, index) => `${name}-${index}`);
+    const names = [
+      ...numbered("bag", 8),
+      ...numbered("room", 4),
+      ...numbered("good", 6),
+      "shelf",
+      "town",
+      "desk",
+      "plan-work",
+      "plan-sport",
+      "plan-family",
+    ];
+    expect(names.filter((name) => !existsSync(new URL(`../../public/path/${name}.webp`, import.meta.url)))).toEqual([]);
   });
 });
