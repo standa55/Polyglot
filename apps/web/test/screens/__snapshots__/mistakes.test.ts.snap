@@ -6,7 +6,7 @@ exports[`filters the list and brings more of it 1`] = `
 > GET /settings
 > GET /me
 > GET /mistakes
-> POST /practice/steps {"mode":"mistakes","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"mistakes","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -110,10 +110,10 @@ exports[`opens ready to practise, and says when it cannot 1`] = `
 > GET /settings
 > GET /me
 > GET /mistakes
-> POST /practice/steps {"mode":"mistakes","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"mistakes","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 > GET /mistakes/due
-> POST /practice/steps {"mode":"mistakes","step":"started","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"mistakes","step":"started","at":"2026-12-05T10:00:00Z"}
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
 # web.mistakes.title
@@ -131,7 +131,7 @@ exports[`opens ready to practise, and says when it cannot 2`] = `
 > GET /settings
 > GET /me
 > GET /mistakes
-> POST /practice/steps {"mode":"mistakes","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"mistakes","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 > GET /mistakes/due
 button "web.beta.labelweb.beta.help"
@@ -148,7 +148,7 @@ exports[`opens ready to practise, and says when it cannot 3`] = `
 > GET /settings
 > GET /me
 > GET /mistakes
-> POST /practice/steps {"mode":"mistakes","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"mistakes","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -165,7 +165,7 @@ exports[`opens ready to practise, and says when it cannot 4`] = `
 > GET /settings
 > GET /me
 > GET /mistakes
-> POST /practice/steps {"mode":"mistakes","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"mistakes","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -180,7 +180,7 @@ exports[`practises what is due, and reads the list again after an answer 1`] = `
 > GET /settings
 > GET /me
 > GET /mistakes
-> POST /practice/steps {"mode":"mistakes","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"mistakes","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -210,7 +210,7 @@ button "web.mistakes.more"
 
 == press web.mistakes.practice
 > GET /mistakes/due
-> POST /practice/steps {"mode":"mistakes","step":"started","at":"2026-12-05T10:00:00.100Z"}
+> POST /practice/steps {"mode":"mistakes","step":"started","at":"2026-12-05T10:00:00Z"}
 - web.mistakes.intro(count=3)
 - web.mistakes.due(count=3)
 - button "web.mistakes.practice"
@@ -272,7 +272,7 @@ focus lost
 
 == press web.mistakes.practice
 > GET /mistakes/due
-> POST /practice/steps {"mode":"mistakes","step":"started","at":"2026-12-05T10:00:00.300Z"}
+> POST /practice/steps {"mode":"mistakes","step":"started","at":"2026-12-05T10:00:00Z"}
 - web.mistakes.intro(count=3)
 - web.mistakes.due(count=3)
 - button "web.mistakes.practice"
@@ -349,7 +349,7 @@ focus web.mistakes.card.knew
 
 == press web.mistakes.card.didnt
 > POST /mistakes/2/answer {"knew":false}
-> POST /practice/steps {"mode":"mistakes","step":"finished","at":"2026-12-05T10:00:02.200Z"}
+> POST /practice/steps {"mode":"mistakes","step":"finished","at":"2026-12-05T10:00:02Z"}
 - Tense
 - ## web.mistakes.card.prompt
 - Ich web.mistakes.card.wrongParthabe gegangen.

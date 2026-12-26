@@ -65,9 +65,9 @@ focus web.explore.questionPlaceholder
 + button "web.explore.send"
 
 == press web.explore.send
-> POST /practice/steps {"mode":"mentor","step":"started","at":"2026-12-05T10:00:00.800Z"}
+> POST /practice/steps {"mode":"mentor","step":"started","at":"2026-12-05T10:00:00Z"}
 > POST /mentor/chat {"question":"Why der?","history":[]}
-> POST /practice/steps {"mode":"mentor","step":"finished","at":"2026-12-05T10:00:00.800Z"}
+> POST /practice/steps {"mode":"mentor","step":"finished","at":"2026-12-05T10:00:00Z"}
 > scrolls to web.explore.questionPlaceholder
 + Why der?
 + <p>Hello!</p>
@@ -665,9 +665,9 @@ focus web.learn.grammar.placeholder
 + button "web.learn.grammar"
 
 == press web.learn.grammar
-> POST /practice/steps {"mode":"grammar","step":"started","at":"2026-12-05T10:00:00.800Z"}
+> POST /practice/steps {"mode":"grammar","step":"started","at":"2026-12-05T10:00:00Z"}
 > POST /grammar-check {"text":"Ich habe gegangen"}
-> POST /practice/steps {"mode":"grammar","step":"finished","at":"2026-12-05T10:00:00.800Z"}
+> POST /practice/steps {"mode":"grammar","step":"finished","at":"2026-12-05T10:00:00Z"}
 + ## web.learn.grammar.issues
 + 1.
 + Hund
@@ -678,7 +678,7 @@ focus web.learn.grammar.placeholder
 + web.learn.grammar.corrected Der Hund schläft.
 
 == press web.learn.grammar
-> POST /practice/steps {"mode":"grammar","step":"started","at":"2026-12-05T10:00:00.900Z"}
+> POST /practice/steps {"mode":"grammar","step":"started","at":"2026-12-05T10:00:00Z"}
 > POST /grammar-check {"text":"Ich habe gegangen"}
 - ## web.learn.grammar.issues
 - 1.
@@ -692,33 +692,33 @@ focus web.learn.grammar.placeholder
 + web.learn.grammar.limit(limit=3)
 
 == press web.learn.grammar
-> POST /practice/steps {"mode":"grammar","step":"started","at":"2026-12-05T10:00:01.000Z"}
+> POST /practice/steps {"mode":"grammar","step":"started","at":"2026-12-05T10:00:01Z"}
 > POST /grammar-check {"text":"Ich habe gegangen"}
 - web.learn.grammar.limit(limit=3)
 + web.learn.grammar.notInPlan
 
 == press web.learn.grammar
-> POST /practice/steps {"mode":"grammar","step":"started","at":"2026-12-05T10:00:01.100Z"}
+> POST /practice/steps {"mode":"grammar","step":"started","at":"2026-12-05T10:00:01Z"}
 > POST /grammar-check {"text":"Ich habe gegangen"}
 - web.learn.grammar.notInPlan
 + web.limit.plan(time=in 14 hours)
 + link "web.limit.seePlans" [/plan/]
 
 == press web.learn.grammar
-> POST /practice/steps {"mode":"grammar","step":"started","at":"2026-12-05T10:00:01.200Z"}
+> POST /practice/steps {"mode":"grammar","step":"started","at":"2026-12-05T10:00:01Z"}
 > POST /grammar-check {"text":"Ich habe gegangen"}
 - web.limit.plan(time=in 14 hours)
 - link "web.limit.seePlans" [/plan/]
 + web.learn.grammar.tooLong(max=1000)
 
 == press web.learn.grammar
-> POST /practice/steps {"mode":"grammar","step":"started","at":"2026-12-05T10:00:01.300Z"}
+> POST /practice/steps {"mode":"grammar","step":"started","at":"2026-12-05T10:00:01Z"}
 > POST /grammar-check {"text":"Ich habe gegangen"}
 - web.learn.grammar.tooLong(max=1000)
 + web.learn.grammar.error
 
 == press web.learn.grammar
-> POST /practice/steps {"mode":"grammar","step":"started","at":"2026-12-05T10:00:01.400Z"}
+> POST /practice/steps {"mode":"grammar","step":"started","at":"2026-12-05T10:00:01Z"}
 > POST /grammar-check {"text":"Ich habe gegangen"}
 - alert ""
 - web.learn.grammar.error

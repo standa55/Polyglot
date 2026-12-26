@@ -6,10 +6,10 @@ exports[`brings one after another and steers away from those already shown 1`] =
 > GET /settings
 > GET /me
 > POST /expressions {"avoid":[]}
-> POST /practice/steps {"mode":"expressions","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"expressions","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
-> POST /practice/steps {"mode":"expressions","step":"started","at":"2026-12-05T10:00:00.000Z"}
-> POST /practice/steps {"mode":"expressions","step":"finished","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"expressions","step":"started","at":"2026-12-05T10:00:00Z"}
+> POST /practice/steps {"mode":"expressions","step":"finished","at":"2026-12-05T10:00:00Z"}
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
 # web.learn.expressions
@@ -26,9 +26,9 @@ link "web.learn.expr.save" [/translate/?q=Ausdruck%201]
 button "web.learn.expr.more"
 
 == press web.learn.expr.more
-> POST /practice/steps {"mode":"expressions","step":"started","at":"2026-12-05T10:00:00.100Z"}
+> POST /practice/steps {"mode":"expressions","step":"started","at":"2026-12-05T10:00:00Z"}
 > POST /expressions {"avoid":["Ausdruck 1"]}
-> POST /practice/steps {"mode":"expressions","step":"finished","at":"2026-12-05T10:00:00.100Z"}
+> POST /practice/steps {"mode":"expressions","step":"finished","at":"2026-12-05T10:00:00Z"}
 - button "web.audio.listenLabel(text=Ausdruck 1)" [busy=false]
 + button "web.audio.listenLabel(text=Ausdruck 2)" [busy=false]
 - ## Ausdruck 1
@@ -40,9 +40,9 @@ button "web.learn.expr.more"
 focus lost
 
 == press web.learn.expr.more
-> POST /practice/steps {"mode":"expressions","step":"started","at":"2026-12-05T10:00:00.200Z"}
+> POST /practice/steps {"mode":"expressions","step":"started","at":"2026-12-05T10:00:00Z"}
 > POST /expressions {"avoid":["Ausdruck 1","Ausdruck 2"]}
-> POST /practice/steps {"mode":"expressions","step":"finished","at":"2026-12-05T10:00:00.200Z"}
+> POST /practice/steps {"mode":"expressions","step":"finished","at":"2026-12-05T10:00:00Z"}
 - button "web.audio.listenLabel(text=Ausdruck 2)" [busy=false]
 + button "web.audio.listenLabel(text=Ausdruck 3)" [busy=false]
 - ## Ausdruck 2
@@ -53,9 +53,9 @@ focus lost
 focus lost
 
 == press web.learn.expr.more
-> POST /practice/steps {"mode":"expressions","step":"started","at":"2026-12-05T10:00:00.300Z"}
+> POST /practice/steps {"mode":"expressions","step":"started","at":"2026-12-05T10:00:00Z"}
 > POST /expressions {"avoid":["Ausdruck 1","Ausdruck 2","Ausdruck 3"]}
-> POST /practice/steps {"mode":"expressions","step":"finished","at":"2026-12-05T10:00:00.300Z"}
+> POST /practice/steps {"mode":"expressions","step":"finished","at":"2026-12-05T10:00:00Z"}
 - button "web.audio.listenLabel(text=Ausdruck 3)" [busy=false]
 - ## Ausdruck 3
 - собака
@@ -65,9 +65,9 @@ focus lost
 focus lost
 
 == press web.learn.expr.more
-> POST /practice/steps {"mode":"expressions","step":"started","at":"2026-12-05T10:00:00.400Z"}
+> POST /practice/steps {"mode":"expressions","step":"started","at":"2026-12-05T10:00:00Z"}
 > POST /expressions {"avoid":["Ausdruck 1","Ausdruck 2","Ausdruck 3","Ausdruck 4"]}
-> POST /practice/steps {"mode":"expressions","step":"finished","at":"2026-12-05T10:00:00.400Z"}
+> POST /practice/steps {"mode":"expressions","step":"finished","at":"2026-12-05T10:00:00Z"}
 + button "web.audio.listenLabel(text=Ausdruck 5)" [busy=false]
 - ## Ausdruck 4
 + ## Ausdruck 5
@@ -77,9 +77,9 @@ focus lost
 focus lost
 
 == press web.learn.expr.more
-> POST /practice/steps {"mode":"expressions","step":"started","at":"2026-12-05T10:00:00.500Z"}
+> POST /practice/steps {"mode":"expressions","step":"started","at":"2026-12-05T10:00:00Z"}
 > POST /expressions {"avoid":["Ausdruck 1","Ausdruck 2","Ausdruck 3","Ausdruck 4","Ausdruck 5"]}
-> POST /practice/steps {"mode":"expressions","step":"finished","at":"2026-12-05T10:00:00.500Z"}
+> POST /practice/steps {"mode":"expressions","step":"finished","at":"2026-12-05T10:00:00Z"}
 - button "web.audio.listenLabel(text=Ausdruck 5)" [busy=false]
 + button "web.audio.listenLabel(text=Ausdruck 6)" [busy=false]
 - ## Ausdruck 5
@@ -89,9 +89,9 @@ focus lost
 focus lost
 
 == press web.learn.expr.more
-> POST /practice/steps {"mode":"expressions","step":"started","at":"2026-12-05T10:00:00.600Z"}
+> POST /practice/steps {"mode":"expressions","step":"started","at":"2026-12-05T10:00:00Z"}
 > POST /expressions {"avoid":["Ausdruck 1","Ausdruck 2","Ausdruck 3","Ausdruck 4","Ausdruck 5","Ausdruck 6"]}
-> POST /practice/steps {"mode":"expressions","step":"finished","at":"2026-12-05T10:00:00.600Z"}
+> POST /practice/steps {"mode":"expressions","step":"finished","at":"2026-12-05T10:00:00Z"}
 - button "web.audio.listenLabel(text=Ausdruck 6)" [busy=false]
 + button "web.audio.listenLabel(text=Ausdruck 7)" [busy=false]
 - ## Ausdruck 6
@@ -101,9 +101,9 @@ focus lost
 focus lost
 
 == press web.learn.expr.more
-> POST /practice/steps {"mode":"expressions","step":"started","at":"2026-12-05T10:00:00.700Z"}
+> POST /practice/steps {"mode":"expressions","step":"started","at":"2026-12-05T10:00:00Z"}
 > POST /expressions {"avoid":["Ausdruck 1","Ausdruck 2","Ausdruck 3","Ausdruck 4","Ausdruck 5","Ausdruck 6","Ausdruck 7"]}
-> POST /practice/steps {"mode":"expressions","step":"finished","at":"2026-12-05T10:00:00.700Z"}
+> POST /practice/steps {"mode":"expressions","step":"finished","at":"2026-12-05T10:00:00Z"}
 - button "web.audio.listenLabel(text=Ausdruck 7)" [busy=false]
 + button "web.audio.listenLabel(text=Ausdruck 8)" [busy=false]
 - ## Ausdruck 7
@@ -113,9 +113,9 @@ focus lost
 focus lost
 
 == press web.learn.expr.more
-> POST /practice/steps {"mode":"expressions","step":"started","at":"2026-12-05T10:00:00.800Z"}
+> POST /practice/steps {"mode":"expressions","step":"started","at":"2026-12-05T10:00:00Z"}
 > POST /expressions {"avoid":["Ausdruck 1","Ausdruck 2","Ausdruck 3","Ausdruck 4","Ausdruck 5","Ausdruck 6","Ausdruck 7","Ausdruck 8"]}
-> POST /practice/steps {"mode":"expressions","step":"finished","at":"2026-12-05T10:00:00.800Z"}
+> POST /practice/steps {"mode":"expressions","step":"finished","at":"2026-12-05T10:00:00Z"}
 - button "web.audio.listenLabel(text=Ausdruck 8)" [busy=false]
 + button "web.audio.listenLabel(text=Ausdruck 9)" [busy=false]
 - ## Ausdruck 8
@@ -125,9 +125,9 @@ focus lost
 focus lost
 
 == press web.learn.expr.more
-> POST /practice/steps {"mode":"expressions","step":"started","at":"2026-12-05T10:00:00.900Z"}
+> POST /practice/steps {"mode":"expressions","step":"started","at":"2026-12-05T10:00:00Z"}
 > POST /expressions {"avoid":["Ausdruck 1","Ausdruck 2","Ausdruck 3","Ausdruck 4","Ausdruck 5","Ausdruck 6","Ausdruck 7","Ausdruck 8","Ausdruck 9"]}
-> POST /practice/steps {"mode":"expressions","step":"finished","at":"2026-12-05T10:00:00.900Z"}
+> POST /practice/steps {"mode":"expressions","step":"finished","at":"2026-12-05T10:00:00Z"}
 - button "web.audio.listenLabel(text=Ausdruck 9)" [busy=false]
 + button "web.audio.listenLabel(text=Ausdruck 10)" [busy=false]
 - ## Ausdruck 9
@@ -137,9 +137,9 @@ focus lost
 focus lost
 
 == press web.learn.expr.more
-> POST /practice/steps {"mode":"expressions","step":"started","at":"2026-12-05T10:00:01.000Z"}
+> POST /practice/steps {"mode":"expressions","step":"started","at":"2026-12-05T10:00:01Z"}
 > POST /expressions {"avoid":["Ausdruck 1","Ausdruck 2","Ausdruck 3","Ausdruck 4","Ausdruck 5","Ausdruck 6","Ausdruck 7","Ausdruck 8","Ausdruck 9","Ausdruck 10"]}
-> POST /practice/steps {"mode":"expressions","step":"finished","at":"2026-12-05T10:00:01.000Z"}
+> POST /practice/steps {"mode":"expressions","step":"finished","at":"2026-12-05T10:00:01Z"}
 - button "web.audio.listenLabel(text=Ausdruck 10)" [busy=false]
 + button "web.audio.listenLabel(text=Ausdruck 11)" [busy=false]
 - ## Ausdruck 10
@@ -149,9 +149,9 @@ focus lost
 focus lost
 
 == press web.learn.expr.more
-> POST /practice/steps {"mode":"expressions","step":"started","at":"2026-12-05T10:00:01.100Z"}
+> POST /practice/steps {"mode":"expressions","step":"started","at":"2026-12-05T10:00:01Z"}
 > POST /expressions {"avoid":["Ausdruck 2","Ausdruck 3","Ausdruck 4","Ausdruck 5","Ausdruck 6","Ausdruck 7","Ausdruck 8","Ausdruck 9","Ausdruck 10","Ausdruck 11"]}
-> POST /practice/steps {"mode":"expressions","step":"finished","at":"2026-12-05T10:00:01.100Z"}
+> POST /practice/steps {"mode":"expressions","step":"finished","at":"2026-12-05T10:00:01Z"}
 - button "web.audio.listenLabel(text=Ausdruck 11)" [busy=false]
 + button "web.audio.listenLabel(text=Ausdruck 12)" [busy=false]
 - ## Ausdruck 11
@@ -168,10 +168,10 @@ exports[`is heard, and asks for a plan where hearing needs one 1`] = `
 > GET /settings
 > GET /me
 > POST /expressions {"avoid":[]}
-> POST /practice/steps {"mode":"expressions","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"expressions","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
-> POST /practice/steps {"mode":"expressions","step":"started","at":"2026-12-05T10:00:00.000Z"}
-> POST /practice/steps {"mode":"expressions","step":"finished","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"expressions","step":"started","at":"2026-12-05T10:00:00Z"}
+> POST /practice/steps {"mode":"expressions","step":"finished","at":"2026-12-05T10:00:00Z"}
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
 # web.learn.expressions
@@ -191,9 +191,9 @@ button "web.learn.expr.more"
 > sound
 
 == press web.learn.expr.more
-> POST /practice/steps {"mode":"expressions","step":"started","at":"2026-12-05T10:00:00.200Z"}
+> POST /practice/steps {"mode":"expressions","step":"started","at":"2026-12-05T10:00:00Z"}
 > POST /expressions {"avoid":["Daumen drücken"]}
-> POST /practice/steps {"mode":"expressions","step":"finished","at":"2026-12-05T10:00:00.200Z"}
+> POST /practice/steps {"mode":"expressions","step":"finished","at":"2026-12-05T10:00:00Z"}
 focus lost
 
 == press web.audio.listen
@@ -208,16 +208,16 @@ exports[`waits, fails, tries again and says that the day is used up 1`] = `
 > GET /settings
 > GET /me
 > POST /expressions {"avoid":[]}
-> POST /practice/steps {"mode":"expressions","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"expressions","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
-> POST /practice/steps {"mode":"expressions","step":"started","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"expressions","step":"started","at":"2026-12-05T10:00:00Z"}
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
 # web.learn.expressions
 web.learn.expr.generating
 
 == the first comes
-> POST /practice/steps {"mode":"expressions","step":"finished","at":"2026-12-05T10:00:00.100Z"}
+> POST /practice/steps {"mode":"expressions","step":"finished","at":"2026-12-05T10:00:00Z"}
 - web.learn.expr.generating
 + Deutsch
 + button "web.audio.listenLabel(text=Daumen drücken)" [busy=false]
@@ -231,7 +231,7 @@ web.learn.expr.generating
 + button "web.learn.expr.more"
 
 == press web.learn.expr.more
-> POST /practice/steps {"mode":"expressions","step":"started","at":"2026-12-05T10:00:00.200Z"}
+> POST /practice/steps {"mode":"expressions","step":"started","at":"2026-12-05T10:00:00Z"}
 > POST /expressions {"avoid":["Daumen drücken"]}
 + alert ""
 + web.learn.expr.failed
@@ -239,12 +239,12 @@ web.learn.expr.generating
 focus lost
 
 == press web.common.retry
-> POST /practice/steps {"mode":"expressions","step":"started","at":"2026-12-05T10:00:00.300Z"}
+> POST /practice/steps {"mode":"expressions","step":"started","at":"2026-12-05T10:00:00Z"}
 > POST /expressions {"avoid":["Daumen drücken"]}
 focus lost
 
 == press web.common.retry
-> POST /practice/steps {"mode":"expressions","step":"started","at":"2026-12-05T10:00:00.400Z"}
+> POST /practice/steps {"mode":"expressions","step":"started","at":"2026-12-05T10:00:00Z"}
 > POST /expressions {"avoid":["Daumen drücken"]}
 - web.learn.expr.failed
 - button "web.common.retry"

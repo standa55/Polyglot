@@ -6,7 +6,7 @@ exports[`asks before it reads, waits for the phrases and opens them by itself 1`
 > GET /settings
 > GET /me
 > GET /articles?page=1
-> POST /practice/steps {"mode":"articles","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"articles","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -36,7 +36,7 @@ Short news· web.learn.status.failed
 
 == press web.learn.articles.extract
 > POST /articles/7/confirm
-> POST /practice/steps {"mode":"articles","step":"started","at":"2026-12-05T10:00:00.300Z"}
+> POST /practice/steps {"mode":"articles","step":"started","at":"2026-12-05T10:00:00Z"}
 > GET /articles?page=1
 - input "web.learn.articles.urlLabel" [value="https://example.com/news"]
 - button "web.learn.articles.read"
@@ -59,7 +59,7 @@ focus lost
 == wait 3000 ms
 > GET /articles?page=1
 > GET /articles/7?page=1
-> POST /practice/steps {"mode":"articles","step":"finished","at":"2026-12-05T10:00:06.300Z"}
+> POST /practice/steps {"mode":"articles","step":"finished","at":"2026-12-05T10:00:06Z"}
 > GET /path
 - web.learn.articles.processing
 + ##
@@ -100,7 +100,7 @@ exports[`opens one that was read before, turns its pages and saves its phrases 1
 > GET /settings
 > GET /me
 > GET /articles?page=1
-> POST /practice/steps {"mode":"articles","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"articles","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -123,7 +123,7 @@ Short news· web.learn.status.failed
 == press web.learn.articles.read
 > POST /articles {"url":"https://example.com/news"}
 > GET /articles/1?page=1
-> POST /practice/steps {"mode":"articles","step":"finished","at":"2026-12-05T10:00:00.200Z"}
+> POST /practice/steps {"mode":"articles","step":"finished","at":"2026-12-05T10:00:00Z"}
 - input "web.learn.articles.urlLabel" [value="https://example.com/news"]
 - button "web.learn.articles.read"
 + input "web.learn.articles.urlLabel" [value=""]
@@ -158,7 +158,7 @@ Short news· web.learn.status.failed
 
 == press web.translate.save
 > POST /articles/phrases/1/save
-> POST /practice/steps {"mode":"articles","step":"saved","at":"2026-12-05T10:00:00.300Z"}
+> POST /practice/steps {"mode":"articles","step":"saved","at":"2026-12-05T10:00:00Z"}
 - button "web.translate.save"
 + button "web.translate.saved" [disabled=true]
 
@@ -183,7 +183,7 @@ Short news· web.learn.status.failed
 
 == press web.learn.videos.saveAll
 > POST /articles/1/save-all
-> POST /practice/steps {"mode":"articles","step":"saved","at":"2026-12-05T10:00:00.600Z"}
+> POST /practice/steps {"mode":"articles","step":"saved","at":"2026-12-05T10:00:00Z"}
 - button "web.translate.save"
 + button "web.translate.saved" [disabled=true]
 - button "web.translate.save"
@@ -193,7 +193,7 @@ Short news· web.learn.status.failed
 
 == press web.dictionary.previous
 > GET /articles/1?page=1
-> POST /practice/steps {"mode":"articles","step":"finished","at":"2026-12-05T10:00:00.700Z"}
+> POST /practice/steps {"mode":"articles","step":"finished","at":"2026-12-05T10:00:00Z"}
 - button "web.translate.saved" [disabled=true]
 + button "web.translate.save"
 - button "web.translate.saved" [disabled=true]
@@ -220,7 +220,7 @@ exports[`puts away what is not wanted, and goes on with what was left 1`] = `
 > GET /settings
 > GET /me
 > GET /articles?page=1
-> POST /practice/steps {"mode":"articles","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"articles","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -278,7 +278,7 @@ exports[`says why a link was not read 1`] = `
 > GET /settings
 > GET /me
 > GET /articles?page=1
-> POST /practice/steps {"mode":"articles","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"articles","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -344,7 +344,7 @@ exports[`tells of an article that could not be read, and stops asking about one 
 > GET /settings
 > GET /me
 > GET /articles?page=1
-> POST /practice/steps {"mode":"articles","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"articles","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -372,7 +372,7 @@ Fresh news· web.learn.status.processing
 
 == press web.learn.articles.extract
 > POST /articles/7/confirm
-> POST /practice/steps {"mode":"articles","step":"started","at":"2026-12-05T10:00:00.300Z"}
+> POST /practice/steps {"mode":"articles","step":"started","at":"2026-12-05T10:00:00Z"}
 > GET /articles?page=1
 - input "web.learn.articles.urlLabel" [value="https://example.com/news"]
 - button "web.learn.articles.read"
@@ -406,7 +406,7 @@ exports[`tells of an article that could not be read, and stops asking about one 
 > GET /settings
 > GET /me
 > GET /articles?page=1
-> POST /practice/steps {"mode":"articles","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"articles","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -630,7 +630,7 @@ exports[`turns the pages of the list, and says when it cannot be read 1`] = `
 > GET /settings
 > GET /me
 > GET /articles?page=1
-> POST /practice/steps {"mode":"articles","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"articles","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -671,7 +671,7 @@ exports[`turns the pages of the list, and says when it cannot be read 2`] = `
 > GET /settings
 > GET /me
 > GET /articles?page=1
-> POST /practice/steps {"mode":"articles","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"articles","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -692,7 +692,7 @@ exports[`turns the pages of the list, and says when it cannot be read 3`] = `
 > GET /settings
 > GET /me
 > GET /articles?page=1
-> POST /practice/steps {"mode":"articles","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"articles","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]

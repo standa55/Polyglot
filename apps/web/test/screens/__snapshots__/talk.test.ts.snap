@@ -6,7 +6,7 @@ exports[`ends by itself when the tutor says goodbye 1`] = `
 > GET /settings
 > GET /me
 > GET /conversations
-> POST /practice/steps {"mode":"talk","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"talk","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -21,7 +21,7 @@ button "web.talk.scene.travelDec 8, 2026, 10:00 AM · web.talk.historyMistakes(c
 button "Dec 7, 2026, 7:30 PM"
 
 == press web.talk.start
-> POST /practice/steps {"mode":"talk","step":"started","at":"2026-12-05T10:00:00.100Z"}
+> POST /practice/steps {"mode":"talk","step":"started","at":"2026-12-05T10:00:00Z"}
 > sound
 > asks for the microphone
 > POST /conversation {"topic":null,"tone":null,"voice":"sarah","lang":"de"}
@@ -71,7 +71,7 @@ focus lost
 
 == the goodbye is over
 > POST /conversation/s1/end {}
-> POST /practice/steps {"mode":"talk","step":"finished","at":"2026-12-05T10:00:03.600Z"}
+> POST /practice/steps {"mode":"talk","step":"finished","at":"2026-12-05T10:00:03Z"}
 - web.talk.tutor: Hallo! Wie geht's?
 - web.talk.you: Ja
 - web.talk.tutor: Tschüss!
@@ -111,7 +111,7 @@ exports[`goes on after a failure, and tells the learner when the review could no
 > GET /settings
 > GET /me
 > GET /conversations
-> POST /practice/steps {"mode":"talk","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"talk","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -126,7 +126,7 @@ button "web.talk.scene.travelDec 8, 2026, 10:00 AM · web.talk.historyMistakes(c
 button "Dec 7, 2026, 7:30 PM"
 
 == press web.talk.start
-> POST /practice/steps {"mode":"talk","step":"started","at":"2026-12-05T10:00:00.100Z"}
+> POST /practice/steps {"mode":"talk","step":"started","at":"2026-12-05T10:00:00Z"}
 > sound
 > asks for the microphone
 > POST /conversation {"topic":null,"tone":null,"voice":"sarah","lang":"de"}
@@ -225,7 +225,7 @@ exports[`is held to talk, with the button and with the space bar 1`] = `
 > GET /settings
 > GET /me
 > GET /conversations
-> POST /practice/steps {"mode":"talk","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"talk","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -240,7 +240,7 @@ button "web.talk.scene.travelDec 8, 2026, 10:00 AM · web.talk.historyMistakes(c
 button "Dec 7, 2026, 7:30 PM"
 
 == press web.talk.start
-> POST /practice/steps {"mode":"talk","step":"started","at":"2026-12-05T10:00:00.100Z"}
+> POST /practice/steps {"mode":"talk","step":"started","at":"2026-12-05T10:00:00Z"}
 > sound
 > asks for the microphone
 > POST /conversation {"topic":null,"tone":null,"voice":"sarah","lang":"de"}
@@ -320,7 +320,7 @@ exports[`keeps the scene, the tone and the voice that were chosen 1`] = `
 > GET /settings
 > GET /me
 > GET /conversations
-> POST /practice/steps {"mode":"talk","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"talk","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -434,7 +434,7 @@ exports[`keeps the scene, the tone and the voice that were chosen 2`] = `
 > GET /settings
 > GET /me
 > GET /conversations
-> POST /practice/steps {"mode":"talk","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"talk","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -449,7 +449,7 @@ button "web.talk.scene.travelDec 8, 2026, 10:00 AM · web.talk.historyMistakes(c
 button "Dec 7, 2026, 7:30 PM"
 
 == press web.talk.start
-> POST /practice/steps {"mode":"talk","step":"started","at":"2026-12-05T10:00:00.100Z"}
+> POST /practice/steps {"mode":"talk","step":"started","at":"2026-12-05T10:00:00Z"}
 > sound
 > asks for the microphone
 > POST /conversation {"topic":null,"tone":"like a pirate","voice":"laura","lang":"de"}
@@ -477,7 +477,7 @@ exports[`lets the microphone go when nobody talks, and ends a call that was left
 > GET /settings
 > GET /me
 > GET /conversations
-> POST /practice/steps {"mode":"talk","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"talk","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -492,7 +492,7 @@ button "web.talk.scene.travelDec 8, 2026, 10:00 AM · web.talk.historyMistakes(c
 button "Dec 7, 2026, 7:30 PM"
 
 == press web.talk.start
-> POST /practice/steps {"mode":"talk","step":"started","at":"2026-12-05T10:00:00.100Z"}
+> POST /practice/steps {"mode":"talk","step":"started","at":"2026-12-05T10:00:00Z"}
 > sound
 > asks for the microphone
 > POST /conversation {"topic":null,"tone":null,"voice":"sarah","lang":"de"}
@@ -533,7 +533,7 @@ focus lost
 
 == press web.talk.end
 > POST /conversation/s1/end {}
-> POST /practice/steps {"mode":"talk","step":"finished","at":"2026-12-05T10:00:00.700Z"}
+> POST /practice/steps {"mode":"talk","step":"finished","at":"2026-12-05T10:00:00Z"}
 - web.talk.tutor: Hallo! Wie geht's?
 - web.talk.listening
 - button "web.talk.done" [disabled]
@@ -574,7 +574,7 @@ exports[`opens the review of an earlier talk, also by its link 1`] = `
 > GET /settings
 > GET /me
 > GET /conversations
-> POST /practice/steps {"mode":"talk","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"talk","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -666,7 +666,7 @@ exports[`opens the review of an earlier talk, also by its link 2`] = `
 > GET /settings
 > GET /me
 > GET /conversations
-> POST /practice/steps {"mode":"talk","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"talk","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 > GET /conversation/a
 button "web.beta.labelweb.beta.help"
@@ -702,7 +702,7 @@ exports[`says that it is done with the space bar, and asks for help after a long
 > GET /settings
 > GET /me
 > GET /conversations
-> POST /practice/steps {"mode":"talk","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"talk","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -717,7 +717,7 @@ button "web.talk.scene.travelDec 8, 2026, 10:00 AM · web.talk.historyMistakes(c
 button "Dec 7, 2026, 7:30 PM"
 
 == press web.talk.start
-> POST /practice/steps {"mode":"talk","step":"started","at":"2026-12-05T10:00:00.100Z"}
+> POST /practice/steps {"mode":"talk","step":"started","at":"2026-12-05T10:00:00Z"}
 > sound
 > asks for the microphone
 > POST /conversation {"topic":null,"tone":null,"voice":"sarah","lang":"de"}
@@ -788,7 +788,7 @@ exports[`says why a call did not begin 1`] = `
 > GET /settings
 > GET /me
 > GET /conversations
-> POST /practice/steps {"mode":"talk","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"talk","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -803,7 +803,7 @@ button "web.talk.scene.travelDec 8, 2026, 10:00 AM · web.talk.historyMistakes(c
 button "Dec 7, 2026, 7:30 PM"
 
 == press web.talk.start
-> POST /practice/steps {"mode":"talk","step":"started","at":"2026-12-05T10:00:00.100Z"}
+> POST /practice/steps {"mode":"talk","step":"started","at":"2026-12-05T10:00:00Z"}
 > sound
 > asks for the microphone
 > POST /conversation {"topic":null,"tone":null,"voice":"sarah","lang":"de"}
@@ -853,7 +853,7 @@ exports[`says why a call did not begin 2`] = `
 > GET /settings
 > GET /me
 > GET /conversations
-> POST /practice/steps {"mode":"talk","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"talk","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -868,7 +868,7 @@ button "web.talk.scene.travelDec 8, 2026, 10:00 AM · web.talk.historyMistakes(c
 button "Dec 7, 2026, 7:30 PM"
 
 == press web.talk.start
-> POST /practice/steps {"mode":"talk","step":"started","at":"2026-12-05T10:00:00.100Z"}
+> POST /practice/steps {"mode":"talk","step":"started","at":"2026-12-05T10:00:00Z"}
 > sound
 > asks for the microphone
 > POST /conversation {"topic":null,"tone":null,"voice":"sarah","lang":"de"}
@@ -918,7 +918,7 @@ exports[`says why a call did not begin 3`] = `
 > GET /settings
 > GET /me
 > GET /conversations
-> POST /practice/steps {"mode":"talk","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"talk","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -933,7 +933,7 @@ button "web.talk.scene.travelDec 8, 2026, 10:00 AM · web.talk.historyMistakes(c
 button "Dec 7, 2026, 7:30 PM"
 
 == press web.talk.start
-> POST /practice/steps {"mode":"talk","step":"started","at":"2026-12-05T10:00:00.100Z"}
+> POST /practice/steps {"mode":"talk","step":"started","at":"2026-12-05T10:00:00Z"}
 > sound
 > asks for the microphone
 > POST /conversation {"topic":null,"tone":null,"voice":"sarah","lang":"de"}
@@ -983,7 +983,7 @@ exports[`says why a call did not begin 4`] = `
 > GET /settings
 > GET /me
 > GET /conversations
-> POST /practice/steps {"mode":"talk","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"talk","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -998,7 +998,7 @@ button "web.talk.scene.travelDec 8, 2026, 10:00 AM · web.talk.historyMistakes(c
 button "Dec 7, 2026, 7:30 PM"
 
 == press web.talk.start
-> POST /practice/steps {"mode":"talk","step":"started","at":"2026-12-05T10:00:00.100Z"}
+> POST /practice/steps {"mode":"talk","step":"started","at":"2026-12-05T10:00:00Z"}
 > sound
 > asks for the microphone
 + alert ""
@@ -1013,7 +1013,7 @@ exports[`talks: the tutor greets, the learner answers, and the review comes at t
 > GET /settings
 > GET /me
 > GET /conversations
-> POST /practice/steps {"mode":"talk","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"talk","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -1028,7 +1028,7 @@ button "web.talk.scene.travelDec 8, 2026, 10:00 AM · web.talk.historyMistakes(c
 button "Dec 7, 2026, 7:30 PM"
 
 == press web.talk.start
-> POST /practice/steps {"mode":"talk","step":"started","at":"2026-12-05T10:00:00.100Z"}
+> POST /practice/steps {"mode":"talk","step":"started","at":"2026-12-05T10:00:00Z"}
 > sound
 > asks for the microphone
 > POST /conversation {"topic":null,"tone":null,"voice":"sarah","lang":"de"}
@@ -1099,7 +1099,7 @@ focus lost
 
 == press web.talk.end
 > POST /conversation/s1/end {}
-> POST /practice/steps {"mode":"talk","step":"finished","at":"2026-12-05T10:00:05.700Z"}
+> POST /practice/steps {"mode":"talk","step":"finished","at":"2026-12-05T10:00:05Z"}
 - web.talk.tutor: Hallo! Wie geht's?
 + ## web.talk.review.title
 + Der Hund schläft.
@@ -1169,7 +1169,7 @@ exports[`tells of a used up month, of a list that cannot be read, and leads away
 > GET /settings
 > GET /me
 > GET /conversations
-> POST /practice/steps {"mode":"talk","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"talk","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -1191,7 +1191,7 @@ exports[`tells of a used up month, of a list that cannot be read, and leads away
 > GET /settings
 > GET /me
 > GET /conversations
-> POST /practice/steps {"mode":"talk","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"talk","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -1207,7 +1207,7 @@ exports[`tells of a used up month, of a list that cannot be read, and leads away
 > GET /settings
 > GET /me
 > GET /conversations
-> POST /practice/steps {"mode":"talk","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"talk","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 > leaves for /learn/
 button "web.beta.labelweb.beta.help"

@@ -92,7 +92,7 @@ exports[`asks again when nobody answers, is left by holding the cross and found 
 == open /learn/kids/
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"kids","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"kids","step":"opened","at":"2026-12-05T10:00:00Z"}
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
 # web.kids.title
@@ -137,7 +137,7 @@ button "web.kids.start"
 > GET /kids/audio/ru/yum.mp3?v=3
 > GET /kids/audio/ru/wow.mp3?v=3
 > GET /kids/audio/ru/tada.mp3?v=3
-> POST /practice/steps {"mode":"kids","step":"started","at":"2026-12-05T10:00:00.100Z"}
+> POST /practice/steps {"mode":"kids","step":"started","at":"2026-12-05T10:00:00Z"}
 > GET /kids/music/bounce.mp3?v=3
 > sound
 > plays /kids/music/bounce.mp3
@@ -194,7 +194,7 @@ exports[`asks again when nobody answers, is left by holding the cross and found 
 == open /learn/kids/
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"kids","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"kids","step":"opened","at":"2026-12-05T10:00:00Z"}
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
 # web.kids.title
@@ -281,7 +281,7 @@ exports[`is played to the sticker, with a mistake on the way, and goes on to the
 == open /learn/kids/
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"kids","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"kids","step":"opened","at":"2026-12-05T10:00:00Z"}
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
 # web.kids.title
@@ -326,7 +326,7 @@ button "web.kids.start"
 > GET /kids/audio/ru/yum.mp3?v=3
 > GET /kids/audio/ru/wow.mp3?v=3
 > GET /kids/audio/ru/tada.mp3?v=3
-> POST /practice/steps {"mode":"kids","step":"started","at":"2026-12-05T10:00:00.100Z"}
+> POST /practice/steps {"mode":"kids","step":"started","at":"2026-12-05T10:00:00Z"}
 > GET /kids/music/bounce.mp3?v=3
 > sound
 > plays /kids/music/bounce.mp3
@@ -592,7 +592,7 @@ focus lost
 == wait 1000 ms
 
 == wait 9000 ms
-> POST /practice/steps {"mode":"kids","step":"finished","at":"2026-12-05T10:05:00.000Z"}
+> POST /practice/steps {"mode":"kids","step":"finished","at":"2026-12-05T10:05:00Z"}
 > sound
 > sound
 + ## web.kids.stickers(count=1, total=116)
@@ -613,7 +613,7 @@ focus web.kids.next
 > GET /kids/audio/apple.mp3?v=3
 > GET /kids/audio/banana.mp3?v=3
 > GET /kids/audio/egg.mp3?v=3
-> POST /practice/steps {"mode":"kids","step":"started","at":"2026-12-05T10:05:08.300Z"}
+> POST /practice/steps {"mode":"kids","step":"started","at":"2026-12-05T10:05:08Z"}
 > GET /kids/music/jungle.mp3?v=3
 > sound
 > plays /kids/music/jungle.mp3
@@ -632,7 +632,7 @@ exports[`is written: words, pairs and letters to arrange 1`] = `
 == open /learn/kids/
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"kids","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"kids","step":"opened","at":"2026-12-05T10:00:00Z"}
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
 # web.kids.title
@@ -681,7 +681,7 @@ button "web.kids.start"
 > GET /kids/audio/ru/yum.mp3?v=3
 > GET /kids/audio/ru/wow.mp3?v=3
 > GET /kids/audio/ru/tada.mp3?v=3
-> POST /practice/steps {"mode":"kids","step":"started","at":"2026-12-05T10:00:00.100Z"}
+> POST /practice/steps {"mode":"kids","step":"started","at":"2026-12-05T10:00:00Z"}
 > GET /kids/music/bounce.mp3?v=3
 > sound
 > plays /kids/music/bounce.mp3
@@ -1057,7 +1057,7 @@ button "web.kids.start"
 == puts tile 0
 
 == wait 5000 ms
-> POST /practice/steps {"mode":"kids","step":"finished","at":"2026-12-05T10:04:00.500Z"}
+> POST /practice/steps {"mode":"kids","step":"finished","at":"2026-12-05T10:04:00Z"}
 > sound
 > sound
 - ## web.kids.stickers(count=4, total=116)
@@ -1082,7 +1082,7 @@ exports[`says so when the voice does not come 1`] = `
 == open /learn/kids/
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"kids","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"kids","step":"opened","at":"2026-12-05T10:00:00Z"}
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
 # web.kids.title
@@ -1127,7 +1127,7 @@ button "web.kids.start"
 > GET /kids/audio/ru/yum.mp3?v=3
 > GET /kids/audio/ru/wow.mp3?v=3
 > GET /kids/audio/ru/tada.mp3?v=3
-> POST /practice/steps {"mode":"kids","step":"started","at":"2026-12-05T10:00:00.100Z"}
+> POST /practice/steps {"mode":"kids","step":"started","at":"2026-12-05T10:00:00Z"}
 > GET /kids/music/bounce.mp3?v=3
 > sound
 > plays /kids/music/bounce.mp3
@@ -1144,7 +1144,7 @@ exports[`speaks the language the parent picked, and falls asleep after the third
 == open /learn/kids/
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"kids","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"kids","step":"opened","at":"2026-12-05T10:00:00Z"}
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
 # web.kids.title
@@ -1231,7 +1231,7 @@ focus Deutsch
 > GET /kids/audio/de/yum.mp3?v=3
 > GET /kids/audio/de/wow.mp3?v=3
 > GET /kids/audio/de/tada.mp3?v=3
-> POST /practice/steps {"mode":"kids","step":"started","at":"2026-12-05T10:00:00.400Z"}
+> POST /practice/steps {"mode":"kids","step":"started","at":"2026-12-05T10:00:00Z"}
 > sound
 + button "web.kids.music" [pressed=false]
 + button "web.kids.hold"
@@ -1494,7 +1494,7 @@ focus Deutsch
 == taps cat
 
 == wait 5000 ms
-> POST /practice/steps {"mode":"kids","step":"finished","at":"2026-12-05T10:03:15.100Z"}
+> POST /practice/steps {"mode":"kids","step":"finished","at":"2026-12-05T10:03:15Z"}
 > sound
 > sound
 - ## web.kids.stickers(count=4, total=116)

@@ -5,7 +5,7 @@ exports[`is for who learns English 1`] = `
 == open /learn/run/
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"run","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"run","step":"opened","at":"2026-12-05T10:00:00Z"}
 button "web.beta.labelweb.beta.help"
 link "web.learn.hub.group.play" [/learn/games/]
 # web.run.title
@@ -44,7 +44,7 @@ exports[`is left halfway, and stands still while nobody watches 1`] = `
 == open /learn/run/
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"run","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"run","step":"opened","at":"2026-12-05T10:00:00Z"}
 button "web.beta.labelweb.beta.help"
 link "web.learn.hub.group.play" [/learn/games/]
 # web.run.title
@@ -74,7 +74,7 @@ link "web.monster.title" [/monster/]
 == press web.run.start
 > scrolls to web.run.title
 > runs {"phrases":["a1-sentence-1","a1-sentence-2","a1-sentence-3"],"calm":false,"teach":false,"threeLives":true,"stackTips":4,"dashTips":3,"start":8,"met":[],"missed":[],"spare":true,"shield":true,"trail":0,"languages":["de","en"],"still":false}
-> POST /practice/steps {"mode":"run","step":"started","at":"2026-12-05T10:00:00.100Z"}
+> POST /practice/steps {"mode":"run","step":"started","at":"2026-12-05T10:00:00Z"}
 - web.run.intro
 - web.run.controls
 - button "web.run.shop.open(count=0)"
@@ -205,7 +205,7 @@ exports[`is set up: the level, the topics, the switches and the shop 1`] = `
 == open /learn/run/
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"run","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"run","step":"opened","at":"2026-12-05T10:00:00Z"}
 button "web.beta.labelweb.beta.help"
 link "web.learn.hub.group.play" [/learn/games/]
 # web.run.title
@@ -403,7 +403,7 @@ focus web.run.topics: web.run.topic.idiom
 == press web.run.start
 > scrolls to web.run.title
 > runs {"phrases":["b2-13","b2-18","b2-idiom-1"],"calm":true,"teach":true,"threeLives":true,"stackTips":4,"dashTips":3,"start":0,"met":[],"missed":[],"spare":true,"shield":false,"trail":1,"languages":["de","en"],"still":false}
-> POST /practice/steps {"mode":"run","step":"started","at":"2026-12-05T10:00:01.500Z"}
+> POST /practice/steps {"mode":"run","step":"started","at":"2026-12-05T10:00:01Z"}
 - web.run.intro
 - web.run.controls
 - button "web.run.shop.open(count=50)"
@@ -466,7 +466,7 @@ exports[`runs, with the words of a gate, a hint, a pause and the sound turned of
 == open /learn/run/
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"run","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"run","step":"opened","at":"2026-12-05T10:00:00Z"}
 button "web.beta.labelweb.beta.help"
 link "web.learn.hub.group.play" [/learn/games/]
 # web.run.title
@@ -496,7 +496,7 @@ link "web.monster.title" [/monster/]
 == press web.run.start
 > scrolls to web.run.title
 > runs {"phrases":["a2-sentence-1","a2-sentence-2","a2-sentence-3"],"calm":false,"teach":true,"threeLives":false,"stackTips":4,"dashTips":3,"start":0,"met":[],"missed":[],"spare":true,"shield":false,"trail":0,"languages":["de","en"],"still":false}
-> POST /practice/steps {"mode":"run","step":"started","at":"2026-12-05T10:00:00.100Z"}
+> POST /practice/steps {"mode":"run","step":"started","at":"2026-12-05T10:00:00Z"}
 - web.run.intro
 - web.run.controls
 - button "web.run.shop.open(count=0)"
@@ -655,7 +655,7 @@ focus Суп слишком горячий The soup is too ….
 + m o _ _
 
 == ends
-> POST /practice/steps {"mode":"run","step":"finished","at":"2026-12-05T10:00:02.300Z"}
+> POST /practice/steps {"mode":"run","step":"finished","at":"2026-12-05T10:00:02Z"}
 > run is over
 > POST /games/run/phrases/saved {"ids":["a2-sentence-2","a2-sentence-1"]}
 - button "web.feed.leave"
@@ -712,14 +712,14 @@ focus web.run.won
 
 == press web.translate.save: 
 > POST /games/run/phrases {"id":"a2-sentence-1"}
-> POST /practice/steps {"mode":"run","step":"saved","at":"2026-12-05T10:00:02.500Z"}
+> POST /practice/steps {"mode":"run","step":"saved","at":"2026-12-05T10:00:02Z"}
 - button "web.translate.save: The soup is too hot."
 + button "web.translate.saved: The soup is too hot." [disabled=true]
 
 == press web.run.again
 > scrolls to web.run.title
 > runs {"phrases":["a2-sentence-1","a2-sentence-2","a2-sentence-3"],"calm":false,"teach":false,"threeLives":false,"stackTips":3,"dashTips":2,"start":4,"met":["a2-sentence-1","a2-sentence-2"],"missed":["a2-sentence-2"],"spare":true,"shield":false,"trail":0,"languages":["de","en"],"still":false}
-> POST /practice/steps {"mode":"run","step":"started","at":"2026-12-05T10:00:02.600Z"}
+> POST /practice/steps {"mode":"run","step":"started","at":"2026-12-05T10:00:02Z"}
 - ## web.run.won
 - web.run.record
 - web.run.result(right=1, total=2, streak=1, coins=30)
@@ -773,7 +773,7 @@ exports[`says that the dictionary did not take a phrase 1`] = `
 == open /learn/run/
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"run","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"run","step":"opened","at":"2026-12-05T10:00:00Z"}
 button "web.beta.labelweb.beta.help"
 link "web.learn.hub.group.play" [/learn/games/]
 # web.run.title
@@ -803,7 +803,7 @@ link "web.monster.title" [/monster/]
 == press web.run.start
 > scrolls to web.run.title
 > runs {"phrases":["a2-sentence-1","a2-sentence-2","a2-sentence-3"],"calm":false,"teach":true,"threeLives":false,"stackTips":4,"dashTips":3,"start":0,"met":[],"missed":[],"spare":true,"shield":false,"trail":0,"languages":["de","en"],"still":false}
-> POST /practice/steps {"mode":"run","step":"started","at":"2026-12-05T10:00:00.100Z"}
+> POST /practice/steps {"mode":"run","step":"started","at":"2026-12-05T10:00:00Z"}
 - web.run.intro
 - web.run.controls
 - button "web.run.shop.open(count=0)"
@@ -830,7 +830,7 @@ link "web.monster.title" [/monster/]
 focus lost
 
 == ends
-> POST /practice/steps {"mode":"run","step":"finished","at":"2026-12-05T10:00:00.200Z"}
+> POST /practice/steps {"mode":"run","step":"finished","at":"2026-12-05T10:00:00Z"}
 > run is over
 > POST /games/run/phrases/saved {"ids":["a2-sentence-1"]}
 - web.common.loading

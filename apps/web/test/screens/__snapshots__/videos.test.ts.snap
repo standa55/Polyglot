@@ -6,7 +6,7 @@ exports[`asks before it takes a video, waits for the phrases and shows them in p
 > GET /settings
 > GET /me
 > GET /videos?page=1
-> POST /practice/steps {"mode":"videos","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"videos","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 > GET /videos/creators?lang=de
 button "web.beta.labelweb.beta.help"
@@ -103,7 +103,7 @@ focus web.learn.videos
 
 == press web.learn.videos.extract
 > POST /videos/7/confirm
-> POST /practice/steps {"mode":"videos","step":"started","at":"2026-12-05T10:00:00.600Z"}
+> POST /practice/steps {"mode":"videos","step":"started","at":"2026-12-05T10:00:00Z"}
 > GET /videos?page=1
 + web.learn.videos.processing
 + progressbar "web.learn.videos.processing"
@@ -123,7 +123,7 @@ focus web.learn.videos
 == wait 3000 ms
 > GET /videos?page=1
 > GET /videos/7?page=1
-> POST /practice/steps {"mode":"videos","step":"finished","at":"2026-12-05T10:00:09.600Z"}
+> POST /practice/steps {"mode":"videos","step":"finished","at":"2026-12-05T10:00:09Z"}
 > GET /path
 - web.learn.videos.processing
 - progressbar "web.learn.videos.processing"
@@ -213,7 +213,7 @@ exports[`finds a video by its author or by words, and leads back to what was fou
 > GET /settings
 > GET /me
 > GET /videos?page=1
-> POST /practice/steps {"mode":"videos","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"videos","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 > GET /videos/creators?lang=de
 button "web.beta.labelweb.beta.help"
@@ -1140,7 +1140,7 @@ exports[`goes on with one that is still being worked on, and tells of one that f
 > GET /settings
 > GET /me
 > GET /videos?page=1
-> POST /practice/steps {"mode":"videos","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"videos","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 > GET /videos/creators?lang=de
 button "web.beta.labelweb.beta.help"
@@ -1274,7 +1274,7 @@ focus web.learn.videos
 
 == press web.learn.videos.open
 > GET /videos/3?page=1
-> POST /practice/steps {"mode":"videos","step":"finished","at":"2026-12-05T10:00:03.400Z"}
+> POST /practice/steps {"mode":"videos","step":"finished","at":"2026-12-05T10:00:03Z"}
 - link "web.nav.learn" [/learn/]
 + link "web.learn.videos" [/learn/videos/]
 - web.learn.videos.urlLabel
@@ -1300,7 +1300,7 @@ exports[`has the day's videos and the notes about authors chosen when nobody has
 > GET /settings
 > GET /me
 > GET /videos?page=1
-> POST /practice/steps {"mode":"videos","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"videos","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 > GET /videos/fresh?lang=de
 > GET /videos/creators?lang=de
@@ -1587,7 +1587,7 @@ exports[`keeps a like at once and takes it back when it could not be kept 1`] = 
 > GET /settings
 > GET /me
 > GET /videos?page=1
-> POST /practice/steps {"mode":"videos","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"videos","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 > GET /videos/creators?lang=de
 button "web.beta.labelweb.beta.help"
@@ -1725,7 +1725,7 @@ exports[`lets a video be worked on while the learner has gone back to the list 1
 > GET /settings
 > GET /me
 > GET /videos?page=1
-> POST /practice/steps {"mode":"videos","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"videos","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 > GET /videos/creators?lang=de
 button "web.beta.labelweb.beta.help"
@@ -1804,7 +1804,7 @@ focus web.learn.videos
 focus web.learn.videos
 
 == the answer comes
-> POST /practice/steps {"mode":"videos","step":"started","at":"2026-12-05T10:00:00.500Z"}
+> POST /practice/steps {"mode":"videos","step":"started","at":"2026-12-05T10:00:00Z"}
 > GET /videos?page=1
 - input "web.learn.videos.urlLabel" [value="https://youtu.be/dQw4w9WgXcQ"]
 + input "web.learn.videos.urlLabel" [value=""]
@@ -1832,7 +1832,7 @@ exports[`opens a video, turns its pages and saves its phrases 1`] = `
 > GET /settings
 > GET /me
 > GET /videos?page=1
-> POST /practice/steps {"mode":"videos","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"videos","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 > GET /videos/creators?lang=de
 button "web.beta.labelweb.beta.help"
@@ -1855,7 +1855,7 @@ button "web.learn.videos.open"
 
 == press web.learn.videos.open
 > GET /videos/1?page=1
-> POST /practice/steps {"mode":"videos","step":"finished","at":"2026-12-05T10:00:00.100Z"}
+> POST /practice/steps {"mode":"videos","step":"finished","at":"2026-12-05T10:00:00Z"}
 - link "web.nav.learn" [/learn/]
 + link "web.learn.videos" [/learn/videos/]
 - web.learn.videos.urlLabel
@@ -1902,7 +1902,7 @@ focus web.learn.videos
 
 == press web.translate.save
 > POST /videos/phrases/1/save
-> POST /practice/steps {"mode":"videos","step":"saved","at":"2026-12-05T10:00:00.200Z"}
+> POST /practice/steps {"mode":"videos","step":"saved","at":"2026-12-05T10:00:00Z"}
 - button "web.translate.save"
 + button "web.translate.saved" [disabled=true]
 
@@ -1927,7 +1927,7 @@ focus web.learn.videos
 
 == press web.learn.videos.saveAll
 > POST /videos/1/save-all
-> POST /practice/steps {"mode":"videos","step":"saved","at":"2026-12-05T10:00:00.500Z"}
+> POST /practice/steps {"mode":"videos","step":"saved","at":"2026-12-05T10:00:00Z"}
 - button "web.translate.save"
 + button "web.translate.saved" [disabled=true]
 - button "web.translate.save"
@@ -2015,7 +2015,7 @@ exports[`sells a plan to who has none for videos, but lets a suggested one be tr
 > GET /settings
 > GET /me
 > GET /videos?page=1
-> POST /practice/steps {"mode":"videos","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"videos","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 > GET /videos/creators?lang=de
 button "web.beta.labelweb.beta.help"
@@ -2201,7 +2201,7 @@ exports[`stops asking about a video that is stuck 1`] = `
 > GET /settings
 > GET /me
 > GET /videos?page=1
-> POST /practice/steps {"mode":"videos","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"videos","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 > GET /videos/creators?lang=de
 button "web.beta.labelweb.beta.help"
@@ -2442,7 +2442,7 @@ exports[`takes a channel the learner recommends 1`] = `
 > GET /settings
 > GET /me
 > GET /videos?page=1
-> POST /practice/steps {"mode":"videos","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"videos","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 > GET /videos/creators?lang=de
 button "web.beta.labelweb.beta.help"
@@ -2628,7 +2628,7 @@ exports[`takes a suggested video, and says why a link was not taken 1`] = `
 > GET /settings
 > GET /me
 > GET /videos?page=1
-> POST /practice/steps {"mode":"videos","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"videos","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 > GET /videos/creators?lang=de
 button "web.beta.labelweb.beta.help"
@@ -2657,7 +2657,7 @@ button "web.learn.videos.creators.choose"
 == press web.learn.videos.creators.choose
 > POST /videos {"suggestion":{"lang":"de","index":0}}
 > GET /videos/1?page=1
-> POST /practice/steps {"mode":"videos","step":"finished","at":"2026-12-05T10:00:00.200Z"}
+> POST /practice/steps {"mode":"videos","step":"finished","at":"2026-12-05T10:00:00Z"}
 - link "web.nav.learn" [/learn/]
 + link "web.learn.videos" [/learn/videos/]
 - web.learn.videos.urlLabel
@@ -2805,7 +2805,7 @@ exports[`turns the pages of the list, and says when it cannot be read 1`] = `
 > GET /settings
 > GET /me
 > GET /videos?page=1
-> POST /practice/steps {"mode":"videos","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"videos","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 > GET /videos/creators?lang=de
 button "web.beta.labelweb.beta.help"
@@ -2850,7 +2850,7 @@ exports[`turns the pages of the list, and says when it cannot be read 2`] = `
 > GET /settings
 > GET /me
 > GET /videos?page=1
-> POST /practice/steps {"mode":"videos","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"videos","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]

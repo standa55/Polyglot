@@ -1,0 +1,693 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`explain 1`] = `
+"
+== open /learn/explain/?lang=en
+> GET /settings
+> GET /me
+> POST /games/explain {"seen":[],"seenStarters":[],"language":"en"}
+> POST /practice/steps {"mode":"explain","step":"opened","at":"2026-12-05T10:00:00Z"}
+> POST /practice/steps {"mode":"explain","step":"started","at":"2026-12-05T10:00:00Z"}
+> GET /dictionary/1/audio/de
+button "web.beta.labelweb.beta.help"
+link "web.learn.hub.group.play" [/learn/games/]
+# web.explain.title
+web.welcome.step(current=1, total=2)
+switch "web.run.sound" [checked=true]
+button "web.games.language: Deutsch" [expanded=false]
+## das Haus
+button "web.audio.listenLabel(text=das Haus)" [busy=false]
+button "web.games.reveal"
+web.explain.task
+web.explain.answerIn Deutsch
+web.explain.placeholder
+input "web.explain.placeholder" [value=""]
+button "web.explain.send" [disabled]
+button "web.snake.skip"
+"
+`;
+
+exports[`expressions 1`] = `
+"
+== open /learn/expressions/?lang=en
+> GET /settings
+> GET /me
+> POST /expressions {"avoid":[],"lang":"en"}
+> POST /practice/steps {"mode":"expressions","step":"opened","at":"2026-12-05T10:00:00Z"}
+> GET /path
+> POST /practice/steps {"mode":"expressions","step":"started","at":"2026-12-05T10:00:00Z"}
+> POST /practice/steps {"mode":"expressions","step":"finished","at":"2026-12-05T10:00:00Z"}
+button "web.beta.labelweb.beta.help"
+link "web.nav.learn" [/learn/]
+# web.learn.expressions
+Deutsch
+button "web.audio.listenLabel(text=Daumen drücken)" [busy=false]
+button "web.explore.phrase" [expanded=false]
+## Daumen drücken
+собака
+Der Hund schläft.
+Der Hund schläft.
+button "web.dictionary.askEtymology"
+link "web.learn.expr.save" [/translate/?q=Daumen%20dr%C3%BCcken]
+button "web.learn.expr.more"
+"
+`;
+
+exports[`feed 1`] = `
+"
+== open /learn/feed/?lang=en
+> GET /settings
+> GET /me
+> POST /practice/steps {"mode":"feed","step":"opened","at":"2026-12-05T10:00:00Z"}
+> POST /games/feed {"seen":[],"seenStarters":[],"again":[],"againStarters":[],"language":"en","byEar":false}
+button "web.beta.labelweb.beta.help"
+link "web.learn.hub.group.play" [/learn/games/]
+# web.feed.title
+## web.feed.level(level=1)
+web.feed.intro
+button "Deutsch" [pressed=false]
+button "English" [pressed=true]
+button "web.feed.allLangs" [pressed=false]
+button "web.feed.way.read" [pressed=true]
+button "web.feed.way.ear" [pressed=false]
+button "web.scene.day" [pressed=true]
+button "web.scene.night" [pressed=false]
+web.feed.calm
+switch "web.feed.calm" [unchecked]
+web.games.threeLivesweb.games.threeLivesHint
+switch "web.games.threeLivesweb.games.threeLivesHint" [unchecked]
+button "web.feed.start"
+
+== press web.feed.start
+> sound
+> POST /practice/steps {"mode":"feed","step":"started","at":"2026-12-05T10:00:00Z"}
+> GET /dictionary/1/audio/de
+> scrolls to web.feed.level(level=1)web.feed.eaten(fe
+- ## web.feed.level(level=1)
+- web.feed.intro
+- button "Deutsch" [pressed=false]
+- button "English" [pressed=true]
+- button "web.feed.allLangs" [pressed=false]
+- button "web.feed.way.read" [pressed=true]
+- button "web.feed.way.ear" [pressed=false]
+- button "web.scene.day" [pressed=true]
+- button "web.scene.night" [pressed=false]
+- web.feed.calm
+- switch "web.feed.calm" [unchecked]
+- web.games.threeLivesweb.games.threeLivesHint
+- switch "web.games.threeLivesweb.games.threeLivesHint" [unchecked]
+- button "web.feed.start"
++ button "web.feed.leave"
++ web.feed.level(level=1)web.feed.eaten(fed=0, goal=2)
++ img "web.feed.starsLeft(count=3)"
++ switch "web.run.sound" [checked=true]
++ button "web.feed.pause"
++ ## web.feed.wants Deutschкошка
++ button "die Katze" [disabled=false]
++ button "kočka" [disabled=false]
++ button "der Hund" [disabled=false]
+focus web.feed.wants Deutschкошка
+"
+`;
+
+exports[`lesson 1`] = `
+"
+== open /learn/lesson/?lang=en
+> GET /settings
+> GET /me
+> GET /lessons
+> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00Z"}
+> GET /path
+button "web.beta.labelweb.beta.help"
+link "web.nav.learn" [/learn/]
+# web.lesson.title
+web.lesson.intro
+web.lesson.language
+combobox "English" [expanded=false]
+web.lesson.sourceLegend
+radio "web.lesson.source.tabweb.lesson.source.tabDesc" [disabled unchecked]
+web.lesson.source.tabweb.lesson.source.tabDesc
+radio "web.lesson.source.screenweb.lesson.source.screenDesc" [disabled unchecked]
+web.lesson.source.screenweb.lesson.source.screenDesc
+radio "web.lesson.source.micweb.lesson.source.micDesc" [checked]
+web.lesson.source.micweb.lesson.source.micDesc
+web.lesson.shareUnavailable
+web.lesson.hint.mic
+button "web.lesson.start"
+web.lesson.left(left=5, limit=8, minutes=60)
+## web.lesson.history
+button "Dec 20, 2026, 5:00 PMweb.talk.historyMistakes(count=6)"
+button "Dec 18, 2026, 9:00 AM"
+
+== press web.lesson.start
++ alert ""
++ web.lesson.error.mic_denied
+"
+`;
+
+exports[`lock 1`] = `
+"
+== open /learn/lock/?lang=en
+> GET /settings
+> GET /me
+> POST /practice/steps {"mode":"lock","step":"opened","at":"2026-12-05T10:00:00Z"}
+button "web.beta.labelweb.beta.help"
+link "web.learn.hub.group.play" [/learn/games/]
+# web.lock.title
+web.lock.intro
+button "Deutsch" [pressed=false]
+button "English" [pressed=true]
+button "web.feed.allLangs" [pressed=false]
+web.lock.level
+button "web.lock.level.easy" [pressed=true]
+button "web.lock.level.medium" [pressed=false]
+button "web.lock.level.hard" [pressed=false]
+web.lock.about.easy
+button "web.feed.start"
+
+== press web.feed.start
+> POST /practice/steps {"mode":"lock","step":"started","at":"2026-12-05T10:00:00Z"}
+- web.lock.intro
+- button "Deutsch" [pressed=false]
+- button "English" [pressed=true]
+- button "web.feed.allLangs" [pressed=false]
+- web.lock.level
+- button "web.lock.level.easy" [pressed=true]
+- button "web.lock.level.medium" [pressed=false]
+- button "web.lock.level.hard" [pressed=false]
+- web.lock.about.easy
+- button "web.feed.start"
++ web.welcome.step(current=1, total=5)
++ button "web.games.language: English" [expanded=false]
++ ## web.lock.clues
++ Tom has a new job. Where is it, what helped him to get it and how does he get there?
++ button "web.audio.listenLabel(text=Tom travels under the ground.)" [busy=false]
++ Tom travels under the ground.
++ button "web.lock.translate(n=1)"
++ button "web.audio.listenLabel(text=There is a lot of money there.)" [busy=false]
++ There is a lot of money there.
++ button "web.lock.translate(n=2)"
++ button "web.audio.listenLabel(text=Tom can prove it with documents.)" [busy=false]
++ Tom can prove it with documents.
++ button "web.lock.translate(n=3)"
++ button "web.audio.listenLabel(text=It was not the driving licence that helped.)" [busy=false]
++ It was not the driving licence that helped.
++ button "web.lock.translate(n=4)"
++ Where?
++ radio "at the library" [unchecked]
++ at the library
++ radio "at the bakery" [unchecked]
++ at the bakery
++ radio "at the bank" [unchecked]
++ at the bank
++ radio "at the museum" [unchecked]
++ at the museum
++ What helped?
++ radio "experience" [unchecked]
++ experience
++ radio "the driving licence" [unchecked]
++ the driving licence
++ radio "patience" [unchecked]
++ patience
++ radio "humour" [unchecked]
++ humour
++ How?
++ radio "by tram" [unchecked]
++ by tram
++ radio "by underground" [unchecked]
++ by underground
++ radio "by bicycle" [unchecked]
++ by bicycle
++ radio "by scooter" [unchecked]
++ by scooter
++ button "web.lock.open" [disabled]
++ button "web.lock.words"
++ button "web.lock.show"
+focus web.lock.clues
+"
+`;
+
+exports[`rules 1`] = `
+"
+== open /learn/rules/?lang=en
+> GET /settings
+> GET /me
+> POST /practice/steps {"mode":"rules","step":"opened","at":"2026-12-05T10:00:00Z"}
+> GET /path
+> GET /rules?lang=en
+button "web.beta.labelweb.beta.help"
+link "web.nav.learn" [/learn/]
+# web.learn.hub.rules.title
+button "Deutsch" [pressed=false]
+button "English" [pressed=true]
+## Background and event
+Tell what was going on and what suddenly happened
+link "web.rules.begin" [/learn/rules/?lesson=en.verb.past-background%2F1]
+## web.rules.returns
+link "Even earlier" [/learn/rules/?back=en.verb.past-perfect]
+link "Adding a detail" [/learn/rules/?back=en.link.relative-extra]
+button "web.rules.all"
+### web.rules.group.verb
+link "Even earlierpast perfect simple, past perfect continuousweb.rules.progress.begun" [/learn/rules/?topic=en.verb.past-perfect]
+### web.rules.group.noun
+link "Order of adjectivesorder of adjectives" [/learn/rules/?topic=en.noun.adjective-order]
+### web.rules.group.link
+link "Adding a detailnon-defining relative clausesweb.rules.progress.sure" [/learn/rules/?topic=en.link.relative-extra]
+"
+`;
+
+exports[`snake 1`] = `
+"
+== open /learn/snake/?lang=en
+> GET /settings
+> GET /me
+> POST /practice/steps {"mode":"snake","step":"opened","at":"2026-12-05T10:00:00Z"}
+> POST /games/snake {"seen":[],"seenStarters":[],"language":"en"}
+> GET /dictionary/1/audio/de
+> scrolls to web.welcome.step(current=1, total=3) Deu
+button "web.beta.labelweb.beta.help"
+link "web.learn.hub.group.play" [/learn/games/]
+# web.snake.title
+web.welcome.step(current=1, total=3)
+switch "web.run.sound" [checked=true]
+button "web.games.language: Deutsch" [expanded=false]
+web.snake.phrase
+web.snake.score(score=0)
+## дом
+web.snake.intro
+button "H" [pressed=false]
+button "S" [pressed=false]
+button "S" [pressed=false]
+button "F" [pressed=false]
+button "S" [pressed=false]
+button "U" [pressed=false]
+button "H" [pressed=false]
+button "A" [pressed=false]
+button "A" [pressed=false]
+button "S" [pressed=false]
+button "S" [pressed=false]
+button "L" [pressed=false]
+button "S" [pressed=false]
+button "H" [pressed=false]
+button "A" [pressed=false]
+button "U" [pressed=false]
+button "das" [pressed=false]
+button "A" [pressed=false]
+button "S" [pressed=false]
+button "A" [pressed=false]
+button "A" [pressed=false]
+button "H" [pressed=false]
+button "S" [pressed=false]
+button "A" [pressed=false]
+button "H" [pressed=false]
+button "web.snake.hint"
+button "web.snake.skip"
+"
+`;
+
+exports[`the learner's own choice comes back without the plan > kept 1`] = `"{"day":"2026-12-5","game":{"seed":"audit","languageCode":"de","level":"C1","items":[{"entryId":1,"answer":"das Haus","clue":"дом","kind":"expression"},{"entryId":null,"starterId":"bottle","answer":"Flasche","clue":"собака","kind":"word"},{"entryId":3,"answer":"die Katze","clue":"кошка","kind":"expression"}],"index":0,"board":{"size":5,"cells":[{"type":"letter","value":"H"},{"type":"letter","value":"S"},{"type":"letter","value":"S"},{"type":"letter","value":"F"},{"type":"letter","value":"S"},{"type":"letter","value":"U"},{"type":"letter","value":"H"},{"type":"letter","value":"A"},{"type":"letter","value":"A"},{"type":"letter","value":"S"},{"type":"letter","value":"S"},{"type":"letter","value":"L"},{"type":"letter","value":"S"},{"type":"letter","value":"H"},{"type":"letter","value":"A"},{"type":"letter","value":"U"},{"type":"tile","value":"das"},{"type":"letter","value":"A"},{"type":"letter","value":"S"},{"type":"letter","value":"A"},{"type":"letter","value":"A"},{"type":"letter","value":"H"},{"type":"letter","value":"S"},{"type":"letter","value":"A"},{"type":"letter","value":"H"}],"path":[16,21,20,15,10]},"chain":[],"hint":null,"misses":0,"hinted":false,"results":[],"score":0,"streak":0},"seen":[],"seenStarters":[],"audio":"ok","removed":[],"history":[]}"`;
+
+exports[`the learner's own choice comes back without the plan > kept 2`] = `"{"day":"2026-12-5","game":{"languageCode":"de","items":[{"entryId":1,"answer":"das Haus","clue":"дом","kind":"word","elsewhere":true},{"entryId":null,"starterId":"bottle","answer":"Flasche","clue":"собака","kind":"word"}],"opener":"Das ist etwas, das"},"results":[],"helped":false,"draft":"","seen":[1],"seenStarters":[],"audio":"ok","removed":[]}"`;
+
+exports[`the learner's own choice comes back without the plan > kept 3`] = `"{"level":"easy","locks":[],"index":0,"told":[]}"`;
+
+exports[`the learner's own choice comes back without the plan 1`] = `
+"
+== open /learn/snake/?lang=en
+> GET /settings
+> GET /me
+> POST /practice/steps {"mode":"snake","step":"opened","at":"2026-12-05T10:00:00Z"}
+> POST /games/snake {"seen":[],"seenStarters":[],"language":"en"}
+> GET /dictionary/1/audio/de
+> scrolls to web.welcome.step(current=1, total=3) Deu
+button "web.beta.labelweb.beta.help"
+link "web.learn.hub.group.play" [/learn/games/]
+# web.snake.title
+web.welcome.step(current=1, total=3)
+switch "web.run.sound" [checked=true]
+button "web.games.language: Deutsch" [expanded=false]
+web.snake.phrase
+web.snake.score(score=0)
+## дом
+web.snake.intro
+button "H" [pressed=false]
+button "S" [pressed=false]
+button "S" [pressed=false]
+button "F" [pressed=false]
+button "S" [pressed=false]
+button "U" [pressed=false]
+button "H" [pressed=false]
+button "A" [pressed=false]
+button "A" [pressed=false]
+button "S" [pressed=false]
+button "S" [pressed=false]
+button "L" [pressed=false]
+button "S" [pressed=false]
+button "H" [pressed=false]
+button "A" [pressed=false]
+button "U" [pressed=false]
+button "das" [pressed=false]
+button "A" [pressed=false]
+button "S" [pressed=false]
+button "A" [pressed=false]
+button "A" [pressed=false]
+button "H" [pressed=false]
+button "S" [pressed=false]
+button "A" [pressed=false]
+button "H" [pressed=false]
+button "web.snake.hint"
+button "web.snake.skip"
+"
+`;
+
+exports[`the learner's own choice comes back without the plan 2`] = `
+"
+== open /learn/explain/?lang=en
+> GET /settings
+> GET /me
+> POST /games/explain {"seen":[1],"seenStarters":[],"language":"en"}
+> POST /practice/steps {"mode":"explain","step":"opened","at":"2026-12-05T10:00:00Z"}
+> POST /practice/steps {"mode":"explain","step":"started","at":"2026-12-05T10:00:00Z"}
+> GET /dictionary/1/audio/de
+button "web.beta.labelweb.beta.help"
+link "web.learn.hub.group.play" [/learn/games/]
+# web.explain.title
+web.welcome.step(current=1, total=2)
+switch "web.run.sound" [checked=true]
+button "web.games.language: Deutsch" [expanded=false]
+## das Haus
+button "web.audio.listenLabel(text=das Haus)" [busy=false]
+button "web.games.reveal"
+web.explain.task
+web.explain.answerIn Deutsch
+web.explain.placeholder
+input "web.explain.placeholder" [value=""]
+button "web.explain.send" [disabled]
+button "web.snake.skip"
+"
+`;
+
+exports[`the learner's own choice comes back without the plan 3`] = `
+"
+== open /learn/lock/?lang=en
+> GET /settings
+> GET /me
+> POST /practice/steps {"mode":"lock","step":"opened","at":"2026-12-05T10:00:00Z"}
+button "web.beta.labelweb.beta.help"
+link "web.learn.hub.group.play" [/learn/games/]
+# web.lock.title
+web.lock.intro
+button "Deutsch" [pressed=false]
+button "English" [pressed=true]
+button "web.feed.allLangs" [pressed=false]
+web.lock.level
+button "web.lock.level.easy" [pressed=true]
+button "web.lock.level.medium" [pressed=false]
+button "web.lock.level.hard" [pressed=false]
+web.lock.about.easy
+button "web.feed.start"
+"
+`;
+
+exports[`words begin in the language of the plan they were opened from, or of the one followed 1`] = `
+"
+== open /learn/pick/?lang=de
+> GET /settings
+> GET /me
+> GET /word-picker/presets
+> POST /practice/steps {"mode":"pick","step":"opened","at":"2026-12-05T10:00:00Z"}
+> GET /path
+button "web.beta.labelweb.beta.help"
+link "web.nav.learn" [/learn/]
+# web.learn.pick
+web.learn.pick.intro
+web.learn.pick.chooseLang
+combobox "Deutsch" [expanded=false]
+button "Untranslatable"
+button "False friends"
+button "Untranslatable"
+button "False friends"
+button "Untranslatable"
+button "False friends"
+button "web.learn.pick.otherTopics"
+
+== press web.learn.pick.otherTopics
+
+== the last topic
+> POST /practice/steps {"mode":"pick","step":"started","at":"2026-12-05T10:00:00Z"}
+> POST /word-picker/sets {"presetId":4,"lang":"de"}
+> POST /practice/steps {"mode":"pick","step":"finished","at":"2026-12-05T10:00:00Z"}
+- web.learn.pick.intro
+- web.learn.pick.chooseLang
+- combobox "Deutsch" [expanded=false]
+- button "Untranslatable"
+- button "False friends"
+- button "Untranslatable"
+- button "False friends"
+- button "Untranslatable"
+- button "False friends"
++ ## Untranslatable
++ Deutsch
++ button "web.audio.listenLabel(text=Hund)" [busy=false]
++ button "web.translate.save"
++ button "web.explore.word" [expanded=false]
++ ### Hund
++ собака
++ Der Hund schläft.
++ собака
++ button "web.dictionary.askEtymology"
++ Deutsch
++ button "web.audio.listenLabel(text=Zug)" [busy=false]
++ button "web.translate.removeFromDictionary"
++ button "web.explore.word" [expanded=false]
++ ### Zug
++ собака
++ Der Hund schläft.
++ собака
++ button "web.dictionary.askEtymology"
++ Deutsch
++ button "web.audio.listenLabel(text=Hund)" [busy=false]
++ button "web.translate.save"
++ button "web.explore.word" [expanded=false]
++ ### Hund
++ собака
++ Der Hund schläft.
++ собака
++ button "web.dictionary.askEtymology"
++ button "web.learn.pick.saveAll"
++ button "web.learn.pick.more"
+focus lost
+"
+`;
+
+exports[`words begin in the language of the plan they were opened from, or of the one followed 2`] = `
+"
+== open /learn/pick/?lang=ja
+> GET /settings
+> GET /me
+> GET /word-picker/presets
+> POST /practice/steps {"mode":"pick","step":"opened","at":"2026-12-05T10:00:00Z"}
+> GET /path
+button "web.beta.labelweb.beta.help"
+link "web.nav.learn" [/learn/]
+# web.learn.pick
+web.learn.pick.intro
+web.learn.pick.chooseLang
+combobox "Deutsch" [expanded=false]
+button "Untranslatable"
+button "False friends"
+button "Untranslatable"
+button "False friends"
+button "Untranslatable"
+button "False friends"
+button "web.learn.pick.otherTopics"
+
+== press web.learn.pick.otherTopics
+
+== the last topic
+> POST /practice/steps {"mode":"pick","step":"started","at":"2026-12-05T10:00:00Z"}
+> POST /word-picker/sets {"presetId":4,"lang":"de"}
+> POST /practice/steps {"mode":"pick","step":"finished","at":"2026-12-05T10:00:00Z"}
+- web.learn.pick.intro
+- web.learn.pick.chooseLang
+- combobox "Deutsch" [expanded=false]
+- button "Untranslatable"
+- button "False friends"
+- button "Untranslatable"
+- button "False friends"
+- button "Untranslatable"
+- button "False friends"
++ ## Untranslatable
++ Deutsch
++ button "web.audio.listenLabel(text=Hund)" [busy=false]
++ button "web.translate.save"
++ button "web.explore.word" [expanded=false]
++ ### Hund
++ собака
++ Der Hund schläft.
++ собака
++ button "web.dictionary.askEtymology"
++ Deutsch
++ button "web.audio.listenLabel(text=Zug)" [busy=false]
++ button "web.translate.removeFromDictionary"
++ button "web.explore.word" [expanded=false]
++ ### Zug
++ собака
++ Der Hund schläft.
++ собака
++ button "web.dictionary.askEtymology"
++ Deutsch
++ button "web.audio.listenLabel(text=Hund)" [busy=false]
++ button "web.translate.save"
++ button "web.explore.word" [expanded=false]
++ ### Hund
++ собака
++ Der Hund schläft.
++ собака
++ button "web.dictionary.askEtymology"
++ button "web.learn.pick.saveAll"
++ button "web.learn.pick.more"
+focus lost
+"
+`;
+
+exports[`words begin in the language of the plan they were opened from, or of the one followed 3`] = `
+"
+== open /learn/pick/
+> GET /settings
+> GET /me
+> GET /word-picker/presets
+> POST /practice/steps {"mode":"pick","step":"opened","at":"2026-12-05T10:00:00Z"}
+> GET /path
+button "web.beta.labelweb.beta.help"
+link "web.nav.learn" [/learn/]
+# web.learn.pick
+web.learn.pick.intro
+web.learn.pick.chooseLang
+combobox "English" [expanded=false]
+button "Untranslatable"
+button "False friends"
+button "Untranslatable"
+button "False friends"
+button "Untranslatable"
+button "False friends"
+button "web.learn.pick.otherTopics"
+
+== press web.learn.pick.otherTopics
+
+== the last topic
+> POST /practice/steps {"mode":"pick","step":"started","at":"2026-12-05T10:00:00Z"}
+> POST /word-picker/sets {"presetId":4,"lang":"en"}
+> POST /practice/steps {"mode":"pick","step":"finished","at":"2026-12-05T10:00:00Z"}
+- web.learn.pick.intro
+- web.learn.pick.chooseLang
+- combobox "English" [expanded=false]
+- button "Untranslatable"
+- button "False friends"
+- button "Untranslatable"
+- button "False friends"
+- button "Untranslatable"
+- button "False friends"
++ ## Untranslatable
++ Deutsch
++ button "web.audio.listenLabel(text=Hund)" [busy=false]
++ button "web.translate.save"
++ button "web.explore.word" [expanded=false]
++ ### Hund
++ собака
++ Der Hund schläft.
++ собака
++ button "web.dictionary.askEtymology"
++ Deutsch
++ button "web.audio.listenLabel(text=Zug)" [busy=false]
++ button "web.translate.removeFromDictionary"
++ button "web.explore.word" [expanded=false]
++ ### Zug
++ собака
++ Der Hund schläft.
++ собака
++ button "web.dictionary.askEtymology"
++ Deutsch
++ button "web.audio.listenLabel(text=Hund)" [busy=false]
++ button "web.translate.save"
++ button "web.explore.word" [expanded=false]
++ ### Hund
++ собака
++ Der Hund schläft.
++ собака
++ button "web.dictionary.askEtymology"
++ button "web.learn.pick.saveAll"
++ button "web.learn.pick.more"
+focus lost
+"
+`;
+
+exports[`words begin in the language of the plan they were opened from, or of the one followed 4`] = `
+"
+== open /learn/pick/
+> GET /settings
+> GET /me
+> GET /word-picker/presets
+> POST /practice/steps {"mode":"pick","step":"opened","at":"2026-12-05T10:00:00Z"}
+button "web.beta.labelweb.beta.help"
+link "web.nav.learn" [/learn/]
+# web.learn.pick
+web.learn.pick.intro
+web.learn.pick.chooseLang
+combobox "Deutsch" [expanded=false]
+button "Untranslatable"
+button "False friends"
+button "Untranslatable"
+button "False friends"
+button "Untranslatable"
+button "False friends"
+button "web.learn.pick.otherTopics"
+
+== press web.learn.pick.otherTopics
+
+== the last topic
+> POST /practice/steps {"mode":"pick","step":"started","at":"2026-12-05T10:00:00Z"}
+> POST /word-picker/sets {"presetId":4,"lang":"de"}
+> POST /practice/steps {"mode":"pick","step":"finished","at":"2026-12-05T10:00:00Z"}
+- web.learn.pick.intro
+- web.learn.pick.chooseLang
+- combobox "Deutsch" [expanded=false]
+- button "Untranslatable"
+- button "False friends"
+- button "Untranslatable"
+- button "False friends"
+- button "Untranslatable"
+- button "False friends"
++ ## Untranslatable
++ Deutsch
++ button "web.audio.listenLabel(text=Hund)" [busy=false]
++ button "web.translate.save"
++ button "web.explore.word" [expanded=false]
++ ### Hund
++ собака
++ Der Hund schläft.
++ собака
++ button "web.dictionary.askEtymology"
++ Deutsch
++ button "web.audio.listenLabel(text=Zug)" [busy=false]
++ button "web.translate.removeFromDictionary"
++ button "web.explore.word" [expanded=false]
++ ### Zug
++ собака
++ Der Hund schläft.
++ собака
++ button "web.dictionary.askEtymology"
++ Deutsch
++ button "web.audio.listenLabel(text=Hund)" [busy=false]
++ button "web.translate.save"
++ button "web.explore.word" [expanded=false]
++ ### Hund
++ собака
++ Der Hund schläft.
++ собака
++ button "web.dictionary.askEtymology"
++ button "web.learn.pick.saveAll"
++ button "web.learn.pick.more"
+focus lost
+"
+`;

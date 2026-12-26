@@ -5,7 +5,7 @@ exports[`is played in another language, or in all of them 1`] = `
 == open /learn/lock/
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"lock","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"lock","step":"opened","at":"2026-12-05T10:00:00Z"}
 button "web.beta.labelweb.beta.help"
 link "web.learn.hub.group.play" [/learn/games/]
 # web.lock.title
@@ -27,7 +27,7 @@ button "web.feed.start"
 + button "web.feed.allLangs" [pressed=true]
 
 == press web.feed.start
-> POST /practice/steps {"mode":"lock","step":"started","at":"2026-12-05T10:00:00.250Z"}
+> POST /practice/steps {"mode":"lock","step":"started","at":"2026-12-05T10:00:00Z"}
 - web.lock.intro
 - button "Deutsch" [pressed=false]
 - button "English" [pressed=false]
@@ -97,7 +97,7 @@ focus web.lock.clues
 focus web.feed.allLangs
 
 == press Deutsch
-> POST /practice/steps {"mode":"lock","step":"started","at":"2026-12-05T10:00:00.400Z"}
+> POST /practice/steps {"mode":"lock","step":"started","at":"2026-12-05T10:00:00Z"}
 - button "web.games.language: web.feed.allLangs" [expanded=true]
 + button "web.games.language: Deutsch" [expanded=false]
 - Deutsch
@@ -408,7 +408,7 @@ exports[`opens five locks, with a wrong code, a translation and a code shown 1`]
 == open /learn/lock/
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"lock","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"lock","step":"opened","at":"2026-12-05T10:00:00Z"}
 button "web.beta.labelweb.beta.help"
 link "web.learn.hub.group.play" [/learn/games/]
 # web.lock.title
@@ -432,7 +432,7 @@ button "web.feed.start"
 + web.lock.about.medium
 
 == press web.feed.start
-> POST /practice/steps {"mode":"lock","step":"started","at":"2026-12-05T10:00:00.250Z"}
+> POST /practice/steps {"mode":"lock","step":"started","at":"2026-12-05T10:00:00Z"}
 - web.lock.intro
 - button "Deutsch" [pressed=true]
 - button "English" [pressed=false]
@@ -709,7 +709,7 @@ exports[`opens five locks, with a wrong code, a translation and a code shown 2`]
 == open /learn/lock/
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"lock","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"lock","step":"opened","at":"2026-12-05T10:00:00Z"}
 button "web.beta.labelweb.beta.help"
 link "web.learn.hub.group.play" [/learn/games/]
 # web.lock.title
@@ -1060,7 +1060,7 @@ focus web.lock.dial(n=3)
 focus web.welcome.finish
 
 == press web.welcome.finish
-> POST /practice/steps {"mode":"lock","step":"finished","at":"2026-12-05T10:00:01.000Z"}
+> POST /practice/steps {"mode":"lock","step":"finished","at":"2026-12-05T10:00:01Z"}
 > POST /games/lock/phrases/saved {"ids":["de-interview-0-0","de-interview-0-1","de-interview-0-2","de-interview-0-3","de-interview-1-0","de-interview-1-1","de-interview-1-2","de-interview-1-3","de-interview-2-0","de-interview-2-1","de-interview-2-2","de-interview-2-3","de-doctor-0-0","de-doctor-0-1","de-doctor-0-2","de-doctor-0-3","de-doctor-1-0","de-doctor-1-1","de-doctor-1-2","de-doctor-1-3","de-doctor-2-0","de-doctor-2-1","de-doctor-2-2","de-doctor-2-3","de-parcel-0-0","de-parcel-0-1","de-parcel-0-2","de-parcel-0-3","de-parcel-1-0","de-parcel-1-1","de-parcel-1-2","de-parcel-1-3","de-parcel-2-0","de-parcel-2-1","de-parcel-2-2","de-parcel-2-3","de-flat-0-0","de-flat-0-1","de-flat-0-2","de-flat-0-3","de-flat-1-0","de-flat-1-1","de-flat-1-2","de-flat-1-3","de-flat-2-0","de-flat-2-1","de-flat-2-2","de-flat-2-3"]}
 - web.welcome.step(current=5, total=5)
 - button "web.games.language: Deutsch" [expanded=false]
@@ -1293,7 +1293,7 @@ focus web.snake.done
 
 == press web.translate.save (2)
 > POST /games/lock/phrases {"id":"de-interview-0-1"}
-> POST /practice/steps {"mode":"lock","step":"saved","at":"2026-12-05T10:00:01.100Z"}
+> POST /practice/steps {"mode":"lock","step":"saved","at":"2026-12-05T10:00:01Z"}
 - button "web.translate.save: die Bäckerei"
 + button "web.translate.saved: die Bäckerei" [disabled=true]
 

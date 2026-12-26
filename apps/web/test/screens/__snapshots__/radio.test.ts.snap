@@ -38,7 +38,7 @@ exports[`catches six waves: wrong first, slowly, given up, and keeps their words
 == open /learn/radio/
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"radio","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"radio","step":"opened","at":"2026-12-05T10:00:00Z"}
 button "web.beta.labelweb.beta.help"
 link "web.learn.hub.group.play" [/learn/games/]
 # web.learn.hub.radio.title
@@ -55,7 +55,7 @@ switch "web.run.sound" [checked]
 button "web.radio.start"
 
 == press web.radio.start
-> POST /practice/steps {"mode":"radio","step":"started","at":"2026-12-05T10:00:00.100Z"}
+> POST /practice/steps {"mode":"radio","step":"started","at":"2026-12-05T10:00:00Z"}
 > GET /run/audio/a2-idiom-10.mp3
 > scrolls to web.radio.signal.noise
 > plays /run/audio/a2-idiom-10.mp3
@@ -183,7 +183,7 @@ focus It's a small world: I know him too!
 
 == press web.translate.save
 > POST /games/radio/words {"id":"a2-idiom-10","word":"it's"}
-> POST /practice/steps {"mode":"radio","step":"saved","at":"2026-12-05T10:00:02.000Z"}
+> POST /practice/steps {"mode":"radio","step":"saved","at":"2026-12-05T10:00:02Z"}
 - button "web.translate.save: it's" [pressed=false]
 + button "web.translate.saved: it's" [pressed=true]
 
@@ -711,7 +711,7 @@ focus web.radio.ask
 focus Better late than never.
 
 == press web.welcome.finish
-> POST /practice/steps {"mode":"radio","step":"finished","at":"2026-12-05T10:00:08.300Z"}
+> POST /practice/steps {"mode":"radio","step":"finished","at":"2026-12-05T10:00:08Z"}
 > POST /games/radio/phrases/saved {"ids":["a2-idiom-10","a2-confusing-2","a2-collocation-8","a2-phrasal-1","a2-preposition-2","a2-idiom-5"]}
 - web.welcome.step(current=6, total=6)
 - switch "web.run.sound" [checked=true]
@@ -776,7 +776,7 @@ exports[`goes on in writing without the recordings 1`] = `
 == open /learn/radio/
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"radio","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"radio","step":"opened","at":"2026-12-05T10:00:00Z"}
 button "web.beta.labelweb.beta.help"
 link "web.learn.hub.group.play" [/learn/games/]
 # web.learn.hub.radio.title
@@ -809,7 +809,7 @@ button "web.radio.start"
 + B1 · web.level.B1
 
 == press web.radio.start
-> POST /practice/steps {"mode":"radio","step":"started","at":"2026-12-05T10:00:00.400Z"}
+> POST /practice/steps {"mode":"radio","step":"started","at":"2026-12-05T10:00:00Z"}
 > GET /run/audio/b1-phrasal-9.mp3
 > scrolls to web.radio.signal.noise
 - web.radio.intro
@@ -871,7 +871,7 @@ exports[`is played by the bar with the sound off, and by the translation when a 
 == open /learn/radio/
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"radio","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"radio","step":"opened","at":"2026-12-05T10:00:00Z"}
 button "web.beta.labelweb.beta.help"
 link "web.learn.hub.group.play" [/learn/games/]
 # web.learn.hub.radio.title
@@ -888,7 +888,7 @@ switch "web.run.sound" [unchecked]
 button "web.radio.start"
 
 == press web.radio.start
-> POST /practice/steps {"mode":"radio","step":"started","at":"2026-12-05T10:00:00.100Z"}
+> POST /practice/steps {"mode":"radio","step":"started","at":"2026-12-05T10:00:00Z"}
 > scrolls to web.radio.signal.noise
 - web.radio.intro
 - web.run.level

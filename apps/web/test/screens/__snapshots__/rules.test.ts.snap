@@ -5,10 +5,10 @@ exports[`goes on with a lesson begun before, and with a topic that came back 1`]
 == open /learn/rules/?lesson=en.verb.past-background/1
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"rules","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"rules","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 > GET /rules/lesson?id=en.verb.past-background%2F1
-> POST /practice/steps {"mode":"rules","step":"started","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"rules","step":"started","at":"2026-12-05T10:00:00Z"}
 button "web.beta.labelweb.beta.help"
 # web.learn.hub.rules.title
 English
@@ -127,7 +127,7 @@ focus web.rules.own
 
 == press web.rules.skip
 > POST /rules/lesson {"id":"en.verb.past-background/1","part":3,"answers":{"one":"wrong","two":"right","three":"right","four":"right","five":"right","six":"right"}}
-> POST /practice/steps {"mode":"rules","step":"finished","at":"2026-12-05T10:00:03.700Z"}
+> POST /practice/steps {"mode":"rules","step":"finished","at":"2026-12-05T10:00:03Z"}
 - progressbar "web.rules.progressLabel" [valuenow=75]
 + progressbar "web.rules.progressLabel" [valuenow=100]
 - ## web.rules.own
@@ -172,10 +172,10 @@ exports[`goes on with a lesson begun before, and with a topic that came back 2`]
 == open /learn/rules/?back=en.verb.past-background
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"rules","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"rules","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 > GET /rules/return?id=en.verb.past-background
-> POST /practice/steps {"mode":"rules","step":"started","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"rules","step":"started","at":"2026-12-05T10:00:00Z"}
 button "web.beta.labelweb.beta.help"
 # web.learn.hub.rules.title
 English
@@ -251,7 +251,7 @@ focus web.rules.next
 
 == press web.rules.next
 > POST /rules/return {"topicId":"en.verb.past-background","step":0,"dueOn":"2026-12-01","answers":{"one":"wrong","two":"right"},"claimed":["one"]}
-> POST /practice/steps {"mode":"rules","step":"finished","at":"2026-12-05T10:00:02.500Z"}
+> POST /practice/steps {"mode":"rules","step":"finished","at":"2026-12-05T10:00:02Z"}
 - progressbar "web.rules.progressLabel" [valuenow=50]
 + progressbar "web.rules.progressLabel" [valuenow=100]
 - Background and event
@@ -297,10 +297,10 @@ exports[`goes on with a lesson begun before, and with a topic that came back 3`]
 == open /learn/rules/?back=en.verb.past-background
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"rules","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"rules","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 > GET /rules/return?id=en.verb.past-background
-> POST /practice/steps {"mode":"rules","step":"started","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"rules","step":"started","at":"2026-12-05T10:00:00Z"}
 button "web.beta.labelweb.beta.help"
 # web.learn.hub.rules.title
 English
@@ -405,7 +405,7 @@ exports[`lists what is due and opens the topics 1`] = `
 == open /learn/rules/
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"rules","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"rules","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 > GET /rules
 button "web.beta.labelweb.beta.help"
@@ -576,10 +576,10 @@ exports[`takes a lesson from its text to the end, with the missed ones once more
 == open /learn/rules/?lesson=en.verb.past-background/1
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"rules","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"rules","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 > GET /rules/lesson?id=en.verb.past-background%2F1
-> POST /practice/steps {"mode":"rules","step":"started","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"rules","step":"started","at":"2026-12-05T10:00:00Z"}
 button "web.beta.labelweb.beta.help"
 # web.learn.hub.rules.title
 English
@@ -999,7 +999,7 @@ focus web.rules.compare I was cooking dinner when the lights went
 
 == press web.rules.next
 > POST /rules/lesson {"id":"en.verb.past-background/1","part":3,"answers":{"one":"right","two":"wrong","three":"never","four":"right","five":"right","six":"right"}}
-> POST /practice/steps {"mode":"rules","step":"finished","at":"2026-12-05T10:00:11.400Z"}
+> POST /practice/steps {"mode":"rules","step":"finished","at":"2026-12-05T10:00:11Z"}
 - progressbar "web.rules.progressLabel" [valuenow=91]
 + progressbar "web.rules.progressLabel" [valuenow=100]
 - ## web.rules.own
@@ -1042,7 +1042,7 @@ focus web.rules.checkText
 == press web.rules.next
 > GET /rules?lang=en
 > GET /rules/lesson?id=en.verb.past-background%2F1
-> POST /practice/steps {"mode":"rules","step":"started","at":"2026-12-05T10:00:12.300Z"}
+> POST /practice/steps {"mode":"rules","step":"started","at":"2026-12-05T10:00:12Z"}
 - progressbar "web.rules.progressLabel" [valuenow=100]
 + progressbar "web.rules.progressLabel" [valuenow=0]
 - ## web.rules.can(can=show what was going on and what suddenly happened)

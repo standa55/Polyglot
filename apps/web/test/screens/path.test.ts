@@ -2,7 +2,7 @@
  * Spec — the Path: the way in (how to study, the level, the topics, the plan), the plan of the day, a skill played as a
  * scene, the bar that leads through the day over other pages, and what was done so far.
  */
-import { it } from "vitest";
+import { expect, it } from "vitest";
 import { fixtures } from "../../scripts/visual-audit/fixtures.mjs";
 import { type Answers, expectStory, Late, OFFLINE, openScreen, Refusal, type Screen } from "./screen";
 
@@ -97,16 +97,50 @@ it("shows the plan of the day and keeps what is changed in it", async () => {
   await screen.press("web.path.level.change");
   screen.answer({ "PUT /path": new Refusal(500) });
   await screen.press("web.path.minutesOption(n=60)");
-  await screen.press("web.path.topics.mine");
-  await screen.press("web.path.topics.choose");
+  await screen.wait(500);
   await screen.press("web.common.done");
+  await screen.press("web.path.settings");
+  await screen.press("web.path.topics.mine");
+  await screen.press("web.path.topic.travel");
+  await screen.type("web.path.topics.own", "Pottery");
+  await screen.press("web.common.done");
+  await screen.press("web.path.reminders");
+  await screen.press("web.common.done");
+  await screen.press("web.dictionary.close");
   await screen.press("Deutsch");
   await screen.press("English");
+  await screen.press("web.path.settings");
+  await screen.press("web.path.change");
   await screen.press("web.path.level.again");
   await screen.press("web.push.noticeClose");
+  await screen.press("web.path.level.change");
   await screen.press("web.path.other");
   await screen.press("web.path.choice.free");
   expectStory(screen);
+});
+
+it("shows the plan a reminder names, else the one last looked at, else the one set out on today", async () => {
+  const german = { ...language, lang: "de", plan: { ...plan, started: true } };
+  const both = { "GET /path": { languages: [language, german] } };
+  const lookedAt = { "web.path.lang": "en" };
+  const reminded = await open(both, "/path/?lang=de", lookedAt);
+  expectStory(reminded);
+  expect([window.location.search, localStorage.getItem("web.path.lang")]).toMatchSnapshot("kept");
+  expectStory(await open(both, "/path/", lookedAt));
+  expectStory(await open(both));
+  expect(localStorage.getItem("web.path.lang")).toMatchSnapshot("kept");
+});
+
+it("goes on after a finished day in the language of the plan", async () => {
+  const done = withPlan({ started: true, tasks: allDone });
+  const screen = await open({ "GET /path": done });
+  expectStory(screen);
+  expectStory(
+    await openScreen("snake", "/learn/snake/?lang=de", {
+      answers: { "GET /me": learner(), "GET /path": done },
+      whole: true,
+    }),
+  );
 });
 
 const SHORT = { days: 7, day: 1, over: false, practised: [] };

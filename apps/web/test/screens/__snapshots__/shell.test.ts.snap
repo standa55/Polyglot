@@ -5,7 +5,7 @@ exports[`closes a page that was closed for the learner 1`] = `
 == open /learn/talk/
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"talk","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"talk","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 link "Polyglot Monster. web.nav.translate" [/translate/]
 button "web.nav.collapseMenu" [expanded=true]
@@ -43,7 +43,7 @@ exports[`closes a page that was closed for the learner 2`] = `
 == open /learn/radio/
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"radio","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"radio","step":"opened","at":"2026-12-05T10:00:00Z"}
 link "Polyglot Monster. web.nav.translate" [/translate/]
 button "web.nav.collapseMenu" [expanded=true]
 ## web.nav.group.study

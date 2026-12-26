@@ -28,6 +28,31 @@ it("turns a card and answers it, and says when an answer did not arrive", async 
   expectStory(screen);
 });
 
+it("takes only one tap of a double tap, on the answer and on a grade", async () => {
+  const screen = await open({ "POST /review/1": dealt(2, "Katze") });
+  await screen.press("web.review.reveal");
+  await screen.press("web.review.good");
+  await screen.wait(400);
+  await screen.press("web.review.good");
+  await screen.press("web.review.reveal");
+  await screen.wait(400);
+  await screen.press("web.review.reveal");
+  expectStory(screen);
+});
+
+it("asks for the language of the plan, and folds the others away", async () => {
+  const details = card.detail.details.flatMap((one: object) => ["en", "cs"].map((lang) => ({ ...one, lang })));
+  const own = { ...card, detail: { ...card.detail, sourceLang: "ru", details } };
+  const native = { ...plain["GET /settings"], nativeLang: "ru", learningLangs: ["en", "cs"] };
+  const answers = { "GET /settings": native, "GET /review/next": { card: own, dueCount } };
+  for (const search of ["", "?day=2026-12-04&lang=cs"]) {
+    const screen = await open(answers, search);
+    await screen.press("web.review.reveal");
+    if (search) await screen.press("web.review.otherLanguages");
+    expectStory(screen);
+  }
+});
+
 it("studies the words of one day again, in one language", async () => {
   const none = { card: null, dueCount: 0 };
   const screen = await open({ "GET /review/next": none }, "?day=2026-12-04&lang=de");

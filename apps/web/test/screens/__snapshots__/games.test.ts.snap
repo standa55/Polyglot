@@ -8,8 +8,8 @@ exports[`explains words to the monster 1`] = `
 > GET /settings
 > GET /me
 > POST /games/explain {"seen":[],"seenStarters":[]}
-> POST /practice/steps {"mode":"explain","step":"opened","at":"2026-12-05T10:00:00.000Z"}
-> POST /practice/steps {"mode":"explain","step":"started","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"explain","step":"opened","at":"2026-12-05T10:00:00Z"}
+> POST /practice/steps {"mode":"explain","step":"started","at":"2026-12-05T10:00:00Z"}
 > GET /dictionary/1/audio/de
 button "web.beta.labelweb.beta.help"
 link "web.learn.hub.group.play" [/learn/games/]
@@ -75,7 +75,7 @@ focus web.snake.next
 
 == press web.translate.save: wohnen
 > POST /games/explain/words {"text":"wohnen","language":"de"}
-> POST /practice/steps {"mode":"explain","step":"saved","at":"2026-12-05T10:00:00.400Z"}
+> POST /practice/steps {"mode":"explain","step":"saved","at":"2026-12-05T10:00:00Z"}
 - button "web.translate.save: wohnen"
 + button "web.translate.saved: wohnen" [disabled=true]
 
@@ -142,7 +142,7 @@ focus Flasche
 > sound
 > sound
 > POST /games/explain/descriptions {"word":{"starterId":"bottle"},"language":"de","description":"Es hat ein Dach","helped":false}
-> POST /practice/steps {"mode":"explain","step":"finished","at":"2026-12-05T10:00:00.900Z"}
+> POST /practice/steps {"mode":"explain","step":"finished","at":"2026-12-05T10:00:00Z"}
 > sound
 > scrolls to web.talk.you: Es hat ein Dach web.explai
 - button "web.games.reveal"
@@ -214,14 +214,14 @@ focus web.snake.done
 
 == press web.translate.save: Flasche
 > POST /games/snake/starters {"id":"bottle","language":"de"}
-> POST /practice/steps {"mode":"explain","step":"saved","at":"2026-12-05T10:00:01.100Z"}
+> POST /practice/steps {"mode":"explain","step":"saved","at":"2026-12-05T10:00:01Z"}
 - web.games.newWord
 - button "web.translate.save: Flasche"
 + button "web.translate.saved: Flasche" [disabled=true]
 
 == press web.snake.again
 > POST /games/explain {"seen":[1],"seenStarters":["bottle"]}
-> POST /practice/steps {"mode":"explain","step":"started","at":"2026-12-05T10:00:01.200Z"}
+> POST /practice/steps {"mode":"explain","step":"started","at":"2026-12-05T10:00:01Z"}
 - ## web.snake.done
 + web.welcome.step(current=1, total=2)
 + switch "web.run.sound" [checked=true]
@@ -264,7 +264,7 @@ exports[`feeds by ear, and writes the word that cannot be heard 1`] = `
 == open /learn/feed/
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"feed","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"feed","step":"opened","at":"2026-12-05T10:00:00Z"}
 > POST /games/feed {"seen":[],"seenStarters":[],"again":[],"againStarters":[],"language":"de","byEar":false}
 button "web.beta.labelweb.beta.help"
 link "web.learn.hub.group.play" [/learn/games/]
@@ -295,7 +295,7 @@ button "web.feed.start"
 == press web.feed.start
 > sound
 > POST /games/feed {"seen":[],"seenStarters":[],"again":[],"againStarters":[],"language":"de","byEar":true}
-> POST /practice/steps {"mode":"feed","step":"started","at":"2026-12-05T10:00:00.200Z"}
+> POST /practice/steps {"mode":"feed","step":"started","at":"2026-12-05T10:00:00Z"}
 > GET /dictionary/1/audio/de
 > GET /games/snake/starters/audio?id=bottle&language=de
 > scrolls to web.feed.level(level=1)web.feed.eaten(fe
@@ -330,7 +330,7 @@ focus web.feed.ear.says Deutsch
 > sound
 
 == feeds sweet 1
-> POST /games/feed/words/1 {"result":"fed","practice":false,"answerId":"00000000-0000-0000-0000-000000000003","at":"2026-12-05T10:00:00.400Z","lang":"de"}
+> POST /games/feed/words/1 {"result":"fed","practice":false,"answerId":"00000000-0000-0000-0000-000000000003","at":"2026-12-05T10:00:00Z","lang":"de"}
 - web.feed.level(level=1)web.feed.eaten(fed=0, goal=2)
 + web.feed.level(level=1)web.feed.eaten(fed=1, goal=2)
 - button "web.feed.pause"
@@ -366,7 +366,7 @@ focus web.feed.ear.says Deutsch
 + Flasche
 
 == feeds sweet 3
-> POST /games/feed/starters/played {"result":"missed","practice":false,"given":"das Haus","answerId":"00000000-0000-0000-0000-000000000005","at":"2026-12-05T10:00:02.700Z","id":"bottle","language":"de"}
+> POST /games/feed/starters/played {"result":"missed","practice":false,"given":"das Haus","answerId":"00000000-0000-0000-0000-000000000005","at":"2026-12-05T10:00:02Z","id":"bottle","language":"de"}
 - img "web.feed.starsLeft(count=3)"
 + img "web.feed.starsLeft(count=2)"
 - button "web.feed.pause"
@@ -417,7 +417,7 @@ exports[`feeds the monster to the end of a level 1`] = `
 == open /learn/feed/
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"feed","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"feed","step":"opened","at":"2026-12-05T10:00:00Z"}
 > POST /games/feed {"seen":[],"seenStarters":[],"again":[],"againStarters":[],"language":"de","byEar":false}
 button "web.beta.labelweb.beta.help"
 link "web.learn.hub.group.play" [/learn/games/]
@@ -443,7 +443,7 @@ button "web.feed.start"
 
 == press web.feed.start
 > sound
-> POST /practice/steps {"mode":"feed","step":"started","at":"2026-12-05T10:00:00.200Z"}
+> POST /practice/steps {"mode":"feed","step":"started","at":"2026-12-05T10:00:00Z"}
 > GET /dictionary/1/audio/de
 > scrolls to web.feed.level(level=1)web.feed.eaten(fe
 - ## web.feed.level(level=1)
@@ -472,7 +472,7 @@ button "web.feed.start"
 focus web.feed.wants Deutschкошка
 
 == feeds sweet 1
-> POST /games/feed/words/1 {"result":"fed","practice":false,"answerId":"00000000-0000-0000-0000-000000000003","at":"2026-12-05T10:00:00.300Z","lang":"de"}
+> POST /games/feed/words/1 {"result":"fed","practice":false,"answerId":"00000000-0000-0000-0000-000000000003","at":"2026-12-05T10:00:00Z","lang":"de"}
 > sound
 - web.feed.level(level=1)web.feed.eaten(fed=0, goal=2)
 + web.feed.level(level=1)web.feed.eaten(fed=1, goal=2)
@@ -501,7 +501,7 @@ focus web.feed.wants Deutschкошка
 + button "die Großmutter" [disabled=false]
 
 == feeds sweet 1
-> POST /games/feed/starters/played {"result":"missed","practice":false,"given":"láhev","answerId":"00000000-0000-0000-0000-000000000005","at":"2026-12-05T10:00:01.500Z","id":"bottle","language":"de"}
+> POST /games/feed/starters/played {"result":"missed","practice":false,"given":"láhev","answerId":"00000000-0000-0000-0000-000000000005","at":"2026-12-05T10:00:01Z","id":"bottle","language":"de"}
 > sound
 - img "web.feed.starsLeft(count=3)"
 + img "web.feed.starsLeft(count=2)"
@@ -539,9 +539,9 @@ focus web.snake.next
 focus web.feed.wants Deutschдерево
 
 == feeds sweet 3
-> POST /games/feed/starters/played {"result":"fed","practice":false,"answerId":"00000000-0000-0000-0000-000000000007","at":"2026-12-05T10:00:02.300Z","id":"tree","language":"de"}
+> POST /games/feed/starters/played {"result":"fed","practice":false,"answerId":"00000000-0000-0000-0000-000000000007","at":"2026-12-05T10:00:02Z","id":"tree","language":"de"}
 > sound
-> POST /practice/steps {"mode":"feed","step":"finished","at":"2026-12-05T10:00:02.300Z"}
+> POST /practice/steps {"mode":"feed","step":"finished","at":"2026-12-05T10:00:02Z"}
 - web.feed.level(level=1)web.feed.eaten(fed=1, goal=2)
 + web.feed.level(level=1)web.feed.eaten(fed=2, goal=2)
 - button "web.feed.pause"
@@ -595,7 +595,7 @@ focus web.feed.won
 
 == press web.translate.save: Flasche
 > POST /games/snake/starters {"id":"bottle","language":"de"}
-> POST /practice/steps {"mode":"feed","step":"saved","at":"2026-12-05T10:00:03.500Z"}
+> POST /practice/steps {"mode":"feed","step":"saved","at":"2026-12-05T10:00:03Z"}
 - web.games.newWord
 - button "web.translate.save: Flasche"
 + button "web.translate.saved: Flasche" [disabled=true]
@@ -611,7 +611,7 @@ focus web.feed.won
 
 == press web.feed.saveAll
 > POST /games/snake/starters {"id":"tree","language":"de"}
-> POST /practice/steps {"mode":"feed","step":"saved","at":"2026-12-05T10:00:03.800Z"}
+> POST /practice/steps {"mode":"feed","step":"saved","at":"2026-12-05T10:00:03Z"}
 - button "web.feed.saveAll"
 - web.common.error
 + web.feed.savedAll
@@ -623,7 +623,7 @@ focus lost
 == press web.feed.nextLevel
 > sound
 > POST /games/feed {"seen":[1],"seenStarters":["bottle","tree"],"again":[],"againStarters":["bottle"],"language":"de","byEar":false}
-> POST /practice/steps {"mode":"feed","step":"started","at":"2026-12-05T10:00:03.900Z"}
+> POST /practice/steps {"mode":"feed","step":"started","at":"2026-12-05T10:00:03Z"}
 > scrolls to web.feed.level(level=2)web.feed.eaten(fe
 - ## web.feed.won
 - img "web.feed.stars(count=2)"
@@ -669,7 +669,7 @@ exports[`feeds words of the day's plan, in its language, and says what went wron
 == open /learn/feed/?path=de.learn
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"feed","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"feed","step":"opened","at":"2026-12-05T10:00:00Z"}
 > POST /games/feed {"seen":[],"seenStarters":[],"again":[],"againStarters":[],"language":"de","unlearnt":true,"byEar":false}
 button "web.beta.labelweb.beta.help"
 link "web.learn.hub.group.play" [/learn/games/]
@@ -733,7 +733,7 @@ exports[`feeds words of the day's plan, in its language, and says what went wron
 == open /learn/feed/
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"feed","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"feed","step":"opened","at":"2026-12-05T10:00:00Z"}
 > POST /games/feed {"seen":[],"seenStarters":[],"again":[],"againStarters":[],"language":"de","byEar":false}
 button "web.beta.labelweb.beta.help"
 link "web.learn.hub.group.play" [/learn/games/]
@@ -755,7 +755,7 @@ button "web.feed.start"
 
 == press web.feed.start
 > sound
-> POST /practice/steps {"mode":"feed","step":"started","at":"2026-12-05T10:00:00.100Z"}
+> POST /practice/steps {"mode":"feed","step":"started","at":"2026-12-05T10:00:00Z"}
 > GET /dictionary/1/audio/de
 > scrolls to web.feed.level(level=1)web.feed.eaten(fe
 - ## web.feed.level(level=1)
@@ -784,7 +784,7 @@ button "web.feed.start"
 focus web.feed.wants Deutschкошка
 
 == feeds sweet 1
-> POST /games/feed/words/1 {"result":"fed","practice":false,"answerId":"00000000-0000-0000-0000-000000000003","at":"2026-12-05T10:00:00.200Z","lang":"de"}
+> POST /games/feed/words/1 {"result":"fed","practice":false,"answerId":"00000000-0000-0000-0000-000000000003","at":"2026-12-05T10:00:00Z","lang":"de"}
 > sound
 + alert ""
 + web.snake.notSaved
@@ -802,7 +802,7 @@ focus web.feed.wants Deutschкошка
 + web.feed.fed
 
 == press web.common.retry
-> POST /games/feed/words/1 {"result":"fed","practice":false,"answerId":"00000000-0000-0000-0000-000000000003","at":"2026-12-05T10:00:00.200Z","lang":"de"}
+> POST /games/feed/words/1 {"result":"fed","practice":false,"answerId":"00000000-0000-0000-0000-000000000003","at":"2026-12-05T10:00:00Z","lang":"de"}
 - alert ""
 - web.snake.notSaved
 - button "web.common.retry"
@@ -816,8 +816,8 @@ exports[`gives a description back that was not judged 1`] = `
 > GET /settings
 > GET /me
 > POST /games/explain {"seen":[],"seenStarters":[]}
-> POST /practice/steps {"mode":"explain","step":"opened","at":"2026-12-05T10:00:00.000Z"}
-> POST /practice/steps {"mode":"explain","step":"started","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"explain","step":"opened","at":"2026-12-05T10:00:00Z"}
+> POST /practice/steps {"mode":"explain","step":"started","at":"2026-12-05T10:00:00Z"}
 > GET /dictionary/1/audio/de
 button "web.beta.labelweb.beta.help"
 link "web.learn.hub.group.play" [/learn/games/]
@@ -884,7 +884,7 @@ button "web.snake.skip"
 > sound
 > POST /games/explain/descriptions {"word":{"entryId":1},"language":"de","description":"Ein Haus","helped":false}
 > POST /games/explain {"seen":[],"seenStarters":[]}
-> POST /practice/steps {"mode":"explain","step":"started","at":"2026-12-05T10:00:00.600Z"}
+> POST /practice/steps {"mode":"explain","step":"started","at":"2026-12-05T10:00:00Z"}
 - input "web.explain.placeholder" [value="Ein Haus"]
 - button "web.translate.clear"
 - button "web.explain.send"
@@ -903,7 +903,7 @@ exports[`gives a description back that was not judged 2`] = `
 > GET /settings
 > GET /me
 > GET /dictionary/1/audio/de
-> POST /practice/steps {"mode":"explain","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"explain","step":"opened","at":"2026-12-05T10:00:00Z"}
 button "web.beta.labelweb.beta.help"
 link "web.learn.hub.group.play" [/learn/games/]
 # web.explain.title
@@ -946,7 +946,7 @@ focus Deutsch
 
 == press web.feed.allLangs
 > POST /games/explain {"seen":[],"seenStarters":[],"language":"all"}
-> POST /practice/steps {"mode":"explain","step":"started","at":"2026-12-05T10:00:00.200Z"}
+> POST /practice/steps {"mode":"explain","step":"started","at":"2026-12-05T10:00:00Z"}
 - menu ""
 - menuitemradio "Deutsch" [checked=true]
 - menuitemradio "English" [checked=false]
@@ -976,7 +976,7 @@ exports[`gives a description back that was not judged 3`] = `
 > GET /settings
 > GET /me
 > POST /games/explain {"seen":[],"seenStarters":[]}
-> POST /practice/steps {"mode":"explain","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"explain","step":"opened","at":"2026-12-05T10:00:00Z"}
 button "web.beta.labelweb.beta.help"
 link "web.learn.hub.group.play" [/learn/games/]
 # web.explain.title
@@ -992,7 +992,7 @@ exports[`goes on with the snake left today, in another language on request 1`] =
 > GET /settings
 > GET /me
 > GET /games/snake/starters/audio?id=bottle&language=de
-> POST /practice/steps {"mode":"snake","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"snake","step":"opened","at":"2026-12-05T10:00:00Z"}
 > scrolls to web.welcome.step(current=2, total=3) Deu
 button "web.beta.labelweb.beta.help"
 link "web.learn.hub.group.play" [/learn/games/]
@@ -1106,7 +1106,7 @@ exports[`goes on with the snake left today, in another language on request 2`] =
 == open /learn/snake/
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"snake","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"snake","step":"opened","at":"2026-12-05T10:00:00Z"}
 > POST /games/snake {"seen":[],"seenStarters":[]}
 button "web.beta.labelweb.beta.help"
 link "web.learn.hub.group.play" [/learn/games/]
@@ -1122,7 +1122,7 @@ exports[`goes on with the snake left today, in another language on request 3`] =
 == open /learn/snake/
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"snake","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"snake","step":"opened","at":"2026-12-05T10:00:00Z"}
 > POST /games/snake {"seen":[],"seenStarters":[]}
 button "web.beta.labelweb.beta.help"
 link "web.learn.hub.group.play" [/learn/games/]
@@ -1180,7 +1180,7 @@ exports[`lets the sweets fall, pauses, and ends on the third life 1`] = `
 == open /learn/feed/
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"feed","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"feed","step":"opened","at":"2026-12-05T10:00:00Z"}
 > POST /games/feed {"seen":[],"seenStarters":[],"again":[],"againStarters":[],"language":"de","byEar":false}
 button "web.beta.labelweb.beta.help"
 link "web.learn.hub.group.play" [/learn/games/]
@@ -1212,7 +1212,7 @@ button "web.feed.start"
 
 == press web.feed.start
 > sound
-> POST /practice/steps {"mode":"feed","step":"started","at":"2026-12-05T10:00:00.300Z"}
+> POST /practice/steps {"mode":"feed","step":"started","at":"2026-12-05T10:00:00Z"}
 > GET /dictionary/1/audio/de
 > scrolls to web.feed.level(level=1)web.feed.eaten(fe
 - ## web.feed.level(level=1)
@@ -1253,7 +1253,7 @@ focus web.feed.resume
 focus web.feed.wants Deutschкошка
 
 == wait 30000 ms
-> POST /games/feed/words/1 {"result":"missed","practice":false,"answerId":"00000000-0000-0000-0000-000000000003","at":"2026-12-05T10:00:40.496Z","lang":"de"}
+> POST /games/feed/words/1 {"result":"missed","practice":false,"answerId":"00000000-0000-0000-0000-000000000003","at":"2026-12-05T10:00:40Z","lang":"de"}
 > sound
 - img "web.feed.lives(count=3)"
 + img "web.feed.lives(count=2)"
@@ -1286,7 +1286,7 @@ focus web.snake.next
 focus web.feed.wants Deutschсобака
 
 == wait 30000 ms
-> POST /games/feed/starters/played {"result":"missed","practice":false,"answerId":"00000000-0000-0000-0000-000000000005","at":"2026-12-05T10:01:10.800Z","id":"bottle","language":"de"}
+> POST /games/feed/starters/played {"result":"missed","practice":false,"answerId":"00000000-0000-0000-0000-000000000005","at":"2026-12-05T10:01:10Z","id":"bottle","language":"de"}
 > sound
 - img "web.feed.lives(count=2)"
 + img "web.feed.lives(count=1)"
@@ -1319,9 +1319,9 @@ focus web.snake.next
 focus web.feed.wants Deutschдерево
 
 == wait 30000 ms
-> POST /games/feed/starters/played {"result":"missed","practice":false,"answerId":"00000000-0000-0000-0000-000000000007","at":"2026-12-05T10:01:40.992Z","id":"tree","language":"de"}
+> POST /games/feed/starters/played {"result":"missed","practice":false,"answerId":"00000000-0000-0000-0000-000000000007","at":"2026-12-05T10:01:40Z","id":"tree","language":"de"}
 > sound
-> POST /practice/steps {"mode":"feed","step":"finished","at":"2026-12-05T10:01:40.992Z"}
+> POST /practice/steps {"mode":"feed","step":"finished","at":"2026-12-05T10:01:40Z"}
 - img "web.feed.lives(count=1)"
 + img "web.feed.lives(count=0)"
 - button "web.feed.pause"
@@ -1378,7 +1378,7 @@ focus web.feed.lost
 == press web.feed.retry
 > sound
 > POST /games/feed {"seen":[1],"seenStarters":["bottle","tree"],"again":[1],"againStarters":["bottle","tree"],"language":"de","byEar":false}
-> POST /practice/steps {"mode":"feed","step":"started","at":"2026-12-05T10:02:01.300Z"}
+> POST /practice/steps {"mode":"feed","step":"started","at":"2026-12-05T10:02:01Z"}
 > scrolls to web.feed.level(level=1)web.feed.eaten(fe
 - ## web.feed.lost
 - web.feed.lostText(fed=0, goal=2)
@@ -1506,7 +1506,7 @@ exports[`spells the words of the snake, with a miss, a hint and a skip 1`] = `
 == open /learn/snake/
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"snake","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"snake","step":"opened","at":"2026-12-05T10:00:00Z"}
 > POST /games/snake {"seen":[],"seenStarters":[]}
 > GET /dictionary/1/audio/de
 > scrolls to web.welcome.step(current=1, total=3) Deu
@@ -1586,10 +1586,10 @@ button "web.snake.skip"
 focus дом
 
 == spells Haus
-> POST /practice/steps {"mode":"snake","step":"started","at":"2026-12-05T10:00:00.600Z"}
+> POST /practice/steps {"mode":"snake","step":"started","at":"2026-12-05T10:00:00Z"}
 > GET /games/snake/starters/audio?id=bottle&language=de
 > sound
-> POST /games/snake/words/1 {"result":"helped","practice":false,"misses":0,"answerId":"00000000-0000-0000-0000-000000000003","at":"2026-12-05T10:00:00.600Z","lang":"de"}
+> POST /games/snake/words/1 {"result":"helped","practice":false,"misses":0,"answerId":"00000000-0000-0000-0000-000000000003","at":"2026-12-05T10:00:00Z","lang":"de"}
 - web.snake.score(score=0)
 + web.snake.score(score=10)
 - web.snake.intro
@@ -1644,7 +1644,7 @@ focus дом
 + button "U" [pressed=false]
 
 == press web.snake.skip
-> POST /games/snake/starters/played {"result":"skipped","practice":true,"misses":0,"answerId":"00000000-0000-0000-0000-000000000005","at":"2026-12-05T10:00:02.000Z","id":"bottle","language":"de"}
+> POST /games/snake/starters/played {"result":"skipped","practice":true,"misses":0,"answerId":"00000000-0000-0000-0000-000000000005","at":"2026-12-05T10:00:02Z","id":"bottle","language":"de"}
 > GET /dictionary/3/audio/de
 > sound
 - web.snake.intro
@@ -1683,7 +1683,7 @@ focus lost
 
 == press web.translate.save
 > POST /games/snake/starters {"id":"bottle","language":"de"}
-> POST /practice/steps {"mode":"snake","step":"saved","at":"2026-12-05T10:00:02.300Z"}
+> POST /practice/steps {"mode":"snake","step":"saved","at":"2026-12-05T10:00:02Z"}
 - web.games.newWord
 - web.games.newWord
 - button "web.translate.save: Ei"
@@ -1764,9 +1764,9 @@ focus web.games.openWord(word=Ei)
 focus чай
 
 == press web.snake.skip
-> POST /practice/steps {"mode":"snake","step":"finished","at":"2026-12-05T10:00:07.900Z"}
+> POST /practice/steps {"mode":"snake","step":"finished","at":"2026-12-05T10:00:07Z"}
 > sound
-> POST /games/snake/words/3 {"result":"skipped","practice":true,"misses":0,"answerId":"00000000-0000-0000-0000-000000000009","at":"2026-12-05T10:00:07.900Z","lang":"de"}
+> POST /games/snake/words/3 {"result":"skipped","practice":true,"misses":0,"answerId":"00000000-0000-0000-0000-000000000009","at":"2026-12-05T10:00:07Z","lang":"de"}
 - web.snake.intro
 + button "web.games.openWord(word=Tee)" [expanded=false]
 + web.snake.answer(answer=Tee)
@@ -1846,7 +1846,7 @@ exports[`takes the words missed in one game to the other 1`] = `
 == open /learn/snake/
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"snake","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"snake","step":"opened","at":"2026-12-05T10:00:00Z"}
 > POST /games/snake {"seen":[],"seenStarters":[],"again":[1],"againStarters":["bottle"],"language":"de"}
 > GET /dictionary/1/audio/de
 > scrolls to web.welcome.step(current=1, total=3) Deu
@@ -1889,10 +1889,10 @@ button "web.snake.skip"
 
 == press web.snake.skip
 > sound
-> POST /practice/steps {"mode":"snake","step":"started","at":"2026-12-05T10:00:00.100Z"}
+> POST /practice/steps {"mode":"snake","step":"started","at":"2026-12-05T10:00:00Z"}
 > GET /games/snake/starters/audio?id=bottle&language=de
 > sound
-> POST /games/snake/words/1 {"result":"skipped","practice":true,"misses":0,"answerId":"00000000-0000-0000-0000-000000000003","at":"2026-12-05T10:00:00.100Z","lang":"de"}
+> POST /games/snake/words/1 {"result":"skipped","practice":true,"misses":0,"answerId":"00000000-0000-0000-0000-000000000003","at":"2026-12-05T10:00:00Z","lang":"de"}
 - web.snake.intro
 + button "web.games.openWord(word=Haus)" [expanded=false]
 + web.snake.answer(answer=Haus)
@@ -1954,7 +1954,7 @@ focus web.snake.next
 focus яйцо
 
 == press web.snake.skip
-> POST /games/snake/starters/played {"result":"skipped","practice":true,"misses":0,"answerId":"00000000-0000-0000-0000-000000000005","at":"2026-12-05T10:00:00.300Z","id":"bottle","language":"de"}
+> POST /games/snake/starters/played {"result":"skipped","practice":true,"misses":0,"answerId":"00000000-0000-0000-0000-000000000005","at":"2026-12-05T10:00:00Z","id":"bottle","language":"de"}
 > GET /dictionary/3/audio/de
 > sound
 - web.snake.intro
@@ -2019,9 +2019,9 @@ focus web.snake.next
 focus чай
 
 == press web.snake.skip
-> POST /practice/steps {"mode":"snake","step":"finished","at":"2026-12-05T10:00:00.500Z"}
+> POST /practice/steps {"mode":"snake","step":"finished","at":"2026-12-05T10:00:00Z"}
 > sound
-> POST /games/snake/words/3 {"result":"skipped","practice":true,"misses":0,"answerId":"00000000-0000-0000-0000-000000000008","at":"2026-12-05T10:00:00.500Z","lang":"de"}
+> POST /games/snake/words/3 {"result":"skipped","practice":true,"misses":0,"answerId":"00000000-0000-0000-0000-000000000008","at":"2026-12-05T10:00:00Z","lang":"de"}
 - web.snake.intro
 + button "web.games.openWord(word=Tee)" [expanded=false]
 + web.snake.answer(answer=Tee)

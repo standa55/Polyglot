@@ -20,9 +20,9 @@ exports[`describes, asks what one means, keeps the words and begins another roun
 == open /learn/memes/
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"memes","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"memes","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
-> POST /practice/steps {"mode":"memes","step":"started","at":"2026-12-05T10:00:00.050Z"}
+> POST /practice/steps {"mode":"memes","step":"started","at":"2026-12-05T10:00:00Z"}
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
 # web.learn.hub.memes.title
@@ -79,7 +79,7 @@ focus web.memes.next
 
 == press web.translate.save: fed up
 > POST /games/memes/words {"text":"fed up"}
-> POST /practice/steps {"mode":"memes","step":"saved","at":"2026-12-05T10:00:00.500Z"}
+> POST /practice/steps {"mode":"memes","step":"saved","at":"2026-12-05T10:00:00Z"}
 - button "web.translate.save: fed up"
 + button "web.translate.saved: fed up" [disabled=true]
 
@@ -175,7 +175,7 @@ focus web.memes.task
 focus web.memes.next
 
 == press web.memes.next
-> POST /practice/steps {"mode":"memes","step":"finished","at":"2026-12-05T10:00:01.100Z"}
+> POST /practice/steps {"mode":"memes","step":"finished","at":"2026-12-05T10:00:01Z"}
 - web.welcome.step(current=3, total=3)
 - img "A fat white cat sits on a pile of business books and looks down at us with a strict face. Caption: "I are serious cat. Please you step into my office now"."
 - link "Paulo Ordoveza" [https://commons.wikimedia.org/wiki/File:CatLolCatExample.jpg]
@@ -198,12 +198,12 @@ focus web.memes.done
 
 == press web.translate.save: exactly
 > POST /games/memes/words {"text":"exactly"}
-> POST /practice/steps {"mode":"memes","step":"saved","at":"2026-12-05T10:00:01.200Z"}
+> POST /practice/steps {"mode":"memes","step":"saved","at":"2026-12-05T10:00:01Z"}
 - button "web.translate.save: exactly"
 + button "web.translate.saved: exactly" [disabled=true]
 
 == press web.memes.again
-> POST /practice/steps {"mode":"memes","step":"started","at":"2026-12-05T10:00:01.300Z"}
+> POST /practice/steps {"mode":"memes","step":"started","at":"2026-12-05T10:00:01Z"}
 - ## web.memes.done
 - ### web.memes.words
 - fed up
@@ -232,9 +232,9 @@ exports[`does not put an answer about a meme already left on the next one 1`] = 
 == open /learn/memes/
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"memes","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"memes","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
-> POST /practice/steps {"mode":"memes","step":"started","at":"2026-12-05T10:00:00.050Z"}
+> POST /practice/steps {"mode":"memes","step":"started","at":"2026-12-05T10:00:00Z"}
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
 # web.learn.hub.memes.title
@@ -295,7 +295,7 @@ exports[`is for who learns English 1`] = `
 == open /learn/memes/
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"memes","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"memes","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -310,9 +310,9 @@ exports[`says what went wrong and keeps the text 1`] = `
 == open /learn/memes/
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"memes","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"memes","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
-> POST /practice/steps {"mode":"memes","step":"started","at":"2026-12-05T10:00:00.050Z"}
+> POST /practice/steps {"mode":"memes","step":"started","at":"2026-12-05T10:00:00Z"}
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
 # web.learn.hub.memes.title

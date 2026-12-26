@@ -6,7 +6,7 @@ exports[`goes on without a phrase that was lost, and asks for the review again 1
 > GET /settings
 > GET /me
 > GET /lessons
-> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -33,7 +33,7 @@ button "Dec 18, 2026, 9:00 AM"
 > asks for the share
 > asks for the microphone
 > POST /lessons {"source":"tab","lang":"de"}
-> POST /practice/steps {"mode":"lesson","step":"started","at":"2026-12-05T10:00:00.100Z"}
+> POST /practice/steps {"mode":"lesson","step":"started","at":"2026-12-05T10:00:00Z"}
 - web.lesson.intro
 - web.lesson.language
 - combobox "Deutsch" [expanded=false]
@@ -81,7 +81,7 @@ focus lost
 
 == press web.talk.retry
 > POST /lessons/l9/end {}
-> POST /practice/steps {"mode":"lesson","step":"finished","at":"2026-12-05T10:00:03.100Z"}
+> POST /practice/steps {"mode":"lesson","step":"finished","at":"2026-12-05T10:00:03Z"}
 - ## web.lesson.recording
 - web.lesson.track.teacher
 - web.lesson.track.me
@@ -122,7 +122,7 @@ exports[`goes on without a phrase that was lost, and asks for the review again 2
 > GET /settings
 > GET /me
 > GET /lessons
-> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -149,7 +149,7 @@ button "Dec 18, 2026, 9:00 AM"
 > asks for the share
 > asks for the microphone
 > POST /lessons {"source":"tab","lang":"de"}
-> POST /practice/steps {"mode":"lesson","step":"started","at":"2026-12-05T10:00:00.100Z"}
+> POST /practice/steps {"mode":"lesson","step":"started","at":"2026-12-05T10:00:00Z"}
 - web.lesson.intro
 - web.lesson.language
 - combobox "Deutsch" [expanded=false]
@@ -232,7 +232,7 @@ exports[`opens the review of an earlier lesson, also by its link 1`] = `
 > GET /settings
 > GET /me
 > GET /lessons
-> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -351,7 +351,7 @@ exports[`opens the review of an earlier lesson, also by its link 2`] = `
 > GET /settings
 > GET /me
 > GET /lessons
-> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 > GET /lessons/l1
 button "web.beta.labelweb.beta.help"
@@ -387,7 +387,7 @@ exports[`records both sides, places the lines where they were said, and shows th
 > GET /settings
 > GET /me
 > GET /lessons
-> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -414,7 +414,7 @@ button "Dec 18, 2026, 9:00 AM"
 > asks for the share
 > asks for the microphone
 > POST /lessons {"source":"tab","lang":"de"}
-> POST /practice/steps {"mode":"lesson","step":"started","at":"2026-12-05T10:00:00.100Z"}
+> POST /practice/steps {"mode":"lesson","step":"started","at":"2026-12-05T10:00:00Z"}
 - web.lesson.intro
 - web.lesson.language
 - combobox "Deutsch" [expanded=false]
@@ -459,7 +459,7 @@ focus web.lesson.recording
 > share off
 > microphone off
 > POST /lessons/l9/end {}
-> POST /practice/steps {"mode":"lesson","step":"finished","at":"2026-12-05T10:00:08.400Z"}
+> POST /practice/steps {"mode":"lesson","step":"finished","at":"2026-12-05T10:00:08Z"}
 - ## web.lesson.recording
 - web.lesson.track.teacher
 - web.lesson.track.me
@@ -538,7 +538,7 @@ exports[`remembers where the lesson sounds, and offers only what the browser can
 > GET /settings
 > GET /me
 > GET /lessons
-> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -578,7 +578,7 @@ exports[`remembers where the lesson sounds, and offers only what the browser can
 > GET /settings
 > GET /me
 > GET /lessons
-> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -608,7 +608,7 @@ exports[`remembers where the lesson sounds, and offers only what the browser can
 > GET /settings
 > GET /me
 > GET /lessons
-> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -639,7 +639,7 @@ exports[`says why it cannot listen 1`] = `
 > GET /settings
 > GET /me
 > GET /lessons
-> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -675,7 +675,7 @@ exports[`says why it cannot listen 2`] = `
 > GET /settings
 > GET /me
 > GET /lessons
-> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -711,7 +711,7 @@ exports[`says why it cannot listen 3`] = `
 > GET /settings
 > GET /me
 > GET /lessons
-> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -747,7 +747,7 @@ exports[`says why it cannot listen 4`] = `
 > GET /settings
 > GET /me
 > GET /lessons
-> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -785,7 +785,7 @@ exports[`says why it cannot listen 5`] = `
 > GET /settings
 > GET /me
 > GET /lessons
-> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -840,7 +840,7 @@ exports[`stops at the end of its hour, and when the server takes no more 1`] = `
 > GET /settings
 > GET /me
 > GET /lessons
-> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -867,7 +867,7 @@ button "Dec 18, 2026, 9:00 AM"
 > asks for the share
 > asks for the microphone
 > POST /lessons {"source":"tab","lang":"de"}
-> POST /practice/steps {"mode":"lesson","step":"started","at":"2026-12-05T10:00:00.100Z"}
+> POST /practice/steps {"mode":"lesson","step":"started","at":"2026-12-05T10:00:00Z"}
 - web.lesson.intro
 - web.lesson.language
 - combobox "Deutsch" [expanded=false]
@@ -907,7 +907,7 @@ focus web.lesson.recording
 
 == press web.lesson.end
 > POST /lessons/l9/end {}
-> POST /practice/steps {"mode":"lesson","step":"finished","at":"2026-12-05T10:01:03.000Z"}
+> POST /practice/steps {"mode":"lesson","step":"finished","at":"2026-12-05T10:01:03Z"}
 - ## web.lesson.recording
 - web.lesson.track.teacher
 - web.lesson.track.me
@@ -944,7 +944,7 @@ exports[`stops at the end of its hour, and when the server takes no more 2`] = `
 > GET /settings
 > GET /me
 > GET /lessons
-> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -971,7 +971,7 @@ button "Dec 18, 2026, 9:00 AM"
 > asks for the share
 > asks for the microphone
 > POST /lessons {"source":"tab","lang":"de"}
-> POST /practice/steps {"mode":"lesson","step":"started","at":"2026-12-05T10:00:00.100Z"}
+> POST /practice/steps {"mode":"lesson","step":"started","at":"2026-12-05T10:00:00Z"}
 - web.lesson.intro
 - web.lesson.language
 - combobox "Deutsch" [expanded=false]
@@ -1013,7 +1013,7 @@ exports[`tells who has no lessons, or cannot read the list 1`] = `
 > GET /settings
 > GET /me
 > GET /lessons
-> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -1028,7 +1028,7 @@ exports[`tells who has no lessons, or cannot read the list 2`] = `
 > GET /settings
 > GET /me
 > GET /lessons
-> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -1044,7 +1044,7 @@ exports[`tells who has no lessons, or cannot read the list 3`] = `
 > GET /settings
 > GET /me
 > GET /lessons
-> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -1075,7 +1075,7 @@ exports[`warns when a side is not heard, also from another tab, and shares again
 > GET /settings
 > GET /me
 > GET /lessons
-> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"lesson","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -1102,7 +1102,7 @@ button "Dec 18, 2026, 9:00 AM"
 > asks for the share
 > asks for the microphone
 > POST /lessons {"source":"tab","lang":"de"}
-> POST /practice/steps {"mode":"lesson","step":"started","at":"2026-12-05T10:00:00.100Z"}
+> POST /practice/steps {"mode":"lesson","step":"started","at":"2026-12-05T10:00:00Z"}
 - web.lesson.intro
 - web.lesson.language
 - combobox "Deutsch" [expanded=false]

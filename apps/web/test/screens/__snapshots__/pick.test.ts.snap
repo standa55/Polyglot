@@ -6,7 +6,7 @@ exports[`is the words of the day, until there are enough 1`] = `
 > GET /settings
 > GET /me
 > GET /word-picker/presets
-> POST /practice/steps {"mode":"pick","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"pick","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 > GET /path
 link "Polyglot Monster. web.nav.translate" [/translate/]
@@ -54,9 +54,9 @@ button "web.nav.learn" [current=true expanded=false]
 focus lost
 
 == topic 0
-> POST /practice/steps {"mode":"pick","step":"started","at":"2026-12-05T10:00:00.200Z"}
+> POST /practice/steps {"mode":"pick","step":"started","at":"2026-12-05T10:00:00Z"}
 > POST /word-picker/sets {"topic":"it","lang":"en"}
-> POST /practice/steps {"mode":"pick","step":"finished","at":"2026-12-05T10:00:00.200Z"}
+> POST /practice/steps {"mode":"pick","step":"finished","at":"2026-12-05T10:00:00Z"}
 - web.learn.pick.intro
 - ## web.path.topics.mine
 - button "web.path.topic.itweb.path.topics.day"
@@ -101,7 +101,7 @@ focus lost
 
 == press web.learn.pick.saveAll
 > POST /word-picker/runs/1/save-all
-> POST /practice/steps {"mode":"pick","step":"saved","at":"2026-12-05T10:00:00.300Z"}
+> POST /practice/steps {"mode":"pick","step":"saved","at":"2026-12-05T10:00:00Z"}
 - button "web.learn.pick.saveAll"
 + button "web.learn.pick.saveAll" [disabled]
 - button "web.translate.save"
@@ -120,9 +120,9 @@ focus lost
 focus lost
 
 == press web.learn.pick.more
-> POST /practice/steps {"mode":"pick","step":"started","at":"2026-12-05T10:00:01.000Z"}
+> POST /practice/steps {"mode":"pick","step":"started","at":"2026-12-05T10:00:01Z"}
 > POST /word-picker/sets {"topic":"it","lang":"de"}
-> POST /practice/steps {"mode":"pick","step":"finished","at":"2026-12-05T10:00:01.000Z"}
+> POST /practice/steps {"mode":"pick","step":"finished","at":"2026-12-05T10:00:01Z"}
 - button "web.learn.pick.more"
 + button "web.learn.pick.saveAll"
 - button "web.translate.removeFromDictionary"
@@ -134,14 +134,14 @@ focus lost
 
 == press web.translate.save
 > POST /word-picker/items/1/save
-> POST /practice/steps {"mode":"pick","step":"saved","at":"2026-12-05T10:00:01.100Z"}
+> POST /practice/steps {"mode":"pick","step":"saved","at":"2026-12-05T10:00:01Z"}
 - button "web.translate.save"
 + button "web.translate.removeFromDictionary"
 focus lost
 
 == press web.translate.save
 > POST /word-picker/items/3/save
-> POST /practice/steps {"mode":"pick","step":"saved","at":"2026-12-05T10:00:01.200Z"}
+> POST /practice/steps {"mode":"pick","step":"saved","at":"2026-12-05T10:00:01Z"}
 - button "web.learn.pick.saveAll"
 + button "web.learn.pick.saveAll" [disabled]
 - button "web.translate.save"
@@ -162,7 +162,7 @@ exports[`is the words of the day, until there are enough 2`] = `
 "
 == open /learn/pick/?path=en.words
 > GET /settings
-> POST /practice/steps {"mode":"pick","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"pick","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /word-picker/presets
 > GET /me
 > GET /path
@@ -235,7 +235,7 @@ exports[`offers the step of a short route first 1`] = `
 > GET /settings
 > GET /me
 > GET /word-picker/presets
-> POST /practice/steps {"mode":"pick","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"pick","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 > GET /path
 > PUT /path {"lang":"en","started":true}
@@ -291,7 +291,7 @@ exports[`offers the step of a short route first 2`] = `
 > GET /settings
 > GET /me
 > GET /word-picker/presets
-> POST /practice/steps {"mode":"pick","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"pick","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 > GET /path
 > PUT /path {"lang":"en","started":true}
@@ -327,9 +327,9 @@ link "web.learn.hub.group.play" [/learn/games/]
 button "web.nav.learn" [current=true expanded=false]
 
 == the step
-> POST /practice/steps {"mode":"pick","step":"started","at":"2026-12-05T10:00:00.100Z"}
+> POST /practice/steps {"mode":"pick","step":"started","at":"2026-12-05T10:00:00Z"}
 > POST /word-picker/sets {"skill":"B2.1.4","lang":"en"}
-> POST /practice/steps {"mode":"pick","step":"finished","at":"2026-12-05T10:00:00.100Z"}
+> POST /practice/steps {"mode":"pick","step":"finished","at":"2026-12-05T10:00:00Z"}
 - button "web.short.stepExplain how something works"
 - button "web.learn.pick.otherTopics"
 - web.path.task.words(count=5, target=5) – web.path.done
@@ -374,7 +374,7 @@ exports[`offers topics, picks a set and saves from it 1`] = `
 > GET /settings
 > GET /me
 > GET /word-picker/presets
-> POST /practice/steps {"mode":"pick","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"pick","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -393,9 +393,9 @@ button "web.learn.pick.otherTopics"
 == press web.learn.pick.otherTopics
 
 == topic 0
-> POST /practice/steps {"mode":"pick","step":"started","at":"2026-12-05T10:00:00.200Z"}
+> POST /practice/steps {"mode":"pick","step":"started","at":"2026-12-05T10:00:00Z"}
 > POST /word-picker/sets {"presetId":7,"lang":"de"}
-> POST /practice/steps {"mode":"pick","step":"finished","at":"2026-12-05T10:00:00.200Z"}
+> POST /practice/steps {"mode":"pick","step":"finished","at":"2026-12-05T10:00:00Z"}
 - web.learn.pick.intro
 - web.learn.pick.chooseLang
 - combobox "Deutsch" [expanded=false]
@@ -439,7 +439,7 @@ focus lost
 
 == press web.translate.save
 > POST /word-picker/items/1/save
-> POST /practice/steps {"mode":"pick","step":"saved","at":"2026-12-05T10:00:00.300Z"}
+> POST /practice/steps {"mode":"pick","step":"saved","at":"2026-12-05T10:00:00Z"}
 - button "web.translate.save"
 + button "web.translate.removeFromDictionary"
 + web.translate.savedToDictionary
@@ -475,7 +475,7 @@ focus lost
 == press web.learn.pick.saveAll
 > POST /word-picker/runs/1/save-all
 > POST /dictionary/5/restore
-> POST /practice/steps {"mode":"pick","step":"saved","at":"2026-12-05T10:00:00.800Z"}
+> POST /practice/steps {"mode":"pick","step":"saved","at":"2026-12-05T10:00:00Z"}
 - button "web.translate.save"
 + button "web.translate.removeFromDictionary"
 - button "web.translate.save"
@@ -535,7 +535,7 @@ exports[`says why there is no set 1`] = `
 > GET /settings
 > GET /me
 > GET /word-picker/presets
-> POST /practice/steps {"mode":"pick","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"pick","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -556,7 +556,7 @@ button "False friends"
 button "web.learn.pick.otherTopics"
 
 == topic 0
-> POST /practice/steps {"mode":"pick","step":"started","at":"2026-12-05T10:00:00.100Z"}
+> POST /practice/steps {"mode":"pick","step":"started","at":"2026-12-05T10:00:00Z"}
 > POST /word-picker/sets {"topic":"it","lang":"de"}
 - web.learn.pick.intro
 + web.learn.pick.nothingNew
@@ -568,19 +568,19 @@ button "web.learn.pick.otherTopics"
 - button "web.learn.pick.otherTopics"
 
 == topic 1
-> POST /practice/steps {"mode":"pick","step":"started","at":"2026-12-05T10:00:00.200Z"}
+> POST /practice/steps {"mode":"pick","step":"started","at":"2026-12-05T10:00:00Z"}
 > POST /word-picker/sets {"presetId":1,"lang":"de"}
 + alert ""
 + web.limit.daily(time=in 14 hours)
 
 == topic 1
-> POST /practice/steps {"mode":"pick","step":"started","at":"2026-12-05T10:00:00.300Z"}
+> POST /practice/steps {"mode":"pick","step":"started","at":"2026-12-05T10:00:00Z"}
 > POST /word-picker/sets {"presetId":1,"lang":"de"}
 - web.limit.daily(time=in 14 hours)
 + web.learn.pick.presetGone
 
 == topic 1
-> POST /practice/steps {"mode":"pick","step":"started","at":"2026-12-05T10:00:00.400Z"}
+> POST /practice/steps {"mode":"pick","step":"started","at":"2026-12-05T10:00:00Z"}
 > POST /word-picker/sets {"presetId":1,"lang":"de"}
 - web.learn.pick.presetGone
 + web.learn.pick.failed
@@ -593,7 +593,7 @@ exports[`says why there is no set 2`] = `
 > GET /settings
 > GET /me
 > GET /word-picker/presets
-> POST /practice/steps {"mode":"pick","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"pick","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]
@@ -608,7 +608,7 @@ exports[`says why there is no set 3`] = `
 > GET /settings
 > GET /me
 > GET /word-picker/presets
-> POST /practice/steps {"mode":"pick","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"pick","step":"opened","at":"2026-12-05T10:00:00Z"}
 > GET /path
 button "web.beta.labelweb.beta.help"
 link "web.nav.learn" [/learn/]

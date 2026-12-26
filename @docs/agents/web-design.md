@@ -130,16 +130,17 @@ pictures, so a picture that loads a new file from `public/` needs a link to it i
 
 | Class | Size | Use |
 |---|---|---|
-| `text-sm` | 17px | captions, buttons, badges, helper and meta text, every notice in a tinted box (limits, errors, warnings), a word's connotation note |
-| `text-base` | 19px | all body text: examples, notes, explanations, etymology, chat turns (the `body` default) |
-| `text-xl` | 22px | translation words, block titles |
-| `text-2xl` | 26px | big numbers, section headings |
-| `text-3xl` | 32px | page titles (`.page-title`), the headword on a card |
+| `text-sm` | 16px | captions, buttons, badges, helper and meta text, every notice in a tinted box (limits, errors, warnings), a word's connotation note |
+| `text-base` | 18px | all body text: examples, notes, explanations, etymology, chat turns (the `body` default) |
+| `text-xl` | 20px | translation words, block titles |
+| `text-2xl` | 24px | big numbers, section headings |
+| `text-3xl` | 30px | page titles (`.page-title`), the headword on a card |
 
-The screen of a game being played carries `.game-type`: the same classes give 15 / 17 / 20 / 24 / 30 there, so the text
+The screen of a game being played carries `.game-type`: there `text-sm` is 15px and `text-base` 17px, so the text
 leaves the room to the game (owner, 2026-12-26). A game's menu, results and word lists keep the sizes above.
+Two pixels more all over, headings too, was tried and looked huge on large screens (owner, 2026-12-26).
 
-`text-xs` (13px) is the navigation bar label and appears nowhere but `QuickNav` and the count on the menu button (`NewsBadge`). `text-lg` is not used. Extra sizes create the "every line a different size" look.
+`text-xs` (12px) is the navigation bar label and appears nowhere but `QuickNav` and the count on the menu button (`NewsBadge`). `text-lg` is not used. Extra sizes create the "every line a different size" look.
 Never add arbitrary sizes like `text-[13px]`.
 A headline never shrinks to fit: when its last word and button need more than a line, the button
 moves under the word.
@@ -300,9 +301,9 @@ only for the English string is broken.
 - **Nothing overflows or overlaps.** No horizontal scroll, no text under an icon or a button,
   no button pushed off the card. Rows that hold text use `min-w-0` on the text and
   `shrink-0` on icons.
-- **Wrap first, cut last.** Body text and buttons wrap. Truncate (`truncate`) only a label
-  whose full text is reachable elsewhere (a title, the next screen); never truncate a
-  translation, an error or a button's only label.
+- **Wrap, never cut.** The words of the interface wrap; they never end in "…". When a row has no room,
+  first drop what says nothing new, then let the text take a second line. Only the learner's or an author's own text may be cut to one line, with `own-line`, and only
+  where a press opens it whole. The audit reports any other text that is cut.
 - **Short text keeps the shape.** A one-word value must not collapse a card or make a
   button row jump; reserve space for content that arrives later.
 - Screenshot the changed screen at 390px and 1440px before calling it done.
@@ -413,7 +414,7 @@ A new setting is a new row, never a new card on the page.
 A sheet whose changes are saved as they are made ends with **Done** (`done` on `SettingsRow` and `BottomSheet`).
 The reminders (`NotificationSheet`, the same sheet from Settings and from the first steps) save each change as it is made and
 end with **Done**, not Close (owner, 2026-12-25): "Close" left people unsure whether anything was saved. They come through the bot,
-so the row and the first step are only for a learner with Telegram (`reminders` in `settings-store.ts`, `remindersOffered` in core).
+so the row and the first step are only for a learner with Telegram (`reminders` in `vue/settings.ts`, `remindersOffered` in core).
 `GoalLevels` (the level to reach, one select per learned language, saved at once) stands in its row; the welcome steps ask the same in
 words (`LEVEL_ANSWERS`), as few newcomers can name their level in letters.
 
@@ -444,7 +445,7 @@ left when a text could not be placed.
   original (`lib/photo-overlay.ts`). While it is read, a light passes over the photo; then each translated place
   lights up once, so the learner sees what was translated. A one-line text may take the clear paper beside
   it, never a price or another text (`roomAround`, `above`). An eye button shows the original.
-  In the list under it each pair is one soft block of 17px text: the translation in bold, the original muted, each after
+  In the list under it each pair is one soft block of 16px text: the translation in bold, the original muted, each after
   its flag. The language stands at the left of the header: a tap
   opens `LanguageSearch` with every language, the learner's own first. "Is it Turkish?" stands above the photo, once per
   language and again only when a text fits several (`createPhotoTranslation`).

@@ -403,7 +403,8 @@ export async function openScreen(page: string, address: string, options: OpenOpt
     wait: (ms) => act(`wait ${ms} ms`, () => vi.advanceTimersByTimeAsync(ms)),
     answer: (next) => void Object.assign(answers, next),
     has: (name) => read().some((line) => line.includes(name)),
-    story: () => steps.join("\n\n"),
+    // Without the milliseconds: a file the page loads takes as long as the computer is busy.
+    story: () => steps.join("\n\n").replace(/(T\d\d:\d\d:\d\d)\.\d{3}Z/g, "$1Z"),
   };
 }
 

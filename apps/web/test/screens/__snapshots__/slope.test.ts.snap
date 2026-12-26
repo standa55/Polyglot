@@ -15,7 +15,7 @@ exports[`is set up and left, and says when it cannot open 1`] = `
 == open /learn/slope/
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"slope","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"slope","step":"opened","at":"2026-12-05T10:00:00Z"}
 button "web.beta.labelweb.beta.help"
 link "web.learn.hub.group.play" [/learn/games/]
 # web.slope.title
@@ -76,7 +76,7 @@ button "web.slope.start"
 > GET /slope/audio/c-phone-call.mp3
 > GET /slope/audio/c-mistake.mp3
 > GET /slope/audio/c-shopping.mp3
-> POST /practice/steps {"mode":"slope","step":"started","at":"2026-12-05T10:00:00.500Z"}
+> POST /practice/steps {"mode":"slope","step":"started","at":"2026-12-05T10:00:00Z"}
 - web.slope.intro
 - web.slope.controls
 - web.slope.who
@@ -211,7 +211,7 @@ exports[`rides to the end, jumping at some words 1`] = `
 == open /learn/slope/
 > GET /settings
 > GET /me
-> POST /practice/steps {"mode":"slope","step":"opened","at":"2026-12-05T10:00:00.000Z"}
+> POST /practice/steps {"mode":"slope","step":"opened","at":"2026-12-05T10:00:00Z"}
 button "web.beta.labelweb.beta.help"
 link "web.learn.hub.group.play" [/learn/games/]
 # web.slope.title
@@ -249,7 +249,7 @@ button "web.slope.start"
 > GET /slope/audio/p-put-on.mp3
 > GET /slope/audio/p-knock-on.mp3
 > GET /slope/audio/p-be-late-for.mp3
-> POST /practice/steps {"mode":"slope","step":"started","at":"2026-12-05T10:00:00.100Z"}
+> POST /practice/steps {"mode":"slope","step":"started","at":"2026-12-05T10:00:00Z"}
 - web.slope.intro
 - web.slope.controls
 - web.slope.who
@@ -920,7 +920,7 @@ focus web.slope.hold up web.slope.hint
 == press web.slope.jump
 
 == wait 3000 ms
-> POST /practice/steps {"mode":"slope","step":"finished","at":"2026-12-05T10:03:20.752Z"}
+> POST /practice/steps {"mode":"slope","step":"finished","at":"2026-12-05T10:03:20Z"}
 > POST /games/slope/phrases/saved {"ids":["p-turn-on","p-lie-down","p-take-off","p-wake-up","p-be-late-for","p-stay-up","p-fill-up","p-help-out","p-watch-out","p-go-out","p-put-on","p-knock-on"]}
 - button "web.feed.leave"
 - img "web.run.progress(done=24, total=24)"
@@ -1016,7 +1016,7 @@ focus web.slope.done
 
 == press web.translate.save: 
 > POST /games/slope/phrases {"id":"p-lie-down"}
-> POST /practice/steps {"mode":"slope","step":"saved","at":"2026-12-05T10:03:22.300Z"}
+> POST /practice/steps {"mode":"slope","step":"saved","at":"2026-12-05T10:03:22Z"}
 - button "web.translate.save: lie down"
 + button "web.translate.saved: lie down" [disabled=true]
 "
