@@ -53,6 +53,7 @@ import BackLink from "./BackLink.vue";
 import { BookOpen, Clapperboard, Landmark, Lightbulb, MessagesSquare, Music, Trophy, Tv, User } from "lucide-vue-next";
 import { type Component, computed, onMounted } from "vue";
 import { createExpressions } from "../client/expressions";
+import { planLangIn } from "../lib/path-stage";
 import { t } from "../vue/i18n";
 import { showPlansFor } from "../vue/paid-features";
 import { expressionCard } from "../lib/explore-cards";
@@ -83,7 +84,7 @@ const SOURCE_ICONS: Record<string, Component> = {
   other: Lightbulb,
 };
 
-const expressions = useScreen(createExpressions);
+const expressions = useScreen(createExpressions, { lang: planLangIn(window.location.search) });
 const { expression, busy, failed, limit } = fieldsOf(expressions);
 const { next } = expressions;
 const nativeLang = computed(() => settings.value?.nativeLang ?? null);

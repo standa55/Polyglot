@@ -89,6 +89,8 @@ export interface LockState {
   /** The stories come from files of their own, so a game waits for them; "failed" when they did not come. */
   reading: "loading" | "failed" | null;
   books: LockBooks;
+  /** The language of the plan, until the learner picks another. */
+  ofPlan: string | undefined;
   /** Translations opened after the lock: free to look at, and not all at once, since they would push the lock down. */
   lookedUp: readonly number[];
 }
@@ -134,16 +136,20 @@ export interface LockGame extends Store<LockState> {
 /**
  * "Crack the code": four riddles and a lock with digits, each a few sentences in the studied language that leave one answer. Nothing here is
  * the learner's own word, so nothing is graded; the device makes the locks itself and needs no server.
+ * `planLang`: the language of the plan it was opened from, until the learner picks another; their own choice stays as it was.
  */
-export function createLockGame(ports: {
-  access: Pick<Access, "of">;
-  haptics: Haptics;
-  language: Pick<Language, "code">;
-  lockLibrary: LockLibrary;
-  practice: Pick<Practice, "step">;
-  settings: Pick<SettingsScreen, "get">;
-  storage: DeviceStorage;
-}): LockGame {
+export function createLockGame(
+  ports: {
+    access: Pick<Access, "of">;
+    haptics: Haptics;
+    language: Pick<Language, "code">;
+    lockLibrary: LockLibrary;
+    practice: Pick<Practice, "step">;
+    settings: Pick<SettingsScreen, "get">;
+    storage: DeviceStorage;
+  },
+  planLang?: string,
+): LockGame {
   const { access, haptics, language: texts, lockLibrary, practice, settings, storage } = ports;
   const saved = load(storage);
   const { get, set, subscribe } = createStore<LockState>({
@@ -151,6 +157,7 @@ export function createLockGame(ports: {
     against: null,
     reading: saved.locks.length > 0 ? "loading" : null,
     books: {},
+    ofPlan: planLang,
     lookedUp: [],
   });
 
@@ -162,8 +169,8 @@ export function createLockGame(ports: {
   const studied = () => settings.get().settings?.learningLangs ?? [];
   const spoken = () => studied().filter(isLockLang);
   function language(): string {
-    const chosen = get().saved.language;
     const known = spoken();
+    const chosen = known.find((code) => code === get().ofPlan) ?? get().saved.language;
     if (chosen === ALL_LANGUAGES && known.length > 1) return ALL_LANGUAGES;
     return known.find((code) => code === chosen) ?? known[0] ?? FALLBACK;
   }
@@ -202,6 +209,10 @@ export function createLockGame(ports: {
   }
 
   async function resume(): Promise<void> {
+    const { ofPlan } = get();
+    // One in another language gives way, as in the other games.
+    if (ofPlan === language() && get().saved.locks.some(({ lang }) => lang !== ofPlan))
+      change({ locks: [], index: 0 }, { reading: null });
     const { locks } = get().saved;
     if (locks.length > 0) await read(locks.map(({ lang }) => lang));
   }
@@ -251,7 +262,7 @@ export function createLockGame(ports: {
     start,
     retry: () => (get().saved.locks.length > 0 ? resume() : start()),
     async playIn(code) {
-      change({ language: code });
+      change({ language: code }, { ofPlan: undefined });
       if (phase() === "playing") await start();
     },
     choose: (level) => change({ level }),

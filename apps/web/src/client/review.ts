@@ -14,7 +14,8 @@ export const REVIEW_RATINGS = [
 
 export const FRONT_FIELDS = ["hint", "synonyms", "example"] as const satisfies readonly (keyof CardFrontFields)[];
 
-// On a phone the grades appear under the finger that pressed "Show answer": a double tap must not grade the word unread.
+// On a phone the grades and "Show answer" take each other's place under the finger: the second tap of a double tap must
+// neither grade a word unread nor open the next answer before the word is seen.
 const DOUBLE_TAP_MS = 400;
 
 /** The words a stage of the day showed already. */
@@ -102,6 +103,8 @@ export function speaks(card: ReviewCard | null, lang: string): boolean {
 export interface Review extends Store<ReviewScreenState> {
   start: () => Promise<void>;
   reveal: () => void;
+  /** The answer asked for with a finger; one that comes too soon after the card did is the second half of a double tap. */
+  revealByTap: () => void;
   rate: (rating: Rating) => Promise<void>;
   /** A grade given with a finger: one that comes too soon after the answer opened is the second half of a double tap. */
   rateByTap: (rating: Rating) => void;
@@ -149,7 +152,8 @@ export function createReview(ports: ReviewPorts, { dictionary, entry, task, lang
   const { get, set } = store;
   const card = (): ReviewCard | null => get().dealt?.card ?? null;
 
-  let revealedAt = 0;
+  let swappedAt = Number.NEGATIVE_INFINITY;
+  const isSecondTap = () => clock.now() - swappedAt < DOUBLE_TAP_MS;
   // A stage has no rounds: it goes on until the plan has its words. How many it wants is known once, then counted here,
   // so that the last answer ends it at once and not a request later.
   let wanted: number | null = null;
@@ -180,10 +184,17 @@ export function createReview(ports: ReviewPorts, { dictionary, entry, task, lang
     set({ failed: false });
     try {
       const dealt = await onStage(await next);
+      // The first card of a visit takes no button's place.
+      if (get().dealt) swappedAt = clock.now();
       set({ dealt, revealed: false, notice: null, cardSeq: get().cardSeq + 1 });
     } catch {
       set({ failed: true });
     }
+  }
+
+  function reveal(): void {
+    swappedAt = clock.now();
+    set({ revealed: true });
   }
 
   /** One thing at a time: a second press while the first is under way does nothing. */
@@ -277,13 +288,13 @@ export function createReview(ports: ReviewPorts, { dictionary, entry, task, lang
       // Only the first card is the picked word; the card after a rating is the normal deck.
       set({ picked: Boolean(entry) && card() !== null });
     },
-    reveal() {
-      revealedAt = clock.now();
-      set({ revealed: true });
+    reveal,
+    revealByTap() {
+      if (!isSecondTap()) reveal();
     },
     rate,
     rateByTap(rating) {
-      if (clock.now() - revealedAt >= DOUBLE_TAP_MS) void rate(rating);
+      if (!isSecondTap()) void rate(rating);
     },
     async remove() {
       const current = card();

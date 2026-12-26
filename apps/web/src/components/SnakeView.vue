@@ -86,7 +86,7 @@ import { ALL_LANGUAGES } from "@polyglot/core/word-snake";
 import { Lightbulb, RotateCcw, SkipForward } from "lucide-vue-next";
 import { computed, nextTick, onMounted, ref, watch } from "vue";
 import { createSnakeGame, summaryOf } from "../client/snake-game";
-import { pathStageIn } from "../lib/path-stage";
+import { planDealIn } from "../lib/path-stage";
 import { WORD_TONE } from "../vue/game-text";
 import { t } from "../vue/i18n";
 import { answersStuck, flushOutbox } from "../vue/outbox";
@@ -104,7 +104,7 @@ import MonsterLoader from "./MonsterLoader.vue";
 import SnakeBoard from "./SnakeBoard.vue";
 import StepProgress from "./StepProgress.vue";
 
-const snake = useScreen(createSnakeGame, pathStageIn(window.location.search));
+const snake = useScreen(createSnakeGame, planDealIn(window.location.search));
 const { audio, game, phase } = fieldsOf(snake);
 const status = computed(snake.status);
 const view = computed(snake.view);

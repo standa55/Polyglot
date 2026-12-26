@@ -71,6 +71,7 @@ import { Check, ChevronRight } from "lucide-vue-next";
 import { computed, onMounted, onUnmounted, ref } from "vue";
 import { createRules, languageOfRun, lessonOfTopic, type RulesPlace, topicGroups } from "../client/rules";
 import { cameFrom, openAddress } from "../dom/came-from";
+import { planLangIn } from "../lib/path-stage";
 import { t } from "../vue/i18n";
 import { isPlainClick } from "../lib/navigation";
 import { languageName } from "../vue/settings";
@@ -84,7 +85,7 @@ import StudyRule from "./StudyRule.vue";
 import StudyRun from "./StudyRun.vue";
 import ToggleChip from "./ToggleChip.vue";
 
-const rules = useScreen(createRules, { onGo: open });
+const rules = useScreen(createRules, { lang: planLangIn(window.location.search), onGo: open });
 const { load, more, chooseLang } = rules;
 const state = useStore(rules);
 const { home, topic, source, loading, failed, place } = fieldsOf(rules);

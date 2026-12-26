@@ -121,8 +121,11 @@ const NEW_ROUND = {
   judged: false,
 } satisfies Partial<ExplainState>;
 
-/** One visit to "Explain it to the monster". The server listens to each description and grades a guessed word itself. */
-export function createExplainGame(ports: ExplainPorts): ExplainGame {
+/**
+ * One visit to "Explain it to the monster". The server listens to each description and grades a guessed word itself. `planLang`: the language
+ * of the plan it was opened from, until the learner picks another; their own choice stays as it was.
+ */
+export function createExplainGame(ports: ExplainPorts, planLang?: string): ExplainGame {
   const { haptics, language, learnApi, practice, settings, storage } = ports;
   const { t } = language;
   const { get, set, subscribe } = createStore<ExplainState>({
@@ -134,6 +137,7 @@ export function createExplainGame(ports: ExplainPorts): ExplainGame {
     language: undefined,
     limit: null,
   });
+  let ofPlan = planLang;
   let seen: number[] = [];
   let seenStarters: string[] = [];
   /** An answer to a word already left must not land on the next one. */
@@ -256,7 +260,7 @@ export function createExplainGame(ports: ExplainPorts): ExplainGame {
     const asked = round;
     set({ phase: "loading" });
     try {
-      const { audio, game } = await learnApi.explainGame({ seen, seenStarters, language: get().language });
+      const { audio, game } = await learnApi.explainGame({ seen, seenStarters, language: ofPlan ?? get().language });
       if (asked !== round) return;
       set({ game, results: [], audio, phase: game ? "ready" : "empty" });
       if (game) practice.step("explain", "started");
@@ -279,7 +283,8 @@ export function createExplainGame(ports: ExplainPorts): ExplainGame {
     if (!left) return false;
     // A game left at its first word was not begun: coming back to it would show that same word every time.
     const isBegun = saved.results.length > 0 || saved.helped || Boolean(saved.draft);
-    if (!isSameDay || !isBegun) {
+    const isAskedFor = !ofPlan || saved.game.languageCode === ofPlan;
+    if (!isSameDay || !isBegun || !isAskedFor) {
       markSeen(left);
       return false;
     }
@@ -313,6 +318,7 @@ export function createExplainGame(ports: ExplainPorts): ExplainGame {
     },
     deal,
     async playIn(picked) {
+      ofPlan = undefined;
       set({ language: picked });
       await deal();
     },
@@ -374,7 +380,7 @@ export function createExplainGame(ports: ExplainPorts): ExplainGame {
           return t("web.explain.task");
       }
     },
-    emptyLanguage: () => get().language ?? settings.get().settings?.learningLangs[0],
+    emptyLanguage: () => ofPlan ?? get().language ?? settings.get().settings?.learningLangs[0],
     stop: voice.close,
   };
 }

@@ -19,11 +19,14 @@ export interface Expressions extends Store<ExpressionsState> {
   next: () => Promise<void>;
 }
 
-/** Expressions of the studied language, one at a time. */
-export function createExpressions(ports: {
-  learnApi: Pick<LearnApi, "expression">;
-  practice: Pick<Practice, "step">;
-}): Expressions {
+/** Expressions of the studied languages, one at a time. `lang`: of the plan they were opened from, and only of it. */
+export function createExpressions(
+  ports: {
+    learnApi: Pick<LearnApi, "expression">;
+    practice: Pick<Practice, "step">;
+  },
+  { lang }: { lang?: string } = {},
+): Expressions {
   const { learnApi, practice } = ports;
   const { get, set, subscribe } = createStore<ExpressionsState>({
     expression: null,
@@ -40,7 +43,7 @@ export function createExpressions(ports: {
       set({ busy: true, failed: false, limit: null });
       practice.step("expressions", "started");
       try {
-        const { expression } = await learnApi.expression(shown.slice(-AVOID_SIZE));
+        const { expression } = await learnApi.expression(shown.slice(-AVOID_SIZE), lang);
         set({ expression });
         shown.push(expression.expression);
         practice.step("expressions", "finished");

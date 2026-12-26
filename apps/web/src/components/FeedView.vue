@@ -137,7 +137,7 @@ import { Heart, LoaderCircle, Pause, SkipForward, Star, Volume2, X } from "lucid
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { createFeedGame } from "../client/feed-game";
 import { clueSize } from "../vue/game-text";
-import { pathStageIn } from "../lib/path-stage";
+import { planDealIn } from "../lib/path-stage";
 import { client } from "../vue/client";
 import { t } from "../vue/i18n";
 import { answersStuck, flushOutbox } from "../vue/outbox";
@@ -157,7 +157,7 @@ import LangBadge from "./LangBadge.vue";
 import MonsterLoader from "./MonsterLoader.vue";
 import SceneTime from "./SceneTime.vue";
 
-const feed = useScreen(createFeedGame, pathStageIn(window.location.search));
+const feed = useScreen(createFeedGame, planDealIn(window.location.search));
 const { audio, fresh, game, level, paused, phase, savedAll, speech, stars, written } = fieldsOf(feed);
 const calm = computed({ get: () => feed.get().calm, set: feed.setCalm });
 const threeLives = computed({ get: () => feed.get().threeLives, set: feed.setThreeLives });

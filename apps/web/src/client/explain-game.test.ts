@@ -15,6 +15,8 @@
  *    failed request stay silent. Going on stops the voice, so it never talks into the next recording.
  * 9. The words nobody guessed, missed or skipped, come first in the list after the game.
  * 10. Closing the page loses no text: what was typed, or sent and not answered yet, is in the box again.
+ * 11. Opened from the plan it is in the language of the plan, until the learner picks another; a game kept in another one gives way,
+ *     and their own choice stays as it was.
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { clientOf, keptIn } from "../../test/client-of";
@@ -47,8 +49,8 @@ const MISSED = { ...GUESSED, status: "missed", guesses: ["house"] };
 let client: Client;
 const steps = () => requests.send.mock.calls.map(([, { mode, step }]) => [mode, step]);
 
-async function visit() {
-  const game = client.open(createExplainGame);
+async function visit(planLang?: string) {
+  const game = client.open(createExplainGame, planLang);
   await game.open();
   return game;
 }
@@ -88,6 +90,25 @@ describe("Explain it to the monster", () => {
     game.skip();
     expect(game.finished()).toBe(true);
     expect(game.played().map((w) => w.result)).toEqual(["skipped", "solved"]);
+  });
+
+  it("is in the language of the plan it was opened from, and keeps the learner's own choice", async () => {
+    const asked = () => learnApi.explainGame.mock.calls.at(-1)?.[0].language;
+    const own = await visit();
+    await own.playIn("en");
+    await tell(own);
+    learnApi.explainGame.mockClear();
+    expect((await visit("en")).played()).toHaveLength(1);
+    expect(learnApi.explainGame).not.toHaveBeenCalled();
+
+    const planned = await visit("cs");
+    expect([asked(), planned.emptyLanguage()]).toEqual(["cs", "cs"]);
+    await planned.deal();
+    expect(asked()).toBe("cs");
+    await visit();
+    expect(asked()).toBe("en");
+    await planned.playIn("de");
+    expect([asked(), planned.emptyLanguage()]).toEqual(["de", "de"]);
   });
 
   it("takes one description a word: a missed one is checked and the game goes on", async () => {

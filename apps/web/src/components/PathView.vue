@@ -38,7 +38,7 @@
                 <LangFlag :code="item.lang" />{{ languageName(item.lang) }}
               </ToggleChip>
             </div>
-            <PathTopics v-if="topicsOpen" :setting-out="arrived" @next="path.openPlan" />
+            <PathTopics v-if="topicsOpen" @next="path.openPlan" />
             <template v-else-if="path.pickingShort() && current.plan">
               <BackLink inside href="/path/" :label="t('web.path.choice.title')" @click.prevent="path.chooseWay" />
               <PathShort :key="current.lang" :plan="current.plan" @choose="path.walk" />
@@ -62,10 +62,9 @@
               :plan="current.plan"
               :tested="current.tested"
               :opens-at="current.opensAt"
-              @save="path.save"
+              @save="path.saveFromPlan"
               @reload="path.plans.load"
               @test="path.test"
-              @topics="path.openTopics"
               @leave="path.chooseWay"
               @open="go"
             />
@@ -127,6 +126,10 @@ function readPlace(): void {
   const query = new URLSearchParams(window.location.search);
   const [lang, id] = [query.get("lang"), query.get("skill")];
   path.open(lang && id ? { lang, id } : null);
+  if (!lang || id) return;
+  // From a reminder, which names only the language. Left in the address, it would undo another choice at a reload.
+  path.choose(lang);
+  window.history.replaceState(window.history.state, "", "/path/");
 }
 
 /** From the sheet over another page the link simply leads to the Path. */

@@ -30,6 +30,8 @@ export function createGameOver(
     /** What it was played in: a studied language, or `ALL_LANGUAGES`. */
     language: string;
     fromPlan: boolean;
+    /** Of the plan that led here once its day was done. */
+    planLang?: string;
     missed: boolean;
     features: LearnFeatures;
   },

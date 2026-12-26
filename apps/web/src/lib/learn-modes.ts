@@ -1,3 +1,4 @@
+import { LOCK_LANGS } from "@polyglot/core/lock-books";
 import type { FeatureState } from "@polyglot/core/paid-features";
 import type { Hue } from "./hues";
 import type { LearnPageName } from "./types";
@@ -12,6 +13,10 @@ export interface LearnMode {
   hue: Hue;
   /** Shown only to those who learn English, the one language it has content in. */
   needs?: "english";
+  /** It has a language to choose, and opens in the one its address names (`inPlanLang`). */
+  takesLang?: boolean;
+  /** The only languages it has anything in; without it, any. */
+  langs?: readonly string[];
   /** In no menu for anyone, the admin included (owner, 2026-12-24). The page itself still opens by its address. */
   hidden?: boolean;
 }
@@ -32,11 +37,12 @@ export interface ActivityGroup {
 export const GAMES: readonly LearnMode[] = [
   // First by the owner's choice (2026-12-24).
   { page: "run", href: "/learn/run/", hue: "red", needs: "english" },
-  { page: "snake", href: "/learn/snake/", hue: "green" },
-  { page: "feed", href: "/learn/feed/", hue: "blue" },
-  { page: "explain", href: "/learn/explain/", hue: "yellow" },
+  { page: "snake", href: "/learn/snake/", hue: "green", takesLang: true },
+  { page: "feed", href: "/learn/feed/", hue: "blue", takesLang: true },
+  { page: "explain", href: "/learn/explain/", hue: "yellow", takesLang: true },
   { page: "slope", href: "/learn/slope/", hue: "violet", needs: "english" },
-  { page: "lock", href: "/learn/lock/", hue: "violet" },
+  // A safe, not a lock: a lock beside a name reads as "paid".
+  { page: "lock", href: "/learn/lock/", hue: "violet", takesLang: true, langs: LOCK_LANGS },
   // Last while it is being tried out: nothing before it may move when it appears.
   { page: "radio", href: "/learn/radio/", hue: "red", needs: "english" },
 ];
@@ -46,8 +52,8 @@ export const ACTIVITY_GROUPS: readonly ActivityGroup[] = [
   {
     key: "discover",
     modes: [
-      { page: "pick", href: "/learn/pick/", hue: "violet" },
-      { page: "expressions", href: "/learn/expressions/", hue: "yellow" },
+      { page: "pick", href: "/learn/pick/", hue: "violet", takesLang: true },
+      { page: "expressions", href: "/learn/expressions/", hue: "yellow", takesLang: true },
       { page: "videos", href: "/learn/videos/", hue: "red" },
       { page: "articles", href: "/learn/articles/", hue: "blue" },
     ],
@@ -55,9 +61,10 @@ export const ACTIVITY_GROUPS: readonly ActivityGroup[] = [
   {
     key: "practice",
     modes: [
-      { page: "rules", href: "/learn/rules/", hue: "violet" },
+      // As many languages as `content/` has; random-activity.test.ts fails when it has more.
+      { page: "rules", href: "/learn/rules/", hue: "violet", takesLang: true, langs: ["en"] },
       { page: "talk", href: "/learn/talk/", hue: "red", hidden: true },
-      { page: "lesson", href: "/learn/lesson/", hue: "green" },
+      { page: "lesson", href: "/learn/lesson/", hue: "green", takesLang: true },
       { page: "grammar", href: "/learn/grammar/", hue: "blue" },
       { page: "mentor", href: "/learn/mentor/", hue: "violet" },
       { page: "mistakes", href: "/learn/mistakes/", hue: "yellow" },
@@ -71,6 +78,16 @@ export const ACTIVITY_GROUPS: readonly ActivityGroup[] = [
     modes: [{ page: "kids", href: "/learn/kids/", hue: "yellow" }],
   },
 ];
+
+/** Whether it has anything in this language. */
+export function has(mode: LearnMode, lang: string): boolean {
+  return mode.langs?.includes(lang) ?? (mode.needs !== "english" || lang === "en");
+}
+
+/** Its address in the language of the plan: without it a mode opens in the one it was last used in. */
+export function inPlanLang({ href, takesLang }: LearnMode, lang: string): string {
+  return takesLang ? `${href}?lang=${lang}` : href;
+}
 
 const GAMES_PAGES: ReadonlySet<string> = new Set(["games", ...GAMES.map((mode) => mode.page)]);
 const LEARN_PAGES: ReadonlySet<string> = new Set([

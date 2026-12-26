@@ -139,6 +139,7 @@
 
 <script setup lang="ts">
 import { lockSentenceId } from "@polyglot/core/lock-books";
+import { planLangIn } from "../lib/path-stage";
 import { ALL_LANGUAGES } from "@polyglot/core/word-snake";
 import { Languages, X } from "lucide-vue-next";
 import { computed, nextTick, onMounted, ref, useTemplateRef, watch } from "vue";
@@ -163,7 +164,7 @@ import StepProgress from "./StepProgress.vue";
 import ToggleChip from "./ToggleChip.vue";
 import WordLock from "./WordLock.vue";
 
-const game = useScreen(createLockGame);
+const game = useScreen(createLockGame, planLangIn(window.location.search));
 const { against } = fieldsOf(game);
 const phase = computed(game.phase);
 const lock = computed(game.lock);

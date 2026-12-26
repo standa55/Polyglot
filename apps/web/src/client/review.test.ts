@@ -1,7 +1,8 @@
 /**
  * Spec — the review screen, whatever draws it:
  * 1. A grade shows the next card folded; the deck is told which words it already dealt.
- * 2. A grade within the double tap that opened the answer is not a grade.
+ * 2. A grade within the double tap that opened the answer is not a grade, and the answer does not open within the one that
+ *    gave the grade. The first card takes no button's place, and the keyboard waits for nothing.
  * 3. A second press while the first is under way does nothing.
  * 4. A word deleted elsewhere is skipped; any other failure is shown and can be tried again.
  * 5. A removed word can be brought back; one already gone leaves nothing to undo.
@@ -129,6 +130,24 @@ describe("the review screen", () => {
     wait(1);
     review.rateByTap("good");
     expect(api.rate).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not take the second half of a double tap for a wish to see the answer", async () => {
+    const { review, wait } = setup();
+    await review.start();
+    review.revealByTap();
+    expect(review.get().revealed).toBe(true);
+    wait(400);
+    await review.rate("good");
+    wait(399);
+    review.revealByTap();
+    expect(review.get().revealed).toBe(false);
+    wait(1);
+    review.revealByTap();
+    expect(review.get().revealed).toBe(true);
+    await review.rate("good");
+    review.reveal();
+    expect(review.get().revealed).toBe(true);
   });
 
   it("does one thing at a time", async () => {

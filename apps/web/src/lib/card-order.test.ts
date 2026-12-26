@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nativeFold, splitAnswer, splitLead, splitNative } from "./card-order";
+import { nativeLead, splitAnswer, splitLead, splitNative } from "./card-order";
 
 const ru = { lang: "ru", text: "чернослив" };
 const cs = { lang: "cs", text: "sušené švestky" };
@@ -34,6 +34,10 @@ describe("splitAnswer", () => {
     expect(splitAnswer([de, cs, en], "ru", ["en", "cs"])).toEqual({ answer: [en, cs], rest: [de] });
   });
 
+  it("answers a native word with the language of the plan alone, the other languages below", () => {
+    expect(splitAnswer([en, cs, de], "ru", ["cs"])).toEqual({ answer: [cs], rest: [en, de] });
+  });
+
   it("answers with every translation when none is native or being learned", () => {
     expect(splitAnswer([cs, de], "ru", ["en"])).toEqual({ answer: [cs, de], rest: [] });
   });
@@ -66,26 +70,18 @@ describe("splitLead", () => {
   });
 });
 
-describe("nativeFold", () => {
-  const usage = (examples: number) => ({
-    explanation: "About the word.",
-    examples: Array.from({ length: examples }, () => ({})),
+describe("nativeLead", () => {
+  it("leads with the meaning, whatever else is said about the word", () => {
+    expect(nativeLead("Meaning.", "About the word.")).toBe("meaning");
+    expect(nativeLead("Meaning.", undefined)).toBe("meaning");
   });
 
-  it("shows the meaning and folds the note about the word, as a studied language folds its extras", () => {
-    expect(nativeFold("Meaning.", usage(2))).toEqual({ lead: "meaning", hasMore: true });
+  it("leads with the note when there is no meaning", () => {
+    expect(nativeLead(null, "About the word.")).toBe("usage");
   });
 
-  it("has nothing to fold when the meaning comes alone", () => {
-    expect(nativeFold("Meaning.", null)).toEqual({ lead: "meaning", hasMore: false });
-  });
-
-  it("leads with the note when there is no meaning, folding only its examples", () => {
-    expect(nativeFold(null, usage(1))).toEqual({ lead: "usage", hasMore: true });
-    expect(nativeFold(null, usage(0))).toEqual({ lead: "usage", hasMore: false });
-  });
-
-  it("draws nothing when there is neither", () => {
-    expect(nativeFold(null, null)).toEqual({ lead: null, hasMore: false });
+  it("draws nothing when there is neither, nor for a note that has not arrived yet", () => {
+    expect(nativeLead(null, undefined)).toBeNull();
+    expect(nativeLead(null, "")).toBeNull();
   });
 });

@@ -178,7 +178,7 @@ At most two short buttons in a bar, the main one last; the four grades of Review
 
 **Review's grades float too** (owner, 2026-12-25; `ReviewRating`, `.rating-bar`): the question and one row of four
 grades, where "Show answer" was, so a whole round is played with the thumb in one place. Because they appear under the
-finger, a double tap on "Show answer" is ignored, and the page scrolls so the answer's word stands above them. A wider screen keeps them under the answer's word.
+finger, the second tap of a double tap is ignored both ways (on "Show answer" and on a grade), and the page scrolls so the answer, the word with its synonyms, stands above them. A wider screen keeps them right under that answer.
 
 ## Every screen and platform
 
@@ -240,6 +240,7 @@ checked is named in the reply. A bug the owner finds on a device becomes a row h
 | Open it by finger | The keyboard does not come up until a field is tapped | `pickerScenarios` |
 | Phone on its side, 320px phone | The list inside scrolls and its first item can be tapped | `pickerScenarios` with `VIEWS=all` |
 | Search or filter inside it | The field does not move while the results change | `pickerScenarios` |
+| Open a sheet from a sheet (the plan's settings), close each by Escape or its button | Only the top one closes, the focus returns to its row, the page under them has not moved | `pathWalk` |
 | Pick an item; press Escape | It closes and the choice shows; Escape leaves the sheet under it open | `iconsWalk` |
 | Open each first step on a phone and a computer | Nothing is cut off while the screen beside the sheet is free (`sheet-tall`) | `stepsWalk` |
 | Drag something down inside the sheet (a sweet, a line over letters) | Only that moves; the sheet is not pulled shut | `stepsWalk` |
@@ -346,6 +347,9 @@ What a card offers beyond the word (etymology, the mentor, clarify) is `useWordE
 above the other languages. Everything that expands on a card is a `CardFold`: a full-width row
 with its name on the left and a chevron on the right, on its own tonal panel, or `plain` inside a panel that is already there.
 The name says what is inside ("About this word", "Etymology", "Details"), never "Show more". Never a `<details>` styled in place.
+**A review answer is the translation and its synonyms, nothing more** (owner, 2026-12-26): they sit on one tonal panel, so
+it is clear where the answer ends, and the rest waits folded in named rows: "Details" of the translation, "About this word"
+(its meaning, the note, examples), "Etymology", "Other languages".
 How a word lands (`ConnotationNote`) is a muted line with a small amber icon, never a warning box: it is advice, not an alarm.
 
 ```vue
@@ -406,6 +410,7 @@ No component decides what is paid. Three places do, and each is data:
 Settings opens on the languages; every other setting is a `SettingsRow` in one card: icon, name, what is set now
 (when a word says it), and a `BottomSheet` with the setting itself. A row without a slot acts at once (Install the app).
 A new setting is a new row, never a new card on the page.
+A sheet whose changes are saved as they are made ends with **Done** (`done` on `SettingsRow` and `BottomSheet`).
 The reminders (`NotificationSheet`, the same sheet from Settings and from the first steps) save each change as it is made and
 end with **Done**, not Close (owner, 2026-12-25): "Close" left people unsure whether anything was saved. They come through the bot,
 so the row and the first step are only for a learner with Telegram (`reminders` in `settings-store.ts`, `remindersOffered` in core).
@@ -672,6 +677,9 @@ question or the day, then one floating button.
   The sky and the slopes are the learner's own (owner, 2026-12-26; `lib/sky.ts`): the sun by day, low at dawn and dusk, the
   moon at night; snow in winter, green in spring and summer, ochre in autumn, turned round south of the equator. The slope
   under the names of the levels stays dark in all of them. The hill of a short route has the same sky (`ClimbSky`). See each with `NOW=` in the audit.
+- **One language from task to task** (owner, 2026-12-26): what a plan opens is in its language, the activity after a finished day
+  included (`?lang=`, `inPlanLang` in `learn-modes.ts`). A new mode with a language to choose sets `takesLang` and reads `planLangIn`; one
+  written in some languages only names them in `langs`. On a card of the day the other languages wait folded below the grades.
 - **One set of words:** the Ascent is the whole, the *level* where the learner is, the *goal* the level they choose, a
   *step* one "I can", the *plan* what to do today. No "programme", "training" or "path" on the screen.
 - **The page is very simple** (owner, 2026-12-26: "clear, with no needless texts and elements"): the day with its one button,
@@ -679,8 +687,11 @@ question or the day, then one floating button.
   the history, the plan's settings (level, goal and pace; topics; reminders). Only a friend waiting for an answer
   opens a row by itself. Something new goes inside a row, never into a card of its own; `staysSimple` in the audit counts.
   The figures and the achievements are on `/progress/` (`ProgressView`), one tap from the history.
+- **The plan's settings open in sheets** (`PathSettings`; owner, 2026-12-26: folds within folds were bulky): the row opens a short
+  list, and each line of it its own sheet: level, goal and pace; topics (`TopicPicker`, the same as on the way in); reminders. The
+  page under them does not move. A refused save is told in a toast, since the sheet hides the page's own message.
 - **The level is the learner's to say** (`PathLevel`; owner, 2026-12-26: "I skipped the test and stand at A1, but I want C1"). Level, test,
-  goal and pace are one row of the settings; a link among the steps, where one looks for it, opens that row at the level.
+  goal and pace are one sheet of the settings; a link among the steps, where one looks for it, opens that sheet at once.
 - **Today comes first.** The day has at most three parts (`dayParts`): repeating, new words (saving them, then learning them),
   the scene of the current step (`PathScene`). Only the one to do now has a figure: how many words are left. The button says
   what it does ("Review words", `TASK_ACTION`), never "Start" or "Continue" (owner, 2026-12-26: under "10 of 20" it was not
@@ -698,7 +709,8 @@ question or the day, then one floating button.
   Every stage has its one button in the same place: among the new words it saves them, gets more while the plan wants more,
   then leads on. A task that is done is ticked and struck through (owner, 2026-12-26).
   The bar is one line in every language, no taller than its button (owner, 2026-12-26: a bubble of three lines was too fat):
-  the short name of the part, the count, the way on. Where it stands in the page and floats over nothing it has no fill.
+  the short name of the part, the count, the way on, and no marks for the parts of the day (owner, 2026-12-26: three little
+  bars before the name were not understood); how far the day is stands on the Ascent. Where it stands in the page and floats over nothing it has no fill.
 - **The history is a diary, not a report** (owner, 2026-12-26: "the results of everything done"): a card a day, a folded row for
   each thing done, its result inside, a scene with its whole talk (`SceneTalk`). A past day can be gone through again (owner: "restore the lesson,
   a snapshot of it"): its words as cards, its scene from the start. No totals and no charts. A row with nothing inside has no chevron (`PathHistoryRow`).
@@ -721,7 +733,7 @@ question or the day, then one floating button.
   they are (`climbersOn` keeps them apart), and the row under the plan says the same in words. Nobody is shown before both
   have said yes, and what each will see is written beside the yes (`web.climb.sees`), on the plan, on Friends and on the
   page of a link. A no is not told to the other. The friends are read together with the plan, or their row would push the others down.
-- **The reminders are set here too** (owner, 2026-12-26): a folded row with `NotificationForm study`, the times, the time zone
+- **The reminders are set here too** (owner, 2026-12-26): a sheet with `NotificationForm study`, the times, the time zone
   and the channel. It is the one schedule of Settings, not a second; which words come at the other times is left to Settings.
 - **The week and the month are summed up in words** (core `learning-path/advice.ts`, `PathSummary`; owner, 2026-12-26). Once
   each in their own time at most the model says what was done and what comes next; with both there they stand in one row, the week first. The

@@ -6,7 +6,7 @@ import {
   snakeItemLang,
   snakeSummary,
 } from "@polyglot/core/word-snake";
-import type { DayStage } from "../lib/path-stage";
+import type { PlanDeal } from "../lib/path-stage";
 import type { AudioAccess } from "../lib/types";
 import { createGameVoice, type GameVoicePorts } from "./game-voice";
 import { createGameWords, type GameWords, type GameWordsPorts } from "./game-words";
@@ -96,7 +96,7 @@ export const summaryOf = ({ game }: SnakeState) => (game ? snakeSummary(game) : 
  * takes each result as a review. `stage`: opened from the day's plan, in its language, until the learner picks another;
  * their own choice stays as it was.
  */
-export function createSnakeGame(ports: SnakePorts, stage: DayStage | null = null): SnakeGame {
+export function createSnakeGame(ports: SnakePorts, stage: PlanDeal | null = null): SnakeGame {
   const { language, learnApi, outbox, practice, settings, storage } = ports;
   const { t } = language;
   const { get, set, subscribe } = createStore<SnakeState>({

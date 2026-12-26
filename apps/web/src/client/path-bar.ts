@@ -1,7 +1,5 @@
 import {
-  type DayPart,
   type DayStage,
-  dayParts,
   nextStage,
   PATH_LANG_KEY,
   type PathTask,
@@ -41,7 +39,6 @@ export interface PathBar extends Store<BarPlace & { read: boolean }> {
   /** The stage the bar speaks of. */
   here: () => PathTask | null;
   text: () => string;
-  parts: () => DayPart[];
   nextTask: () => PathTask | null;
   next: () => { href: string; label: string; title: string };
   /** Another page: what was done on the way changes what is left. */
@@ -167,10 +164,6 @@ export function createPathBar(
     text() {
       const task = here();
       return task ? taskText(task) : t(studyWay.pathTitle());
-    },
-    parts() {
-      const day = plan();
-      return day ? dayParts(day) : [];
     },
     nextTask,
     next,

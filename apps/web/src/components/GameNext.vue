@@ -14,7 +14,7 @@ import { useId } from "vue";
 import { createGameOver } from "../client/game-over";
 import type { GameWordRef } from "../client/game-words";
 import type { GamePage } from "../lib/learn-modes";
-import { pathStageIn } from "../lib/path-stage";
+import { pathStageIn, planLangIn } from "../lib/path-stage";
 import { client } from "../vue/client";
 import { t } from "../vue/i18n";
 import { MODE_ICON } from "../vue/learn-icons";
@@ -41,6 +41,7 @@ const { follow, next } = useScreen(createGameOver, {
   language: props.language,
   // As the shell reads it: the plan is not offered to who studies without it, whatever stands in the address.
   fromPlan: (!me.value || client.studyWay.followsPath()) && pathStageIn(window.location.search) !== null,
+  planLang: planLangIn(window.location.search),
   missed: props.missed.length > 0,
   features: features.value,
 });

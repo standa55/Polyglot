@@ -28,7 +28,7 @@ import { createSnakeSession, type SnakeItem, type SnakeSession } from "@polyglot
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { clientOf, keptIn } from "../../test/client-of";
 import { ApiError } from "../lib/api-error";
-import type { DayStage } from "../lib/path-stage";
+import type { PlanDeal } from "../lib/path-stage";
 import type { Settings } from "../lib/types";
 import type { Client } from "./container";
 import { handOver } from "./missed-words";
@@ -61,7 +61,7 @@ const deal = (): SnakeSession =>
 
 let client: Client;
 let storage: DeviceStorage;
-const visit = (stage?: DayStage) => client.open(createSnakeGame, stage);
+const visit = (stage?: PlanDeal) => client.open(createSnakeGame, stage);
 
 function solve(game: SnakeGame): void {
   for (const cell of game.view()?.board.path ?? []) game.act({ type: "tap", cell });
@@ -115,6 +115,11 @@ describe("the word game", () => {
     learnApi.snakeGame.mockClear();
     await visit({ lang: "en", task: "review" }).open();
     expect(learnApi.snakeGame).not.toHaveBeenCalled();
+
+    // After a finished day there is a language, but nothing to repeat for the plan.
+    await visit({ lang: "de" }).open();
+    expect(asked()).toBe("de");
+    expect(learnApi.snakeGame.mock.calls.at(-1)?.[0].learnt).toBeUndefined();
   });
 
   it("deals the words missed in another game, then plays on without them", async () => {

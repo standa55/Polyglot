@@ -32,7 +32,7 @@
 import { createFeedSession, type FeedItem } from "@polyglot/core/word-feed";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { clientOf, keptIn } from "../../test/client-of";
-import type { DayStage } from "../lib/path-stage";
+import type { PlanDeal } from "../lib/path-stage";
 import type { Settings } from "../lib/types";
 import type { Client } from "./container";
 import { createFeedGame, type FeedGame } from "./feed-game";
@@ -84,7 +84,7 @@ let between: number;
 /** The learner puts the page away. */
 let leave: () => void;
 const changeSettings = (settings: Partial<Settings>) => client.settings.change(settings as Settings);
-async function visit(stage?: DayStage) {
+async function visit(stage?: PlanDeal) {
   const game = client.open(createFeedGame, stage);
   await game.open();
   return game;
@@ -140,6 +140,10 @@ describe("Feed the monster", () => {
     await visit({ lang: "cs", task: "review" });
     expect(asked()).toMatchObject({ language: "cs", learnt: true });
     expect(asked()).not.toHaveProperty("unlearnt");
+
+    await visit({ lang: "cs" });
+    expect(asked()).toMatchObject({ language: "cs" });
+    expect(asked()).not.toHaveProperty("learnt");
 
     planned.pickLanguage("de");
     await planned.again();

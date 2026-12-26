@@ -47,13 +47,13 @@ export interface Rules extends Store<RulesState> {
   more: () => Promise<void>;
 }
 
-/** `onGo`: another place is to be opened; the page changes its address and calls `open`. */
+/** `onGo`: another place is to be opened; the page changes its address and calls `open`. `lang`: of the plan it was opened from. */
 export function createRules(
   ports: {
     learnApi: Pick<LearnApi, "rules" | "ruleTopic" | "ruleLesson" | "ruleReturn">;
     outbox: Pick<Outbox, "flush">;
   },
-  { onGo }: { onGo: (place: RulesPlace) => void },
+  { lang: planLang, onGo }: { lang?: string; onGo: (place: RulesPlace) => void },
 ): Rules {
   const { learnApi, outbox } = ports;
   const { get, set, subscribe } = createStore<RulesState>({
@@ -65,7 +65,7 @@ export function createRules(
     failed: false,
     run: 0,
   });
-  let lang: string | undefined;
+  let lang = planLang;
   let asked = 0;
 
   async function find({ lesson, back, topic }: RulesPlace): Promise<Partial<RulesState>> {

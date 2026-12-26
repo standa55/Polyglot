@@ -1,5 +1,5 @@
 import type { ShortPlanDays } from "@polyglot/core/short-plan";
-import { nextStage, PATH_LANG_KEY, pathSkills, skillAfter, stageHref } from "../lib/path-stage";
+import { nextStage, PATH_LANG_KEY, pathSkills, planInUse, skillAfter, stageHref } from "../lib/path-stage";
 import type { PathLanguage, PathPatch, PathPlan, PathSkill, ScenePlayed } from "../lib/types";
 import type { ClimbTogether } from "./climb-together";
 import type { DayPlace } from "./day-place";
@@ -11,6 +11,7 @@ import { createPlans, type Plans, type PlansPorts } from "./plans";
 import type { DeviceStorage } from "./ports";
 import { createStore, type Store } from "./store";
 import type { StudyWay, Way } from "./study-way";
+import type { Toasts } from "./toasts";
 
 /** The skill whose scene is open, as the address says it. */
 interface ScenePlace {
@@ -95,6 +96,8 @@ export interface PathScreen extends Store<PathState> {
   openShort: () => void;
   walk: (days: ShortPlanDays) => void;
   save: (patch: PathPatch) => void;
+  /** The plan is set in sheets over the page, which hide the page's own message. */
+  saveFromPlan: (patch: PathPatch) => Promise<void>;
 }
 
 export function createPath(
@@ -107,10 +110,11 @@ export function createPath(
     learner: Pick<Learner, "get" | "subscribe" | "change">;
     storage: DeviceStorage;
     studyWay: Pick<StudyWay, "choosePath" | "hasAscent" | "hasPlan" | "keepShort" | "shortBegun" | "topics">;
+    toasts: Pick<Toasts, "failure">;
   },
   { inSheet = false, onTurn, onDone }: PathOptions,
 ): PathScreen {
-  const { climbTogether, dayPlace, firstSteps, freshness, language, learner, storage, studyWay } = ports;
+  const { climbTogether, dayPlace, firstSteps, freshness, language, learner, storage, studyWay, toasts } = ports;
   const plans = createPlans(ports);
   const { get, set, subscribe } = createStore<PathState>({
     testing: null,
@@ -135,9 +139,10 @@ export function createPath(
     return languages !== null && languages.length > 0 && !languages.some(({ plan }) => plan);
   }
   function current(): PathLanguage | null {
-    const { languages } = plans.get();
+    const languages = plans.get().languages ?? [];
     const { chosen } = get();
-    return languages?.find(({ lang }) => lang === chosen) ?? languages?.[0] ?? null;
+    const lang = languages.some((item) => item.lang === chosen) ? chosen : planInUse(languages, null)?.lang;
+    return languages.find((item) => item.lang === lang) ?? languages[0] ?? null;
   }
 
   const pickingShort = () => get().shortOpen || (!hasAscent() && current()?.plan?.short === null);
@@ -188,6 +193,7 @@ export function createPath(
   const advised = new Set<string>();
   let wanted = false;
   let climbing = false;
+  let followed: string | null = null;
   function follow(): void {
     const now = offered() && !asking();
     if (now !== wanted) {
@@ -201,6 +207,12 @@ export function createPath(
       if (climbs) void climbTogether.load().then(() => set({ friendsRead: true }));
     }
     const day = current();
+    const planned = day?.plan ? day.lang : null;
+    if (planned !== followed) {
+      followed = planned;
+      // The plan shown is the one the rest of the app follows, chosen by a tap or not.
+      if (planned) storage.set(PATH_LANG_KEY, planned);
+    }
     if (!day?.plan?.summariesDue.length || inSheet || advised.has(day.lang)) return;
     advised.add(day.lang);
     void plans.askAdvice(day.lang);
@@ -301,5 +313,9 @@ export function createPath(
       openPlan();
     },
     save: (patch) => void plans.save(patch),
+    async saveFromPlan(patch) {
+      await plans.save(patch);
+      if (plans.get().failed) toasts.failure(language.t("web.common.error"));
+    },
   };
 }

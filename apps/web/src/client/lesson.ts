@@ -43,17 +43,20 @@ export interface Lesson extends Store<LessonState> {
   stop: () => void;
 }
 
-/** A lesson with a human teacher: recorded, written down and reviewed. */
-export function createLesson(ports: {
-  lessonApi: LessonApi;
-  lessonEars: LessonEars;
-  attention: Attention;
-  presence: Pick<Presence, "follow" | "here">;
-  storage: DeviceStorage;
-  practice: Pick<Practice, "step">;
-  language: Pick<Language, "t">;
-  settings: Pick<SettingsScreen, "get">;
-}): Lesson {
+/** A lesson with a human teacher: recorded, written down and reviewed. `lang`: of the plan it was opened from. */
+export function createLesson(
+  ports: {
+    lessonApi: LessonApi;
+    lessonEars: LessonEars;
+    attention: Attention;
+    presence: Pick<Presence, "follow" | "here">;
+    storage: DeviceStorage;
+    practice: Pick<Practice, "step">;
+    language: Pick<Language, "t">;
+    settings: Pick<SettingsScreen, "get">;
+  },
+  { lang: planLang }: { lang?: string } = {},
+): Lesson {
   const { lessonApi, lessonEars, attention, presence, storage, practice, language, settings } = ports;
   const offers = (source: LessonSource) => source === "mic" || lessonEars.hearsOthers();
 
@@ -72,7 +75,7 @@ export function createLesson(ports: {
     noticeKey: null,
     opening: null,
     source: usualSource(),
-    chosenLang: undefined,
+    chosenLang: planLang,
   });
   const recording = createLessonRecording(ports, (detail) => {
     practice.step("lesson", "finished");

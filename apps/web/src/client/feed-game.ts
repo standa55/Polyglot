@@ -9,7 +9,7 @@ import {
   playFeed,
 } from "@polyglot/core/word-feed";
 import { ALL_LANGUAGES } from "@polyglot/core/word-snake";
-import type { DayStage } from "../lib/path-stage";
+import type { PlanDeal } from "../lib/path-stage";
 import type { AudioAccess } from "../lib/types";
 import type { Access } from "./access";
 import { FEED_KEY, loadFeed, type SavedFeed } from "./feed-store";
@@ -144,7 +144,7 @@ export interface FeedGame extends Store<FeedState> {
  * One visit to "Feed the monster": the rules run here through the core engine, the server deals and takes results.
  * `stage`: opened from the day's plan, in its language, until the learner picks another; their own choice stays as it was.
  */
-export function createFeedGame(ports: FeedPorts, stage: DayStage | null = null): FeedGame {
+export function createFeedGame(ports: FeedPorts, stage: PlanDeal | null = null): FeedGame {
   const {
     access,
     clock,

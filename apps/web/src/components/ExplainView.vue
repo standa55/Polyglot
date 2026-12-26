@@ -141,6 +141,7 @@ import { createExplainGame } from "../client/explain-game";
 import type { WordChange } from "../client/game-words";
 import type { MonsterFace } from "../lib/monster-art";
 import type { TalkLine } from "../lib/talk-transcript";
+import { planLangIn } from "../lib/path-stage";
 import { t } from "../vue/i18n";
 import { fieldsOf, useScreen } from "../vue/use-screen";
 import { gameVoiceOn } from "../vue/word-game-settings";
@@ -160,7 +161,7 @@ import SuggestedWord from "./SuggestedWord.vue";
 import TalkTranscript from "./TalkTranscript.vue";
 import SaveToggle from "./word/SaveToggle.vue";
 
-const explain = useScreen(createExplainGame);
+const explain = useScreen(createExplainGame, planLangIn(window.location.search));
 const { words } = explain;
 const { answer, audio, busy, failed, game, judged, limit, phase, told } = fieldsOf(explain);
 const text = computed({ get: () => explain.get().text, set: explain.type });

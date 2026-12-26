@@ -100,7 +100,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, useTemplateRef, watch }
 import { allPicksSaved, createWordPicker, openedSlug, pickLanguages, pickSaveState, presetsOffered, presetsShown } from "../client/word-picker";
 import { t } from "../vue/i18n";
 import { client } from "../vue/client";
-import { pathStageIn } from "../lib/path-stage";
+import { pathStageIn, planLangIn } from "../lib/path-stage";
 import { settings } from "../vue/settings";
 import { toast } from "../vue/toast";
 import { TOPICS_AT_ONCE } from "../lib/topic-deal";
@@ -119,7 +119,7 @@ const props = defineProps<{ inSheet?: boolean }>();
 /** Opened as a stage of the day: the words are for the language of that plan. */
 const stage = props.inSheet ? null : pathStageIn(window.location.search);
 
-const picker = useScreen(createWordPicker, { stage });
+const picker = useScreen(createWordPicker, { stage, planLang: props.inSheet ? undefined : planLangIn(window.location.search) });
 const state = useStore(picker);
 const { loading, noLanguage, presets, lang, set, busy, empty, savingIds, limit, errorKey, othersAsked } = fieldsOf(picker);
 const languages = computed(() => pickLanguages(state.value));

@@ -5,13 +5,6 @@
       <div class="skeleton h-5 w-48 rounded-lg" />
     </div>
     <template v-else>
-      <!-- How far the day is: a part fills up as it goes; new words are half-way once they are saved. -->
-      <span v-if="parts.length > 1" :class="['flex w-16 shrink-0 gap-1 max-[359px]:hidden', (!at || here?.done) && 'max-sm:hidden']" aria-hidden="true">
-        <span v-for="part in parts" :key="part.id" class="relative h-1 flex-1 overflow-hidden rounded-full">
-          <span class="absolute inset-0 bg-current opacity-25" />
-          <span class="absolute inset-y-0 left-0 rounded-full bg-current transition-[width]" :style="{ width: `${part.share * 100}%` }" />
-        </span>
-      </span>
       <!-- One line whatever the language: the page's own title says it whole, and so does the text for a screen reader. -->
       <p class="flex min-w-0 flex-1 gap-1.5 text-sm font-semibold" aria-live="polite">
         <span class="sr-only">{{ text }}<template v-if="here?.done"> – {{ t("web.path.done") }}</template></span>
@@ -58,7 +51,6 @@ const plan = computed(day.plan);
 const at = computed(day.at);
 const here = computed(day.here);
 const text = computed(day.text);
-const parts = computed(day.parts);
 const nextTask = computed(day.nextTask);
 const next = computed(day.next);
 

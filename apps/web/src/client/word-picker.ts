@@ -1,6 +1,6 @@
 import { isApiError, type UsedUp, usedUp } from "../lib/api-error";
 import type { LangOption, PickedSet, PickItem, PickPreset, PickSource } from "../lib/learn-types";
-import { skillOfDay } from "../lib/path-stage";
+import { PATH_LANG_KEY, skillOfDay } from "../lib/path-stage";
 import type { SaveState } from "../lib/save-button";
 import { dealt } from "../lib/topic-deal";
 import type { PathSkill } from "../lib/types";
@@ -10,7 +10,7 @@ import type { FirstSteps } from "./first-steps";
 import type { Language } from "./language";
 import type { LearnApi } from "./learn-api";
 import type { Learner } from "./learner";
-import type { TodayStorage } from "./ports";
+import type { DeviceStorage, TodayStorage } from "./ports";
 import type { Practice } from "./practice";
 import type { Queue } from "./queue";
 import type { SettingsScreen } from "./settings";
@@ -93,7 +93,7 @@ interface Kept {
 }
 const KEPT_KEY = "web.path.picked";
 
-/** Words by topic. `stage`: opened as a stage of the day, for the language of that plan. */
+/** Words by topic. `stage`: opened as a stage of the day, for the language of that plan. `planLang`: opened from the plan after its day was done. */
 export function createWordPicker(
   ports: {
     api: Pick<Api, "path" | "removeEntry" | "restoreEntry">;
@@ -105,11 +105,12 @@ export function createWordPicker(
     planQueue: Pick<Queue, "settled">;
     practice: Pick<Practice, "step">;
     settings: Pick<SettingsScreen, "get">;
-    studyWay: Pick<StudyWay, "topicsFrom">;
+    storage: DeviceStorage;
+    studyWay: Pick<StudyWay, "followsPath" | "topicsFrom">;
     toasts: Pick<Toasts, "done">;
     today: TodayStorage;
   },
-  { stage }: { stage: { lang: string } | null },
+  { stage, planLang: ofPlan }: { stage: { lang: string } | null; planLang?: string },
 ): WordPicker {
   const {
     api,
@@ -121,17 +122,20 @@ export function createWordPicker(
     planQueue,
     practice,
     settings,
+    storage,
     studyWay,
     toasts,
     today,
   } = ports;
+  /** Set by the plan this was opened from, which has one language. */
+  const planLang = stage?.lang ?? ofPlan;
   const before = stage && today.read<Kept>(KEPT_KEY);
   const kept = before?.lang === stage?.lang ? before : null;
   const { get, set, subscribe } = createStore<WordPickerState>({
     loading: true,
     noLanguage: false,
     presets: [],
-    lang: stage?.lang,
+    lang: planLang,
     set: kept?.set ?? null,
     busy: false,
     empty: false,
@@ -167,9 +171,10 @@ export function createWordPicker(
   }
   function keepLangValid(): void {
     // Another language than the plan's would be worse than no ready-made topics in this one.
-    if (stage && settings.get().settings?.learningLangs.includes(stage.lang)) return;
+    const { lang } = get();
+    if (planLang && lang === planLang && settings.get().settings?.learningLangs.includes(planLang)) return;
     const langs = pickLanguages(get());
-    if (!langs.some(({ code }) => code === get().lang)) chooseLang(langs[0]?.code);
+    if (!langs.some(({ code }) => code === lang)) chooseLang(langs[0]?.code);
   }
   const dealTopics = () => set({ deal: get().deal + 1 });
 
@@ -259,6 +264,8 @@ export function createWordPicker(
           learner.load(),
         ]);
         set({ daySkill, presets: listing.presets, noLanguage: listing.noLanguage });
+        // Opened past the plan, its new words still count there: those of another language would not.
+        if (!planLang && studyWay.followsPath()) chooseLang(storage.get(PATH_LANG_KEY) ?? undefined);
         keepLangValid();
       } catch {
         set({ errorKey: "web.common.error" });

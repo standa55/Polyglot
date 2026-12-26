@@ -36,7 +36,9 @@ export function createLearnApi(server: Server) {
     mentorChat: (question: string, history: MentorTurn[]) =>
       server.request<{ question: string; answer: string }>("POST", "/mentor/chat", { question, history }),
     grammarCheck: (text: string) => server.request<GrammarResult>("POST", "/grammar-check", { text }),
-    expression: (avoid: string[]) => server.request<{ expression: Expression }>("POST", "/expressions", { avoid }),
+    /** Without `lang`, in any language of the learner. */
+    expression: (avoid: string[], lang?: string) =>
+      server.request<{ expression: Expression }>("POST", "/expressions", { avoid, lang }),
     pickPresets: () => server.request<{ presets: PickPreset[]; noLanguage: boolean }>("GET", "/word-picker/presets"),
     pickSet: (about: PickSource, lang: string) =>
       server.request<PickOutcome>("POST", "/word-picker/sets", { ...about, lang }),

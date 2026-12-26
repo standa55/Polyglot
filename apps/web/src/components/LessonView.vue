@@ -84,6 +84,7 @@ import { AppWindow, ChevronRight, CircleDot, Headphones, Info, Mic, PanelTop } f
 import { computed, onBeforeUnmount, onMounted } from "vue";
 import { createLesson } from "../client/lesson";
 import type { LessonSource } from "../lib/lesson-types";
+import { planLangIn } from "../lib/path-stage";
 import { lang as interfaceLang, t } from "../vue/i18n";
 import { languageName, settings } from "../vue/settings";
 import { fieldsOf, useScreen } from "../vue/use-screen";
@@ -100,7 +101,7 @@ const SOURCES: { value: LessonSource; icon: typeof Mic }[] = [
   { value: "mic", icon: Mic },
 ];
 
-const lesson = useScreen(createLesson);
+const lesson = useScreen(createLesson, { lang: planLangIn(window.location.search) });
 const { history, locked, loadFailed, stage, detail, noticeKey, opening } = fieldsOf(lesson);
 const source = computed({ get: () => lesson.get().source, set: lesson.chooseSource });
 const lang = computed({ get: lesson.lang, set: lesson.chooseLang });
