@@ -6,7 +6,7 @@
  * - A description comes back with a comment, fixes, a native speaker's version and words; it counts towards the day.
  * - Opened to everybody, it has a daily allowance; testers have none.
  * - A failed AI answer spends nothing; a day used up says when it begins again; none touches the normal translations.
- * - A suggested word is saved as a full card, once.
+ * - A suggested word is saved as a full card, once; so is what a native speaker would say, whole.
  * - A meme that is not in the set, an empty text, no session: refused.
  */
 import {
@@ -93,6 +93,22 @@ describe("describing a meme (integration)", () => {
     expect((await browser.post("/api/games/memes/words", { text: WORD.text })).body).toEqual(first.body);
     const { entryId } = first.body as { entryId: number };
     expect(await vocabularyRepository.findById(entryId)).toMatchObject({ userId, original: WORD.text });
+  });
+
+  // @business What a native speaker would say is kept whole, to come back to it with the mentor.
+  it("saves the native speaker's version whole", async () => {
+    const { browser, userId } = await setUp();
+    const text = "The cat is begging for food. It looks completely fed up with waiting for its dinner.";
+    const saved = await browser.post("/api/games/memes/words", { text });
+    expect(saved.status).toBe(200);
+    expect((await browser.post("/api/games/memes/words", { text })).body).toEqual(saved.body);
+    const { entryId } = saved.body as { entryId: number };
+    expect(await vocabularyRepository.findById(entryId)).toMatchObject({
+      userId,
+      original: text,
+      inputType: "sentence",
+    });
+    expect((await browser.post("/api/games/memes/words", { text: "a".repeat(501) })).status).toBe(400);
   });
 
   // @business Memes are tried out by testers first.

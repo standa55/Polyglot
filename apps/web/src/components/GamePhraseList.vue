@@ -6,7 +6,8 @@
         <p v-if="phrase.meaning" :lang="phrase.meaning.lang" class="break-words text-sm text-ink-muted">{{ phrase.meaning.text }}</p>
         <p v-if="phrase.example" lang="en" class="break-words text-sm">{{ phrase.example }}</p>
       </div>
-      <SpeakButton v-if="audio && phrase.lang" :lock-text-id="phrase.id" :lang="phrase.lang" :text="phrase.text" :access="audio" @locked="showPlansFor" @notice="notice = { id: phrase.id, key: $event }" />
+      <template v-if="phrase.silent" />
+      <SpeakButton v-else-if="audio && phrase.lang" :lock-text-id="phrase.id" :lang="phrase.lang" :text="phrase.text" :access="audio" @locked="showPlansFor" @notice="notice = { id: phrase.id, key: $event }" />
       <button v-else type="button" class="btn-icon shrink-0" :aria-label="t('web.audio.listenLabel', { text: phrase.example ?? phrase.text })" :title="t('web.audio.listen')" @click="emit('listen', phrase.id)"><Volume2 class="size-4" aria-hidden="true" /></button>
       <GameSave v-if="phrase.savable" :word="phrase.text" :state="saved.has(phrase.id) ? 'saved' : 'unsaved'" @save="emit('save', phrase.id)" />
       <p v-if="notice?.id === phrase.id" role="status" class="basis-full text-sm text-ink-muted">{{ t(notice.key) }}</p>

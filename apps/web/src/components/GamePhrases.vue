@@ -12,7 +12,7 @@
 import type { FeatureState } from "@polyglot/core/paid-features";
 import { onMounted } from "vue";
 import { t } from "../vue/i18n";
-import { createGamePhrases } from "../client/game-phrases";
+import { createGamePhrases, type GamePhrases } from "../client/game-phrases";
 import type { PhraseGame, PlayedPhrase } from "../lib/learn-types";
 import { fieldsOf, useScreen } from "../vue/use-screen";
 import CardFold from "./CardFold.vue";
@@ -28,12 +28,14 @@ const props = withDefaults(
     // See `GamePhraseList`.
     audio?: FeatureState;
     short?: boolean;
+    /** Of a game that saves its phrases on the way too: what was saved there shows here at once. */
+    kept?: GamePhrases;
   }>(),
   { titles: () => ({ missed: "web.run.missed", right: "web.run.right" }) },
 );
 const emit = defineEmits<{ listen: [id: string] }>();
 
-const phrases = useScreen(createGamePhrases, { game: props.game, phrases: [...props.missed, ...props.right] });
+const phrases = props.kept ?? useScreen(createGamePhrases, props.game);
 const { failed, saved } = fieldsOf(phrases);
-onMounted(phrases.lookUp);
+onMounted(() => phrases.lookUp([...props.missed, ...props.right].map(({ id }) => id)));
 </script>

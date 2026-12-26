@@ -13,19 +13,26 @@ interface Saved {
   body: { entryId: number } | { code: string; reason?: string; resetAt?: string };
 }
 
+interface WordToSave {
+  text: string;
+  sourceLang: string;
+  context?: string;
+  sentences?: boolean;
+}
+
 /** Saves still being made. The dictionary knows a word only once its card is ready, some seconds later. */
 const running = new Map<string, Promise<Saved>>();
 
 /**
  * A word that was only looked up becomes the full card the website would make, once: far fewer words
  * are saved than looked up. It is a normal translation, so it counts as one. Shared by the browser
- * extension and the words picked on a photo.
+ * extension, the words picked on a photo and what the games suggest. `sentences`: a whole sentence is saved too.
  */
 export async function saveWordAsCard(
   services: WebServices,
   user: User,
   reply: FastifyReply,
-  word: { text: string; sourceLang: string; context?: string },
+  word: WordToSave,
   channel: "extension" | "web",
 ) {
   const key = JSON.stringify([user.id, word.sourceLang, word.text]);
@@ -42,7 +49,7 @@ export async function saveWordAsCard(
 async function makeCard(
   services: WebServices,
   user: User,
-  { text, sourceLang, context }: { text: string; sourceLang: string; context?: string },
+  { text, sourceLang, context, sentences = false }: WordToSave,
   channel: "extension" | "web",
 ): Promise<Saved> {
   // A repeated tap, or a retry after the browser gave up waiting, must not pay for a second card.
@@ -83,7 +90,7 @@ async function makeCard(
     };
   }
   if (outcome.status === "timeout") return { status: 504, body: { code: "timeout" } };
-  if (outcome.status !== "done" || outcome.inputType === "sentence") {
+  if (outcome.status !== "done" || (outcome.inputType === "sentence" && !sentences)) {
     return { status: 422, body: { code: "cannot_save" } };
   }
   await creditEffort(services.momentumService, {

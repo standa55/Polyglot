@@ -10,9 +10,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createGamePhrases } from "./game-phrases";
 
 const learnApi = { savedGamePhrases: vi.fn(), saveGamePhrase: vi.fn() };
-const phrase = (id: string) => ({ id, text: id, savable: true });
-const phrasesOf = (game: "run" | "slope") =>
-  createGamePhrases({ learnApi, practice: { step: () => undefined } }, { game, phrases: [phrase("a"), phrase("b")] });
+const phrasesOf = (game: "run" | "slope") => createGamePhrases({ learnApi, practice: { step: () => undefined } }, game);
 
 beforeEach(() => {
   learnApi.savedGamePhrases.mockReset();
@@ -23,10 +21,10 @@ describe("the phrases of a finished game", () => {
   it("marks what the dictionary has, and offers everything when that is unknown", async () => {
     const words = phrasesOf("run");
     learnApi.savedGamePhrases.mockRejectedValueOnce(new Error("offline"));
-    await words.lookUp();
+    await words.lookUp(["a", "b"]);
     expect([...words.get().saved]).toEqual([]);
     learnApi.savedGamePhrases.mockResolvedValueOnce({ ids: ["b"] });
-    await words.lookUp();
+    await words.lookUp(["a", "b"]);
     expect([...words.get().saved]).toEqual(["b"]);
   });
 

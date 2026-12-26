@@ -188,6 +188,19 @@ describe("explain it to the monster (integration)", () => {
     expect((await harness.anonymous().post("/api/games/explain/words", word)).status).toBe(401);
   });
 
+  it("saves the example with the word whole", async () => {
+    const { browser, userId } = await setUp();
+    const text = "Der alte Baum steht seit hundert Jahren im Garten.";
+    const saved = await browser.post("/api/games/explain/words", { text, language: "de" });
+    expect(saved.status).toBe(200);
+    const { entryId } = saved.body as { entryId: number };
+    expect(await vocabularyRepository.findById(entryId)).toMatchObject({
+      userId,
+      original: text,
+      inputType: "sentence",
+    });
+  });
+
   it("refuses another learner's word, an empty description and a visitor with no session", async () => {
     const { browser, harness, userId } = await setUp();
     const tree = await seedDueWord(userId, "der Baum", "дерево");

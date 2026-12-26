@@ -5,7 +5,7 @@ import {
   explainWord,
   logEvent,
   MAX_EXPLANATION_LENGTH,
-  MAX_QUICK_LOOKUP_LENGTH,
+  MAX_TRANSLATE_INPUT_LENGTH,
   startWordExplain,
 } from "@polyglot/core";
 import type { FastifyInstance } from "fastify";
@@ -33,7 +33,7 @@ const describeSchema = z.object({
 });
 
 const suggestedSchema = z.object({
-  text: z.string().trim().min(1).max(MAX_QUICK_LOOKUP_LENGTH),
+  text: z.string().trim().min(1).max(MAX_TRANSLATE_INPUT_LENGTH),
   language: languageCode,
 });
 
@@ -76,7 +76,7 @@ export function explainRoutes(app: FastifyInstance, services: WebServices): void
     return { game, audio: await audioAccess(services, request.learner) };
   });
 
-  // A word the monster suggested is only text: it becomes a card the way a word from a photo does, as one translation.
+  // A word or an example from the monster is only text: it becomes a card the way a word from a photo does, as one translation.
   app.post(
     "/api/games/explain/words",
     { config: { rateLimit: { max: 60, timeWindow: "1 minute" } } },
@@ -84,7 +84,7 @@ export function explainRoutes(app: FastifyInstance, services: WebServices): void
       const body = suggestedSchema.safeParse(request.body);
       if (!body.success) return reply.status(400).send({ code: "invalid_text" });
       const { text, language: sourceLang } = body.data;
-      return saveWordAsCard(services, request.learner, reply, { text, sourceLang }, "web");
+      return saveWordAsCard(services, request.learner, reply, { text, sourceLang, sentences: true }, "web");
     },
   );
 

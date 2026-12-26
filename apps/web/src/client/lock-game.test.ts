@@ -6,7 +6,9 @@
  * 2. The right code opens the lock. A wrong one changes nothing but points at a clue it goes against, until a dial turns.
  * 3. Tries are not limited. A lock counts as clean only when opened at once and without a translation.
  * 4. The learner may ask for the code; the lock then does not count as opened.
- * 5. Clues that were translated or gone against come back at the end.
+ * 5. Clues that were translated or gone against come back at the end, the other sentences of the riddles apart from them. Each
+ *    names itself to the server and can be saved, unless it is about digits: those are made up on the device, and only come back
+ *    when they were not understood.
  * 6. A reload brings the same lock back with its dials, its clues and what was opened. A broken memory starts afresh.
  * 7. Only a dealt game counts as started, and only its last lock as finished.
  * 8. A game waits for its stories; when they do not come it says so, and trying again brings the same game back.
@@ -75,7 +77,7 @@ describe("Crack the code", () => {
     }
     expect(game.phase()).toBe("done");
     expect(game.clean()).toBe(LOCKS_PER_GAME);
-    expect(game.toRemember()).toEqual([]);
+    expect(game.sentences().helped).toEqual([]);
     expect(steps()).toEqual([
       ["lock", "started"],
       ["lock", "finished"],
@@ -164,8 +166,8 @@ describe("Crack the code", () => {
     game.next();
     open(game);
     expect(game.clean()).toBe(1);
-    expect(game.toRemember()).toHaveLength(2);
-    expect(game.toRemember()[1]).toMatchObject({ text: translated, lang: "de" });
+    expect(game.sentences().helped).toHaveLength(2);
+    expect(game.sentences().helped[1]).toMatchObject({ text: translated, lang: "de" });
   });
 
   it("offers the words of every story after the game, those that needed help apart", async () => {
@@ -303,6 +305,41 @@ describe("Crack the code", () => {
     open(game);
     expect(game.lock()?.outcome).toBe("opened");
     expect(game.clean()).toBe(before);
-    expect(game.toRemember()).toEqual([]);
+    expect(game.sentences().helped).toEqual([]);
+  });
+
+  it("offers every sentence of the riddles to be saved, and of the digits only shows what was not understood", async () => {
+    const game = await started();
+    let told = 0;
+    for (let i = 0; i < LOCKS_PER_GAME; i++) {
+      const isDigits = game.lock()?.theme === "numbers";
+      if (isDigits) game.translate(0);
+      else told += game.clues().length;
+      open(game);
+      game.next();
+    }
+    const { helped, rest } = game.sentences();
+    expect(helped).toEqual([
+      {
+        id: "de-digits-0",
+        lang: "de",
+        text: expect.any(String),
+        meaning: expect.anything(),
+        savable: false,
+        silent: true,
+      },
+    ]);
+    expect(rest).toHaveLength(told);
+    expect(new Set(rest.map(({ id }) => id)).size).toBe(told);
+    for (const { id, lang, meaning, savable } of rest) {
+      expect(id).toMatch(/^de-[a-z]+-\d+$/);
+      expect([lang, meaning?.lang, savable]).toEqual(["de", "ru", true]);
+    }
+  });
+
+  it("saves no sentence in a language the learner does not study", async () => {
+    const game = await started(["sk"]);
+    expect(game.lock()?.lang).toBe("en");
+    expect(game.sentences().rest.some(({ savable }) => savable)).toBe(false);
   });
 });

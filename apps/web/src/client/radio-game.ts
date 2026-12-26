@@ -22,6 +22,7 @@ import {
   type Verdict,
   type Wave,
 } from "../lib/radio/radio";
+import { createGamePhrases, type GamePhrases } from "./game-phrases";
 import type { GameBooks, RadioSound, Radios } from "./game-ports";
 import type { Language } from "./language";
 import type { LearnApi } from "./learn-api";
@@ -63,7 +64,7 @@ interface RadioPorts {
   gameBooks: Pick<GameBooks, "phrases">;
   haptics: Haptics;
   language: Pick<Language, "code" | "t">;
-  learnApi: Pick<LearnApi, "saveHeardWord">;
+  learnApi: Pick<LearnApi, "savedGamePhrases" | "saveGamePhrase" | "saveHeardWord">;
   practice: Pick<Practice, "step">;
   presence: Pick<Presence, "follow">;
   radios: Radios;
@@ -74,6 +75,8 @@ interface RadioPorts {
 export interface RadioGame extends Store<RadioState> {
   /** The words kept from the phrases. */
   words: Pick<Saves, "get" | "subscribe">;
+  /** The phrases kept whole. */
+  phrases: GamePhrases;
   /** The game is in English: nobody else can play it. */
   isLearnt: () => boolean;
   level: () => RunLevel;
@@ -91,7 +94,9 @@ export interface RadioGame extends Store<RadioState> {
   canIntercept: () => boolean;
   /** Played by reading: the sound is off, or a recording of this wave did not come. */
   mute: () => boolean;
-  /** The phrase of the wave, and what it means. */
+  /** The phrase of the wave, as it is saved. */
+  phrase: () => PlayedPhrase | null;
+  /** The same in words, and what it means. */
   said: () => string;
   meaning: () => { lang: string; text: string } | undefined;
   /** Whom to look for on the air: what the phrase means, or its telling word where there is no translation. */
@@ -143,6 +148,7 @@ export function createRadioGame(ports: RadioPorts): RadioGame {
     noClip: false,
   });
   const words = createSaves({}, { atOnce: true });
+  const phrases = createGamePhrases({ learnApi, practice }, "radio");
   let sound: RadioSound | null = null;
   let isMissed = false;
 
@@ -171,20 +177,22 @@ export function createRadioGame(ports: RadioPorts): RadioGame {
     return code ? { lang: code, text: hints[code] as string } : undefined;
   }
 
+  function asPlayed(phrase: RunPhrase): PlayedPhrase {
+    const meaning = meaningOf(phrase);
+    return {
+      id: phrase.id,
+      text: fullPhrase(phrase),
+      ...(meaning ? { meaning } : {}),
+      // A card needs the learner's own language, not only that of the site.
+      savable: Boolean(phrase.hints[chosen()?.nativeLang ?? ""]),
+    };
+  }
+
   /** A voice taken for another was not understood either: it is among the phrases to remember. */
   function played(right: boolean): PlayedPhrase[] {
     const { clean, mistaken, waves } = get();
     const own = waves.map(({ phrase }) => phrase).filter(({ id }) => clean.get(id) === right);
-    return [...own, ...(right ? [] : mistaken)].map((phrase) => {
-      const meaning = meaningOf(phrase);
-      return {
-        id: phrase.id,
-        text: fullPhrase(phrase),
-        ...(meaning ? { meaning } : {}),
-        // A card needs the learner's own language, not only that of the site.
-        savable: Boolean(phrase.hints[chosen()?.nativeLang ?? ""]),
-      };
-    });
+    return [...own, ...(right ? [] : mistaken)].map(asPlayed);
   }
 
   /** What is to be heard at this moment: the air with whoever the needle stands by, or the caught phrase. */
@@ -242,6 +250,7 @@ export function createRadioGame(ports: RadioPorts): RadioGame {
     get,
     subscribe,
     words,
+    phrases,
     isLearnt: () => chosen()?.learningLangs.includes("en") ?? false,
     level,
     wave,
@@ -264,6 +273,10 @@ export function createRadioGame(ports: RadioPorts): RadioGame {
     },
     canIntercept,
     mute,
+    phrase() {
+      const now = wave();
+      return now ? asPlayed(now.phrase) : null;
+    },
     said() {
       const now = wave();
       return now ? fullPhrase(now.phrase) : "";
@@ -307,6 +320,7 @@ export function createRadioGame(ports: RadioPorts): RadioGame {
       practice.step("radio", "started");
       const game = get().game + 1;
       seek({ waves, index: 0, at: DIAL.middle, clean: new Map(), mistaken: new Set(), game, phase: "playing" });
+      void phrases.lookUp(waves.map(({ phrase }) => phrase.id));
     },
     tune(at) {
       if (!isSought()) return;

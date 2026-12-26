@@ -38,7 +38,7 @@
                   </div>
                   <div class="space-y-1">
                     <h3 class="text-sm text-ink-muted">{{ t("web.memes.natural") }}</h3>
-                    <p lang="en" class="text-base [overflow-wrap:anywhere]">{{ review.natural }}</p>
+                    <SuggestedWord sentence class="[overflow-wrap:anywhere]" v-bind="suggested(review.natural)" @save="save(review.natural)" />
                   </div>
                   <div v-if="review.words.length > 0">
                     <h3 class="text-sm text-ink-muted">{{ t("web.explain.helpers") }}</h3>

@@ -1,4 +1,11 @@
-import { isLockLang, type LockLang, STORIES, type Story, type StoryText } from "@polyglot/core/lock-books";
+import {
+  isLockLang,
+  type LockLang,
+  lockSentenceId,
+  STORIES,
+  type Story,
+  type StoryText,
+} from "@polyglot/core/lock-books";
 import type { FeatureState } from "@polyglot/core/paid-features";
 import { ALL_LANGUAGES } from "@polyglot/core/word-snake";
 import { type LockBooks, lockWords, sayAnswer, sayClue, storyText } from "../lib/code-lock/books";
@@ -124,7 +131,8 @@ export interface LockGame extends Store<LockState> {
   answer: () => string;
   /** How many were opened at once and without a translation. */
   clean: () => number;
-  toRemember: () => SaidClue[];
+  /** The clues after the game: those that were translated or gone against, and the rest of the riddles' sentences. */
+  sentences: () => { helped: PlayedPhrase[]; rest: PlayedPhrase[] };
   /** The words of the riddles after the game: of those where help was needed, and of the rest. */
   words: () => { helped: PlayedPhrase[]; clean: PlayedPhrase[] };
   /** Whether what is said in a language can be heard. */
@@ -244,14 +252,25 @@ export function createLockGame(
     lang,
     translation: sayClue(get().books, clue, into()),
   });
+  // Someone who studies none of the game's languages plays in English; the server saves only a studied one.
+  const isSavable = (lang: LockLang) => studies(lang) && native() === into() && lang !== into();
+  function sentence(clue: LockClue, lang: LockLang, place: number): PlayedPhrase {
+    const { text, translation } = said(clue, lang);
+    return {
+      ...(clue.kind === "story"
+        ? { id: lockSentenceId(lang, clue.story, clue.id), savable: isSavable(lang) }
+        : { id: `${lang}-digits-${place}`, savable: false, silent: true }),
+      lang,
+      text,
+      ...(lang === into() ? {} : { meaning: { lang: into(), text: translation } }),
+    };
+  }
   /** The words of the riddles among these locks. */
   function wordsOf(locks: readonly PlayedLock[]): PlayedPhrase[] {
     const own = into();
     return locks.flatMap(({ lang, theme }) => {
       if (theme === "numbers") return [];
-      // Someone who studies none of the game's languages plays in English; the server saves only a studied one.
-      const savable = studies(lang) && native() === own && lang !== own;
-      return lockWords(get().books, theme, { lang, into: own, savable });
+      return lockWords(get().books, theme, { lang, into: own, savable: isSavable(lang) });
     });
   }
 
@@ -328,10 +347,19 @@ export function createLockGame(
       return current ? sayAnswer(get().books, current.theme, current.code, current.lang) : "";
     },
     clean: () => get().saved.locks.filter(isClean).length,
-    toRemember: () =>
-      get().saved.locks.flatMap(({ clues, lang, translated, broken }) =>
-        clues.filter((_, i) => translated.includes(i) || broken.includes(i)).map((clue) => said(clue, lang)),
-      ),
+    sentences() {
+      const all = get().saved.locks.flatMap(({ clues, lang, translated, broken }) =>
+        clues.map((clue, i) => ({
+          phrase: sentence(clue, lang, i),
+          isHelped: translated.includes(i) || broken.includes(i),
+        })),
+      );
+      return {
+        helped: all.filter(({ isHelped }) => isHelped).map(({ phrase }) => phrase),
+        // Digits come back only as a clue that was not understood: there is nothing in them to keep.
+        rest: all.filter(({ isHelped, phrase }) => !isHelped && !phrase.silent).map(({ phrase }) => phrase),
+      };
+    },
     words() {
       const { locks } = get().saved;
       return { helped: wordsOf(locks.filter((one) => !isClean(one))), clean: wordsOf(locks.filter(isClean)) };

@@ -5,7 +5,7 @@ import {
   errorFields,
   logEvent,
   MAX_MEME_DESCRIPTION_LENGTH,
-  MAX_QUICK_LOOKUP_LENGTH,
+  MAX_TRANSLATE_INPUT_LENGTH,
 } from "@polyglot/core";
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
@@ -16,7 +16,7 @@ const describeSchema = z.object({
   id: z.string().min(1).max(60),
   description: z.string().trim().min(1).max(MAX_MEME_DESCRIPTION_LENGTH),
 });
-const wordSchema = z.object({ text: z.string().trim().min(1).max(MAX_QUICK_LOOKUP_LENGTH) });
+const wordSchema = z.object({ text: z.string().trim().min(1).max(MAX_TRANSLATE_INPUT_LENGTH) });
 
 /** "English in memes". The pictures ship with the site; the server hears what the learner says about one. */
 export function memeRoutes(app: FastifyInstance, services: WebServices): void {
@@ -50,14 +50,15 @@ export function memeRoutes(app: FastifyInstance, services: WebServices): void {
     },
   );
 
-  // A suggested word is only text: it becomes a card the way a word from a photo does, as one translation.
+  // A suggested word or the native speaker's version is only text: it becomes a card the way a word from a photo does, as one translation.
   app.post(
     "/api/games/memes/words",
     { config: { rateLimit: { max: 60, timeWindow: "1 minute" } } },
     async (request, reply) => {
       const body = wordSchema.safeParse(request.body);
       if (!body.success) return reply.status(400).send({ code: "invalid_text" });
-      return saveWordAsCard(services, request.learner, reply, { text: body.data.text, sourceLang: "en" }, "web");
+      const { text } = body.data;
+      return saveWordAsCard(services, request.learner, reply, { text, sourceLang: "en", sentences: true }, "web");
     },
   );
 }

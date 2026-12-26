@@ -1870,6 +1870,7 @@
   "web.lock.next": "Siguiente cerradura",
   "web.lock.result": "Abiertas a la primera y sin traducción: {clean} de {total}.",
   "web.lock.remember": "Pistas para recordar",
+  "web.lock.sentences": "Frases de los acertijos: {count}",
   "web.lock.wordsHelped": "Palabras para recordar",
   "web.lock.wordsClean": "Palabras de las cerraduras abiertas a la primera: {count}",
   "web.learn.hub.slope.title": "Descenso de palabras",

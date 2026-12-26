@@ -57,8 +57,12 @@
               <span class="tick grid size-11 shrink-0 place-items-center rounded-full bg-hue-green text-hue-green-soft"><Check class="size-7" :stroke-width="3" aria-hidden="true" /></span>
               {{ t("web.snake.solved") }}
             </p>
-            <h2 ref="heading" tabindex="-1" lang="en" class="scroll-mt-40 break-words text-2xl font-semibold outline-none">{{ radio.said() }}</h2>
+            <div class="flex items-start gap-3">
+              <h2 ref="heading" tabindex="-1" lang="en" class="min-w-0 scroll-mt-40 break-words text-2xl font-semibold outline-none">{{ radio.said() }}</h2>
+              <RoundSave v-if="phrase?.savable" class="mt-0.5 shrink-0" :text="phrase.text" :saved="phrases.saved.value.has(phrase.id)" @save="radio.phrases.save(phrase.id)" />
+            </div>
             <p v-if="meaning" :lang="meaning.lang" class="break-words text-base">{{ meaning.text }}</p>
+            <p v-if="phrase && phrases.failed.value === phrase.id" role="alert" class="text-sm text-danger">{{ t("web.common.error") }}</p>
           </div>
           <div class="space-y-2">
             <p id="radio-words" class="text-base text-ink-muted">{{ t("web.radio.words") }}</p>
@@ -94,7 +98,7 @@
           <MonsterFigure class="h-20 shrink-0" :monster="ownMonster" face="happy" />
           <h2 ref="heading" tabindex="-1" class="min-w-0 text-2xl font-semibold outline-none">{{ t("web.radio.done") }}</h2>
         </div>
-        <GamePhrases :key="game" game="radio" :missed="radio.missed()" :right="radio.right()" @listen="radio.listen" />
+        <GamePhrases :key="game" game="radio" :missed="radio.missed()" :right="radio.right()" :kept="radio.phrases" @listen="radio.listen" />
       </template>
       <template v-else>
         <p class="flex items-center gap-3 text-base font-semibold"><Volume2 class="size-5 shrink-0" aria-hidden="true" />{{ t("web.radio.needsSound") }}</p>
@@ -132,6 +136,7 @@ import GamePhrases from "./GamePhrases.vue";
 import LimitNotice from "./LimitNotice.vue";
 import MonsterFigure from "./MonsterFigure.vue";
 import RadioSet from "./RadioSet.vue";
+import RoundSave from "./RoundSave.vue";
 import SentenceTiles, { type SentenceTile } from "./SentenceTiles.vue";
 import StepProgress from "./StepProgress.vue";
 
@@ -142,6 +147,8 @@ const wave = computed(radio.wave);
 const meaning = computed(radio.meaning);
 const clue = computed(radio.clue);
 const words = fieldsOf(radio.words);
+const phrase = computed(radio.phrase);
+const phrases = fieldsOf(radio.phrases);
 
 const set = useTemplateRef<InstanceType<typeof RadioSet>>("set");
 const heading = useTemplateRef<HTMLElement>("heading");

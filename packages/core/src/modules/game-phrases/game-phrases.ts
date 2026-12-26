@@ -39,19 +39,24 @@ const LOCK_BOOKS = Object.fromEntries(
 const everyStory = <T>(read: (lang: LockLang, story: Story) => T[]): T[] =>
   LOCK_LANGS.flatMap((lang) => STORIES.flatMap((story) => read(lang, story)));
 
+const inEveryLang = (read: (into: LockLang) => string): Record<string, string> =>
+  Object.fromEntries(LOCK_LANGS.map((into) => [into, read(into)]));
+
 const lockWord = (lang: LockLang, story: Story, dial: number, option: number): string =>
   LOCK_BOOKS[lang][story].dials[dial]?.dictionary[option] ?? "";
 /** "This morning", "a new employee": said in several words, they are no dictionary headword in any language. */
 const LOCK_PHRASES: ReadonlySet<string> = new Set(["doctor-1-0", "doctor-1-2", "doctor-1-3", "work-0-3"]);
 
-/** The sentences on the locks are spoken but not saved: only the words of the dials are. */
-const LOCK_SENTENCES: ReadonlyMap<string, SpokenPhrase> = new Map(
-  everyStory((lang, story) =>
-    Array.from({ length: CLUES_PER_STORY + DENIALS }, (_, id): [string, SpokenPhrase] => [
-      lockSentenceId(lang, story, id),
-      { lang, text: storySentence(LOCK_BOOKS[lang][story], id) },
-    ]),
-  ),
+const lockSentences = everyStory((lang, story) =>
+  Array.from({ length: CLUES_PER_STORY + DENIALS }, (_, id): [string, GamePhrase] => [
+    lockSentenceId(lang, story, id),
+    {
+      lang,
+      text: storySentence(LOCK_BOOKS[lang][story], id),
+      inputType: "sentence",
+      meanings: inEveryLang((into) => storySentence(LOCK_BOOKS[into][story], id)),
+    },
+  ]),
 );
 
 const RUN_PHRASES: ReadonlyMap<string, GamePhrase> = new Map(
@@ -71,8 +76,9 @@ const PHRASES: Readonly<Record<PhraseGame, ReadonlyMap<string, GamePhrase>>> = {
       { lang: "en", text: fullPair(pair), inputType: "phrase", meanings: pair.meanings },
     ]),
   ),
-  lock: new Map(
-    everyStory((lang, story) =>
+  lock: new Map([
+    ...lockSentences,
+    ...everyStory((lang, story) =>
       STORY_DIALS.flatMap((dial) =>
         Array.from({ length: STORY_OPTIONS }, (_, option): [string, GamePhrase] => [
           lockWordId(lang, story, dial, option),
@@ -80,12 +86,12 @@ const PHRASES: Readonly<Record<PhraseGame, ReadonlyMap<string, GamePhrase>>> = {
             lang,
             text: lockWord(lang, story, dial, option),
             inputType: LOCK_PHRASES.has(`${story}-${dial}-${option}`) ? "phrase" : "word",
-            meanings: Object.fromEntries(LOCK_LANGS.map((into) => [into, lockWord(into, story, dial, option)])),
+            meanings: inEveryLang((into) => lockWord(into, story, dial, option)),
           },
         ]),
       ),
     ),
-  ),
+  ]),
 };
 
 export interface GamePhrasesInput {
@@ -142,7 +148,7 @@ export async function lockSpeech(
   userId: number,
   id: string,
 ): Promise<SpokenPhrase | null> {
-  const spoken = LOCK_SENTENCES.get(id) ?? PHRASES.lock.get(id);
+  const spoken = PHRASES.lock.get(id);
   if (!spoken) return null;
   const settings = await userRepository.getSettings(userId);
   return settings?.learningLangs.includes(spoken.lang) ? { lang: spoken.lang, text: spoken.text } : null;
