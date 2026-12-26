@@ -1,26 +1,5 @@
+import { LOCK_LANGS } from "@polyglot/core/lock-books";
 import type { FeatureState } from "@polyglot/core/paid-features";
-import {
-  AudioLines,
-  Baby,
-  BookOpenText,
-  Candy,
-  Laugh,
-  ListChecks,
-  MessageSquareQuote,
-  MessagesSquare,
-  MonitorPlay,
-  MountainSnow,
-  Newspaper,
-  Presentation,
-  Rabbit,
-  RadioReceiver,
-  Speech,
-  SpellCheck2,
-  Vault,
-  WandSparkles,
-  Worm,
-} from "lucide-vue-next";
-import type { Component } from "vue";
 import type { Hue } from "./hues";
 import type { LearnPageName } from "./types";
 
@@ -31,10 +10,13 @@ export type ActivityPage = Exclude<LearnPageName, "learn" | "games" | GamePage>;
 export interface LearnMode {
   page: GamePage | ActivityPage;
   href: string;
-  icon: Component;
   hue: Hue;
   /** Shown only to those who learn English, the one language it has content in. */
   needs?: "english";
+  /** It has a language to choose, and opens in the one its address names (`inPlanLang`). */
+  takesLang?: boolean;
+  /** The only languages it has anything in; without it, any. */
+  langs?: readonly string[];
   /** In no menu for anyone, the admin included (owner, 2026-12-24). The page itself still opens by its address. */
   hidden?: boolean;
 }
@@ -54,15 +36,15 @@ export interface ActivityGroup {
 // a new activity to ACTIVITY_GROUPS, and nowhere else: the pages, the phone's sheet and the lit menu entry read these.
 export const GAMES: readonly LearnMode[] = [
   // First by the owner's choice (2026-12-24).
-  { page: "run", href: "/learn/run/", icon: Rabbit, hue: "red", needs: "english" },
-  { page: "snake", href: "/learn/snake/", icon: Worm, hue: "green" },
-  { page: "feed", href: "/learn/feed/", icon: Candy, hue: "blue" },
-  { page: "explain", href: "/learn/explain/", icon: Speech, hue: "yellow" },
-  { page: "slope", href: "/learn/slope/", icon: MountainSnow, hue: "violet", needs: "english" },
+  { page: "run", href: "/learn/run/", hue: "red", needs: "english" },
+  { page: "snake", href: "/learn/snake/", hue: "green", takesLang: true },
+  { page: "feed", href: "/learn/feed/", hue: "blue", takesLang: true },
+  { page: "explain", href: "/learn/explain/", hue: "yellow", takesLang: true },
+  { page: "slope", href: "/learn/slope/", hue: "violet", needs: "english" },
   // A safe, not a lock: a lock beside a name reads as "paid".
-  { page: "lock", href: "/learn/lock/", icon: Vault, hue: "violet" },
+  { page: "lock", href: "/learn/lock/", hue: "violet", takesLang: true, langs: LOCK_LANGS },
   // Last while it is being tried out: nothing before it may move when it appears.
-  { page: "radio", href: "/learn/radio/", icon: RadioReceiver, hue: "red", needs: "english" },
+  { page: "radio", href: "/learn/radio/", hue: "red", needs: "english" },
 ];
 
 // Ways to collect words, then ways to train them. Flashcards are not here: Review has its own place in the menu.
@@ -70,31 +52,42 @@ export const ACTIVITY_GROUPS: readonly ActivityGroup[] = [
   {
     key: "discover",
     modes: [
-      { page: "pick", href: "/learn/pick/", icon: WandSparkles, hue: "violet" },
-      { page: "expressions", href: "/learn/expressions/", icon: MessageSquareQuote, hue: "yellow" },
-      { page: "videos", href: "/learn/videos/", icon: MonitorPlay, hue: "red" },
-      { page: "articles", href: "/learn/articles/", icon: Newspaper, hue: "blue" },
+      { page: "pick", href: "/learn/pick/", hue: "violet", takesLang: true },
+      { page: "expressions", href: "/learn/expressions/", hue: "yellow", takesLang: true },
+      { page: "videos", href: "/learn/videos/", hue: "red" },
+      { page: "articles", href: "/learn/articles/", hue: "blue" },
     ],
   },
   {
     key: "practice",
     modes: [
-      { page: "rules", href: "/learn/rules/", icon: BookOpenText, hue: "violet" },
-      { page: "talk", href: "/learn/talk/", icon: AudioLines, hue: "red", hidden: true },
-      { page: "lesson", href: "/learn/lesson/", icon: Presentation, hue: "green" },
-      { page: "grammar", href: "/learn/grammar/", icon: SpellCheck2, hue: "blue" },
-      { page: "mentor", href: "/learn/mentor/", icon: MessagesSquare, hue: "violet" },
-      { page: "mistakes", href: "/learn/mistakes/", icon: ListChecks, hue: "yellow" },
+      // As many languages as `content/` has; random-activity.test.ts fails when it has more.
+      { page: "rules", href: "/learn/rules/", hue: "violet", takesLang: true, langs: ["en"] },
+      { page: "talk", href: "/learn/talk/", hue: "red", hidden: true },
+      { page: "lesson", href: "/learn/lesson/", hue: "green", takesLang: true },
+      { page: "grammar", href: "/learn/grammar/", hue: "blue" },
+      { page: "mentor", href: "/learn/mentor/", hue: "violet" },
+      { page: "mistakes", href: "/learn/mistakes/", hue: "yellow" },
       // Last of its group: who learns English is known only once the settings are loaded, and nothing in sight may jump.
-      { page: "memes", href: "/learn/memes/", icon: Laugh, hue: "green", needs: "english" },
+      { page: "memes", href: "/learn/memes/", hue: "green", needs: "english" },
     ],
   },
   // Last: most learners have no small child beside them.
   {
     key: "kids",
-    modes: [{ page: "kids", href: "/learn/kids/", icon: Baby, hue: "yellow" }],
+    modes: [{ page: "kids", href: "/learn/kids/", hue: "yellow" }],
   },
 ];
+
+/** Whether it has anything in this language. */
+export function has(mode: LearnMode, lang: string): boolean {
+  return mode.langs?.includes(lang) ?? (mode.needs !== "english" || lang === "en");
+}
+
+/** Its address in the language of the plan: without it a mode opens in the one it was last used in. */
+export function inPlanLang({ href, takesLang }: LearnMode, lang: string): string {
+  return takesLang ? `${href}?lang=${lang}` : href;
+}
 
 const GAMES_PAGES: ReadonlySet<string> = new Set(["games", ...GAMES.map((mode) => mode.page)]);
 const LEARN_PAGES: ReadonlySet<string> = new Set([

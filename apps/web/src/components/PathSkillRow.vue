@@ -10,8 +10,8 @@
 
 <script setup lang="ts">
 import { ChevronRight, Flag } from "lucide-vue-next";
-import { t } from "../lib/i18n";
-import { SKILL_ICON } from "../lib/path-icons";
+import { t } from "../vue/i18n";
+import { SKILL_ICON } from "../vue/path-icons";
 import { skillHref } from "../lib/path-stage";
 import type { PathSkill } from "../lib/types";
 import ListMark from "./ListMark.vue";

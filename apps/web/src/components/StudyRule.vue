@@ -44,8 +44,8 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { lang as uiLang, t } from "../lib/i18n";
-import type { RuleText } from "../lib/rules-api";
+import { lang as uiLang, t } from "../vue/i18n";
+import type { RuleText } from "../lib/rules-types";
 import { READABLE } from "../lib/word-help";
 import CardFold from "./CardFold.vue";
 

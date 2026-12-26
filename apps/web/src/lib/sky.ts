@@ -1,5 +1,3 @@
-import { onMounted, onUnmounted, ref } from "vue";
-
 export type Light = "dawn" | "day" | "dusk" | "night";
 export type Season = "winter" | "spring" | "summer" | "autumn";
 
@@ -68,15 +66,4 @@ export function snowOn(tops: readonly Top[], season: Season): string {
       return `M${x} ${y}L${from} ${y + deep}L${(from + x) / 2} ${y + deep * 0.8}L${x} ${y + deep * 1.15}L${(x + to) / 2} ${y + deep * 0.8}L${to} ${y + deep}z`;
     })
     .join("");
-}
-
-/** Looked at again on coming back to the page: it can stay open from morning to night. */
-export function useSky() {
-  const sky = ref(skyAt(new Date()));
-  const look = (): void => {
-    if (!document.hidden) sky.value = skyAt(new Date());
-  };
-  onMounted(() => document.addEventListener("visibilitychange", look));
-  onUnmounted(() => document.removeEventListener("visibilitychange", look));
-  return sky;
 }

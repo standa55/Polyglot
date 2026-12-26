@@ -8,7 +8,7 @@
       :class="{ 'is-dragging': dragging }"
     >
       <div class="flex h-16 items-center gap-2 px-3">
-        <div class="sb-label min-w-0 flex-1"><HomeLink class="w-fit max-w-full gap-2.5 pl-2" mark-size="size-8" @home="navigate('translate')" /></div>
+        <div class="sb-label min-w-0 flex-1"><HomeLink class="w-fit max-w-full gap-2.5 pl-2" mark-size="size-8" stacked @home="navigate('translate')" /></div>
         <SidebarTip :text="collapsed ? t('web.nav.expandMenu') : t('web.nav.collapseMenu')" :collapsed="collapsed">
           <button
             type="button"
@@ -58,6 +58,7 @@
         <DialogContent
           class="fixed inset-y-0 right-0 z-50 flex w-72 max-w-[85vw] flex-col rounded-l-2xl bg-surface text-sidebar-fg shadow-level1 md:hidden"
           :aria-describedby="undefined"
+          @close-auto-focus="returnFocusFromDrawer"
         >
           <!-- The header behind already shows the name: the drawer keeps it for screen readers only. -->
           <div class="flex h-12 items-center justify-end px-3">
@@ -88,7 +89,7 @@
       >
         <LockedPage v-if="closedPage" :id="closedPage" :title="t(pageTitle(page))" />
         <component :is="content" v-else :key="`${address}#${visit}`" />
-        <PathBar v-if="(pathStage && !isGamesPage(page)) || ((!me || followsPath) && isGuided(page))" :stage="pathStage" :page="page" @go="follow" />
+        <PathBar v-if="pathBar" :stage="pathBar.stage" :page="page" @go="follow" />
       </div>
     </main>
     <MobileDock v-if="!onboarding" :page="page" @navigate="navigate" />
@@ -98,40 +99,34 @@
     <ShareWordSheet />
     <WordHelp />
     <ReportSheet />
-    <PaidFeatureSheet :feature="plansFor" @close="plansFor = null" />
+    <PaidFeatureSheet :feature="plansFor" @close="closePlans" />
   </div>
   <AppToast />
 </template>
 
 <script setup lang="ts">
-import { isGroupedFeatureId } from "@polyglot/core/paid-features";
 import { DialogClose, DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTitle } from "reka-ui";
 import { Menu, PanelLeft, X } from "lucide-vue-next";
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { api } from "../lib/api";
-import { followFriendNews, friendNews } from "../lib/friend-news";
-import { resumeSaves } from "../lib/background-saves";
-import { loadMe, me } from "../lib/me-store";
+import { createShell } from "../client/shell";
 import { drawerSwipeAction, type SwipePoint } from "../lib/drawer-swipe";
-import { useTouchScrollLock } from "../lib/touch-scroll-lock";
-import { arrive, openAddress } from "../lib/came-from";
+import { useTouchScrollLock } from "../vue/touch-scroll-lock";
+import { arrive, openAddress } from "../dom/came-from";
 import { navigationStep } from "../lib/navigation";
+import { client } from "../vue/client";
 import { PAGE_PATH, pageAt } from "../lib/pages";
-import { t } from "../lib/i18n";
-import { type FirstStepId, returnToFirstSteps } from "../lib/first-steps";
-import { registerServiceWorker } from "../lib/pwa-runtime";
-import { ownMonster, restoreOwnMonster } from "../lib/own-monster";
-import { showTabIcon } from "../lib/monster-icon";
-import { loadSettings, restoreSettings } from "../lib/settings-store";
-import { restoreTriedOut } from "../lib/tried-out";
+import { t } from "../vue/i18n";
+import type { FirstStepId } from "../client/first-steps";
+import { returnToFirstSteps } from "../vue/first-steps";
+import { useReturnFocus } from "../vue/return-focus";
+import { friendNews } from "../vue/friend-news";
+import { ownMonster } from "../vue/own-monster";
+import { pageTitle, pathTitle } from "../vue/study-way";
+import { fieldsOf, useScreen } from "../vue/use-screen";
+import { showTabIcon } from "../dom/tab-icon";
 import type { PageName } from "../lib/types";
-import { flushOutbox } from "../lib/outbox";
-import { followsPath, hasPlan, pageTitle, pathTitle } from "../lib/path-choice";
-import { isGamesPage } from "../lib/learn-modes";
-import { isGuided, pathStageIn } from "../lib/path-stage";
-import { modeOfPage, practiceStep } from "../lib/practice-log";
 import { welcomeUrl } from "../lib/return-path";
-import { dockHeight, pathBarHeight } from "../lib/mobile-dock";
+import { dockHeight, pathBarHeight } from "../vue/mobile-dock";
 import FirstStepSheet from "./FirstStepSheet.vue";
 import ConnectExtensionView from "./ConnectExtensionView.vue";
 import DictionaryView from "./DictionaryView.vue";
@@ -152,7 +147,8 @@ import NotificationSheet from "./NotificationSheet.vue";
 import MobileDock from "./MobileDock.vue";
 import MonsterView from "./MonsterView.vue";
 import PaidFeatureSheet from "./PaidFeatureSheet.vue";
-import { featureAccess, needsPlan, planRowIn, plansFor, showPlansFor } from "../lib/paid-features";
+import { planRowIn } from "../lib/plan-rows";
+import { closePlans, plansFor, showPlansFor } from "../vue/paid-features";
 import PathBar from "./PathBar.vue";
 import PathHistoryView from "./PathHistoryView.vue";
 import PathView from "./PathView.vue";
@@ -162,7 +158,7 @@ import PromoView from "./PromoView.vue";
 import ReportSheet from "./ReportSheet.vue";
 import ReviewView from "./ReviewView.vue";
 import SettingsView from "./SettingsView.vue";
-import { captureEarlyInput, rememberTitle } from "../lib/early-input";
+import { captureEarlyInput, rememberTitle } from "../vue/early-input";
 import AppToast from "./AppToast.vue";
 import InstallGuide from "./InstallGuide.vue";
 import ShareWordSheet from "./ShareWordSheet.vue";
@@ -190,9 +186,12 @@ import WelcomeView from "./WelcomeView.vue";
 import UserMenu from "./UserMenu.vue";
 import SidebarTip from "./SidebarTip.vue";
 import WordHelp from "./WordHelp.vue";
-import { useSidebar } from "../lib/use-sidebar";
+import { useSidebar } from "../vue/use-sidebar";
 
 const props = defineProps<{ page: PageName }>();
+
+const shell = useScreen(createShell);
+const { ready } = fieldsOf(shell);
 
 const views = {
   translate: TranslateView,
@@ -249,19 +248,8 @@ const address = ref(addressNow());
 /** Goes up when the menu opens the view anew under the key it already has: a page moves on inside itself without telling. */
 const visit = ref(0);
 const content = computed(() => views[page.value]);
-// Opened by its address, or closed in the admin panel while the page stood open. Not before the server has answered.
-const closedPage = computed(() => {
-  // Two features lead to the plan's page: either opens it, and where neither does, the one that can be bought is named.
-  if (page.value === "path" || page.value === "pathHistory") {
-    if (!me.value || hasPlan.value) return null;
-    return needsPlan("shortRoute") ? "shortRoute" : "path";
-  }
-  const id = page.value;
-  return me.value && isGroupedFeatureId(id) && featureAccess(id) !== "ok" ? id : null;
-});
-// Which stage of the Path this page was opened for: it stands in the address, so a reload and Back keep it.
-// Until the account has arrived too: a bar that came later would push the page down.
-const pathStage = computed(() => (!me.value || followsPath.value ? pathStageIn(new URL(address.value, window.location.origin).search) : null));
+const closedPage = computed(() => shell.closed(page.value));
+const pathBar = computed(() => shell.pathBar(page.value, new URL(address.value, window.location.origin).search));
 const onboarding = computed(() => page.value === "welcome");
 
 function show(target: PageName): void {
@@ -306,58 +294,31 @@ function onPopState(): void {
 arrive();
 // Before the first render replaces the static fallback, which may already hold typed text.
 captureEarlyInput();
-restoreOwnMonster();
-restoreTriedOut();
 watch(ownMonster, showTabIcon, { immediate: true });
-const ready = ref(false);
 const drawerOpen = ref(false);
 useTouchScrollLock(drawerOpen);
+const returnFocusFromDrawer = useReturnFocus(drawerOpen);
 const { collapsed, dragging, toggle: toggleSidebar, startDrag } = useSidebar();
 
 onMounted(async () => {
-  // A 401 here redirects to the login page inside the api client; any other failure still renders the shell in English.
-  // A repeat visit renders from the cached settings at once; the server's copy then refreshes them.
-  if (await restoreSettings()) {
-    ready.value = true;
-    void loadSettings().catch(() => undefined);
-  } else {
-    await loadSettings().catch(() => undefined);
+  if (!(await shell.open(props.page))) {
+    window.location.replace(welcomeUrl(window.location.pathname, window.location.search));
+    return;
   }
-  // A learner who never finished the bot's onboarding gets the same first steps here.
-  if (props.page !== "welcome") {
-    const learner = await loadMe();
-    if (learner) resumeSaves(learner.id);
-    if (learner && !learner.onboarded) {
-      window.location.replace(welcomeUrl(window.location.pathname, window.location.search));
-      return;
-    }
-  }
-  ready.value = true;
   setTitle(page.value);
   const askedFor = planRowIn(window.location.search);
-  if (askedFor) {
-    // Out of the address first, or a reload would open the plans again.
-    window.history.replaceState(window.history.state, "", window.location.pathname);
-    showPlansFor(askedFor);
-  }
-  void registerServiceWorker();
-  // What an earlier visit could not send.
-  void flushOutbox();
+  if (!askedFor) return;
+  // Out of the address first, or a reload would open the plans again.
+  window.history.replaceState(window.history.state, "", window.location.pathname);
+  showPlansFor(askedFor);
 });
 
-let unfollow: (() => void) | undefined;
-// Before the page asks for anything itself, so no change falls between its answer and the first stamp.
-onMounted(() => {
-  if (props.page !== "welcome") unfollow = followFriendNews();
-});
-onBeforeUnmount(() => unfollow?.());
 
 const stepOpen = ref<FirstStepId | null>(null);
 
 function startStep(id: FirstStepId): void {
   stepOpen.value = id;
-  // The page of words says it by being opened; the sheet has to.
-  if (id === "pick") practiceStep("pick", "opened");
+  shell.startStep(id);
 }
 
 // Each page's title, for the next visit's loader (switches happen in place, so watch the page too).
@@ -366,8 +327,7 @@ watch([ready, page], ([isReady]) => {
 });
 
 watch([ready, page], ([isReady, current]) => {
-  const mode = modeOfPage(current);
-  if (isReady && mode) practiceStep(mode, "opened");
+  if (isReady) shell.shows(current);
 });
 
 let swipeStart: SwipePoint | null = null;
@@ -389,13 +349,11 @@ onMounted(() => {
   window.addEventListener("touchstart", onTouchStart, { passive: true });
   window.addEventListener("touchend", onTouchEnd, { passive: true });
   window.addEventListener("popstate", onPopState);
-  window.addEventListener("online", flushOutbox);
 });
 
 onBeforeUnmount(() => {
   window.removeEventListener("touchstart", onTouchStart);
   window.removeEventListener("touchend", onTouchEnd);
   window.removeEventListener("popstate", onPopState);
-  window.removeEventListener("online", flushOutbox);
 });
 </script>

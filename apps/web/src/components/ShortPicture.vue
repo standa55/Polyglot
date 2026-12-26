@@ -24,8 +24,9 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { routeDays, routeTo } from "../lib/short-route";
-import { snowOn, useSky } from "../lib/sky";
+import { snowOn } from "../lib/sky";
 import type { ShortRoute } from "../lib/types";
+import { useSky } from "../vue/sky";
 import ClimbSky from "./ClimbSky.vue";
 
 const props = defineProps<{ route: Omit<ShortRoute, "practised">; camp?: boolean }>();

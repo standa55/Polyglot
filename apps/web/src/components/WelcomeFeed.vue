@@ -8,13 +8,13 @@
         <LangBadge :code="view.item.lang" />
       </p>
     </div>
-    <div class="stage-slot text-ink max-sm:-mx-2" :data-theme="sceneTime">
+    <div class="stage-slot text-ink max-sm:-mx-2" :data-theme="client.appearance.get().scene">
       <!-- The first word waits for the learner; from the second one the sweets fall. -->
       <FeedStage :view="view" :label="`${t('web.feed.wants')} ${view.item.clue}, ${languageName(view.item.lang)}`" :seconds="seconds" :fullness="fullness" :paused="away" :calm="view.index === 0" :speaking="false" @play="(choice) => emit('play', choice)" />
     </div>
     <!-- The height is held, so the stage stays put while messages change. -->
     <div class="answer flex min-h-[4.25rem] items-center justify-between gap-3">
-      <p role="status" class="min-w-0 break-words text-sm font-semibold">{{ feedMessage(view, streak) }}</p>
+      <p role="status" class="min-w-0 break-words text-sm font-semibold">{{ feedMessage(client, view, streak) }}</p>
       <button v-if="view.tone === 'missed'" ref="nextButton" type="button" class="btn-primary shrink-0" @click="next">{{ t("web.welcome.next") }}</button>
     </div>
   </div>
@@ -22,11 +22,12 @@
 
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { clueSize, feedMessage } from "../lib/feed-text";
-import { t } from "../lib/i18n";
-import { sceneTime } from "../lib/scene-time";
-import { languageName } from "../lib/settings-store";
-import type { FeedView } from "../lib/use-feed-game";
+import type { FeedView } from "../client/feed-game";
+import { feedMessage } from "../client/feed-text";
+import { client } from "../vue/client";
+import { clueSize } from "../vue/game-text";
+import { t } from "../vue/i18n";
+import { languageName } from "../vue/settings";
 import FeedStage from "./FeedStage.vue";
 import LangBadge from "./LangBadge.vue";
 

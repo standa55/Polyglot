@@ -7,11 +7,11 @@
  * 3. Otherwise another game that is open to them: never the one just played, nor one behind a plan. One not finished yet on
  *    this device comes first, then the one finished longest ago.
  * 4. An English-only game is offered after a game in English or in all languages, and only to who learns English.
+ *    Reached from a finished day of the plan, it leads to a game in the same language, until another one is picked.
  * 5. With nothing else open there is no step.
- * 6. A finished game goes to the end of the list; without a storage nothing breaks.
  */
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { gameNext, noteFinished } from "./game-next";
+import { describe, expect, it } from "vitest";
+import { gameNext } from "./game-next";
 import type { GamePage, LearnFeatures } from "./learn-modes";
 
 const features = (over: Partial<Record<string, "off" | "locked">> = {}, english = true): LearnFeatures => ({
@@ -64,33 +64,14 @@ describe("gameNext", () => {
     expect(after("snake", { language: "all", features: features({}, false) })).toEqual(["other", "/learn/feed/"]);
   });
 
+  it("stays in the language of the plan it was reached from", () => {
+    expect(after("snake", { planLang: "de" })).toEqual(["other", "/learn/feed/?lang=de"]);
+    expect(after("snake", { planLang: "cs" })).toEqual(["other", "/learn/feed/"]);
+    expect(after("snake", { language: "ja", finished: ["feed", "explain"] })).toEqual(["other", "/learn/feed/"]);
+  });
+
   it("offers nothing when no other game is open", () => {
     const closed = { feed: "off", explain: "off", lock: "locked", run: "off", slope: "off", radio: "off" } as const;
     expect(after("snake", { features: features(closed) })).toBeNull();
-  });
-});
-
-describe("noteFinished", () => {
-  const store = new Map<string, string>();
-  beforeEach(() => {
-    store.clear();
-    vi.stubGlobal("localStorage", {
-      getItem: (key: string) => store.get(key) ?? null,
-      setItem: (key: string, value: string) => store.set(key, value),
-    });
-  });
-  afterEach(() => vi.unstubAllGlobals());
-
-  it("keeps each game once, the last finished at the end", () => {
-    expect(noteFinished("snake")).toEqual(["snake"]);
-    noteFinished("feed");
-    expect(noteFinished("snake")).toEqual(["feed", "snake"]);
-  });
-
-  it("works with an unreadable list and with no storage", () => {
-    store.set("polyglot.gamesFinished", "{");
-    expect(noteFinished("snake")).toEqual(["snake"]);
-    vi.stubGlobal("localStorage", undefined);
-    expect(noteFinished("feed")).toEqual(["feed"]);
   });
 });

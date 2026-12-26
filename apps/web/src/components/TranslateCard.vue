@@ -23,29 +23,29 @@
           </button>
         </div>
         <div class="flex shrink-0 items-center gap-2 text-sm">
-          <template v-if="card && !waiting && saving.available.value">
+          <template v-if="card && !waiting && saving.available()">
             <!-- Several dictionaries: Save asks where to; with only one it saves straight away. -->
-            <DropdownMenuRoot v-if="saving.state.value === 'unsaved' && saving.dictionaries.value.length > 1">
-              <DropdownMenuTrigger as-child :disabled="saving.pending.value">
+            <DropdownMenuRoot v-if="saving.state() === 'unsaved' && saving.get().dictionaries.length > 1">
+              <DropdownMenuTrigger as-child :disabled="saving.pending()">
                 <SaveButton />
               </DropdownMenuTrigger>
               <DropdownMenuPortal>
                 <DropdownMenuContent align="end" :side-offset="8" :collision-padding="16" class="z-50 min-w-60 menu p-1.5">
                   <DropdownMenuLabel class="px-3 pb-1 pt-2 text-sm text-ink-muted">{{ t("web.translate.saveTo") }}</DropdownMenuLabel>
                   <DropdownMenuItem
-                    v-for="dictionary in saving.dictionaries.value"
+                    v-for="dictionary in saving.get().dictionaries"
                     :key="dictionary.id"
                     class="menu-item !text-base"
                     @select="saving.save(dictionary)"
                   >
                     <span class="w-6 text-center text-xl" aria-hidden="true">{{ dictionary.icon ?? "📘" }}</span>
-                    <span class="min-w-0 flex-1 truncate">{{ dictionary.name }}</span>
+                    <span class="min-w-0 flex-1 break-words">{{ dictionary.name }}</span>
                     <span class="text-sm text-ink-muted">{{ dictionary.count }}</span>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenuPortal>
             </DropdownMenuRoot>
-            <SaveToggle v-else :state="saving.state.value" :pending="saving.pending.value" @save="saving.save()" @restore="saving.setSaved(true)" @remove="saving.setSaved(false)" />
+            <SaveToggle v-else :state="saving.state()" :pending="saving.pending()" @save="saving.save()" @restore="saving.setSaved(true)" @remove="saving.setSaved(false)" />
           </template>
           <!-- Shown from the start but not pressable: the card being typed out is not checked yet, and Save needs the final one. -->
           <SaveButton v-else-if="waiting && !sentenceLike" disabled />
@@ -181,6 +181,7 @@
 </template>
 
 <script setup lang="ts">
+import { etymologyEligible } from "../lib/explore-notice";
 import { RefreshCw, SlidersHorizontal, Sparkles, TriangleAlert, Volume2 } from "lucide-vue-next";
 import {
   DropdownMenuContent,
@@ -191,18 +192,18 @@ import {
   DropdownMenuTrigger,
 } from "reka-ui";
 import { computed, ref, watch } from "vue";
-import type { BarAction } from "../lib/action-bar";
+import type { BarAction } from "../vue/action-bar";
 import { splitLead } from "../lib/card-order";
 import { looksLikeSentence } from "../lib/card-reveal";
-import { t } from "../lib/i18n";
+import { t } from "../vue/i18n";
 import { type MonsterMood, pickMood } from "../lib/monster-moods";
-import { showPlansFor } from "../lib/paid-features";
-import { settings } from "../lib/settings-store";
-import { toast } from "../lib/toast";
+import { showPlansFor } from "../vue/paid-features";
+import { settings } from "../vue/settings";
+import { toast } from "../vue/toast";
 import type { AudioAccess, TranslateResult } from "../lib/types";
-import { type CardDetails, SOURCE_PART } from "../lib/use-card-details";
-import type { CardSave } from "../lib/use-card-save";
-import { etymologyEligible, type WordExplore } from "../lib/use-word-explore";
+import { type CardDetails, SOURCE_PART } from "../client/card-details";
+import type { CardSave } from "../client/card-save";
+import { type WordExplore } from "../vue/word-explore";
 import CardSensesSheet from "./CardSensesSheet.vue";
 import LangBadge from "./LangBadge.vue";
 import MonsterThinking from "./MonsterThinking.vue";

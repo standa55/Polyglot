@@ -15,12 +15,12 @@
 
 <script setup lang="ts">
 import { UserMinus, UserPlus, Users } from "lucide-vue-next";
-import { computed, ref, watch } from "vue";
-import type { BarAction } from "../lib/action-bar";
-import { climbAlone, companions, loadCompanions, placeFor } from "../lib/climb-together";
-import { useFriendNews } from "../lib/friend-news";
-import { t } from "../lib/i18n";
-import { languageName } from "../lib/settings-store";
+import { computed, onBeforeUnmount, ref, watch } from "vue";
+import type { BarAction } from "../vue/action-bar";
+import { placeFor } from "../lib/climb-together";
+import { client } from "../vue/client";
+import { t } from "../vue/i18n";
+import { languageName } from "../vue/settings";
 import type { Companion } from "../lib/types";
 import ActionMenu from "./ActionMenu.vue";
 import CardFold from "./CardFold.vue";
@@ -30,6 +30,8 @@ import PersonRow from "./PersonRow.vue";
 
 const props = defineProps<{ lang: string }>();
 
+const { climbTogether, friendNews } = client;
+const companions = computed(() => climbTogether.get().companions);
 const inviting = ref(false);
 const open = ref(false);
 /** Folded, but someone waiting for an answer must not be missed. */
@@ -55,11 +57,11 @@ const leaving = (friend: Companion): BarAction => ({
   label: t(friend.state === "asked" ? "web.friends.cancel" : "web.climb.leave"),
   icon: UserMinus,
   onSelect: () => {
-    void climbAlone(friend.id);
+    void climbTogether.alone(friend.id);
     // The row is gone, and the closing menu hands the focus back to it: the row above takes it after that.
     setTimeout(focusRow, 50);
   },
 });
 
-useFriendNews(() => void loadCompanions());
+onBeforeUnmount(friendNews.subscribe(() => void climbTogether.load()));
 </script>

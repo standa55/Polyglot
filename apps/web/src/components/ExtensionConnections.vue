@@ -12,14 +12,14 @@
         <li v-for="item in items" :key="item.id" class="flex min-h-11 flex-wrap items-center justify-between gap-3">
           <span class="min-w-0">
             <span class="block text-base">{{ item.browser }}</span>
-            <span class="block text-sm text-ink-muted">{{ t("web.extension.lastUsed", { date: longDate(item.lastUsedAt) }) }}</span>
+            <span class="block text-sm text-ink-muted">{{ t("web.extension.lastUsed", { date: longDate(item.lastUsedAt, lang) }) }}</span>
           </span>
           <button
             type="button"
             class="btn-secondary"
             :disabled="removing === item.id"
             :aria-label="`${t('web.extension.disconnect')}: ${item.browser}`"
-            @click="disconnect(item.id)"
+            @click="connections.disconnect(item.id)"
           >
             {{ t("web.extension.disconnect") }}
           </button>
@@ -33,39 +33,17 @@
 
 <script setup lang="ts">
 import { Puzzle } from "lucide-vue-next";
-import { onMounted, ref } from "vue";
-import { ApiError, api } from "../lib/api";
-import { t } from "../lib/i18n";
-import { longDate } from "../lib/long-date";
-import type { ExtensionConnection } from "../lib/types";
+import { onMounted } from "vue";
+import { createExtensionConnections } from "../client/extension";
+import { longDate } from "../lib/format";
+import { lang, t } from "../vue/i18n";
+import { fieldsOf, useScreen } from "../vue/use-screen";
 import SettingsRow from "./SettingsRow.vue";
 
 // `row`: a line of the settings list; otherwise a card of its own, on the extension's page.
 defineProps<{ row?: boolean }>();
 
-const items = ref<ExtensionConnection[]>([]);
-const removing = ref<number | null>(null);
-const failed = ref(false);
-
-async function disconnect(id: number): Promise<void> {
-  removing.value = id;
-  failed.value = false;
-  try {
-    await api.disconnectExtension(id);
-  } catch (error) {
-    // Already gone (the extension disconnected itself) is what was asked for.
-    failed.value = !(error instanceof ApiError && error.status === 404);
-  } finally {
-    removing.value = null;
-  }
-  if (!failed.value) items.value = items.value.filter((item) => item.id !== id);
-}
-
-onMounted(async () => {
-  // A side block: when it cannot load, the settings above it still work.
-  items.value = await api.extensions().then(
-    (answer) => answer.items,
-    () => [],
-  );
-});
+const connections = useScreen(createExtensionConnections);
+const { items, removing, failed } = fieldsOf(connections);
+onMounted(connections.load);
 </script>

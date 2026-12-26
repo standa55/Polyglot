@@ -1,5 +1,5 @@
 import { fullPhrase, type RunPhrase } from "@polyglot/core/run-phrases";
-import type { PlayedPhrase } from "../use-game-phrases";
+import type { PlayedPhrase } from "../learn-types";
 
 /** A phrase of the run as the list after it shows it, with its meaning in the learner's language when there is one. */
 export function shownPhrase(phrase: RunPhrase, lang: string): PlayedPhrase {

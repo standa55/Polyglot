@@ -31,7 +31,7 @@
 <script setup lang="ts">
 import { TEAM_REWARDS } from "@polyglot/core/rewards";
 import { computed, useId } from "vue";
-import { t } from "../lib/i18n";
+import { t } from "../vue/i18n";
 import type { Light } from "../lib/sky";
 import { coverFor, type PasserBy, type Place } from "../lib/team-cover";
 import type { TeamCover } from "../lib/types";

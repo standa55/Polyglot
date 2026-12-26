@@ -8,15 +8,15 @@
     <!-- Offered once, on setting out; later the picture is the way to it. -->
     <button v-if="!inSheet && !plan.note" type="button" class="mt-3 inline-flex min-h-11 items-center text-base text-ink-muted underline underline-offset-4 hover:text-ink" @click="own?.open()">{{ t("web.path.note.title") }}</button>
     <div class="page-action mt-6 flex">
-      <button type="button" class="btn-primary" @click="emit('next')">{{ t(myTopics.length > 0 ? "web.path.result.next" : "web.rules.next") }}</button>
+      <button type="button" class="btn-primary" @click="emit('next')">{{ t(client.studyWay.topics().length > 0 ? "web.path.result.next" : "web.rules.next") }}</button>
     </div>
   </ClimbCard>
 </template>
 
 <script setup lang="ts">
 import { useTemplateRef } from "vue";
-import { t } from "../lib/i18n";
-import { myTopics } from "../lib/path-topics";
+import { t } from "../vue/i18n";
+import { client } from "../vue/client";
 import type { LevelSummary, PathPatch, PathPlan } from "../lib/types";
 import ClimbCard from "./ClimbCard.vue";
 import PathNote from "./PathNote.vue";

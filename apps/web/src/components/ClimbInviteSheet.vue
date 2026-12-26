@@ -13,7 +13,7 @@
             class="btn-secondary min-w-36"
             :aria-disabled="asked.has(friend.id)"
             :aria-label="`${t(asked.has(friend.id) ? 'web.friends.sent' : 'web.climb.ask')}: ${friend.nickname}`"
-            @click="ask(friend)"
+            @click="invite.ask(friend)"
           >
             <component :is="asked.has(friend.id) ? Check : UserPlus" class="size-5" aria-hidden="true" />
             {{ t(asked.has(friend.id) ? "web.friends.sent" : "web.climb.ask") }}
@@ -28,12 +28,10 @@
 
 <script setup lang="ts">
 import { Check, UserPlus } from "lucide-vue-next";
-import { ref, watch } from "vue";
-import { api } from "../lib/api";
-import { askToClimb } from "../lib/climb-together";
-import { t } from "../lib/i18n";
-import { inviteLink } from "../lib/invite-link";
-import type { LearnerProfile } from "../lib/types";
+import { watch } from "vue";
+import { createClimbInvite } from "../client/climb-invite";
+import { t } from "../vue/i18n";
+import { fieldsOf, useScreen } from "../vue/use-screen";
 import BottomSheet from "./BottomSheet.vue";
 import MonsterLoader from "./MonsterLoader.vue";
 import PersonRow from "./PersonRow.vue";
@@ -42,44 +40,12 @@ import ShareLinks from "./ShareLinks.vue";
 const props = defineProps<{ open: boolean }>();
 const emit = defineEmits<{ close: [] }>();
 
-const friends = ref<(LearnerProfile & { id: number })[] | null>(null);
-const failed = ref(false);
-const asked = ref(new Set<number>());
-const link = ref<string | null>(null);
-const linkFailed = ref<string | null>(null);
-
-// The link is made before a button is pressed: Safari opens the share sheet only straight from the tap.
+const invite = useScreen(createClimbInvite);
+const { asked, failed, friends, link, linkFailed } = fieldsOf(invite);
 watch(
   () => props.open,
   (open) => {
-    if (!open) return;
-    friends.value = null;
-    failed.value = false;
-    asked.value = new Set();
-    link.value = null;
-    linkFailed.value = null;
-    void api.friendsToClimb().then(
-      (answer) => {
-        friends.value = answer.friends;
-      },
-      () => {
-        failed.value = true;
-      },
-    );
-    void api.climbLink().then(
-      ({ token }) => {
-        link.value = inviteLink(window.location.origin, token);
-      },
-      () => {
-        linkFailed.value = "web.common.error";
-      },
-    );
+    if (open) invite.open();
   },
 );
-
-async function ask(friend: LearnerProfile & { id: number }): Promise<void> {
-  if (asked.value.has(friend.id)) return;
-  asked.value.add(friend.id);
-  if (!(await askToClimb(friend))) asked.value.delete(friend.id);
-}
 </script>

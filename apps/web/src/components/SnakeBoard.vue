@@ -50,8 +50,8 @@
 import type { SnakeAction } from "@polyglot/core/word-snake";
 import { computed, onBeforeUnmount, ref, watch } from "vue";
 import { boardGesture, HOLD_MS } from "../lib/board-gesture";
-import { t } from "../lib/i18n";
-import type { BoardTone, BoardView } from "../lib/use-snake-board";
+import { t } from "../vue/i18n";
+import type { BoardTone, BoardView } from "../client/snake-board";
 
 const props = defineProps<{
   board: BoardView["board"];

@@ -17,11 +17,19 @@ export default defineConfig({
     build: { cssTarget: ["chrome87", "edge88", "firefox78", "safari14"] },
     // The monster's drawing needs its list of parts. From the source: on a clean machine core is not built yet here.
     resolve: {
-      alias: {
-        "@polyglot/core/learner-profile": fileURLToPath(
-          new URL("../../packages/core/src/modules/learner-profile/rules.ts", import.meta.url),
-        ),
-      },
+      alias: [
+        {
+          find: "@polyglot/core/learner-profile",
+          replacement: fileURLToPath(
+            new URL("../../packages/core/src/modules/learner-profile/rules.ts", import.meta.url),
+          ),
+        },
+        // The web app's own one brings its whole client along, and with it all of core.
+        {
+          find: "../vue/own-monster",
+          replacement: fileURLToPath(new URL("./src/no-own-monster.ts", import.meta.url)),
+        },
+      ],
     },
   },
 });

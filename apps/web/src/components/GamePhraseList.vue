@@ -19,9 +19,9 @@
 import { Volume2 } from "lucide-vue-next";
 import type { FeatureState } from "@polyglot/core/paid-features";
 import { shallowRef } from "vue";
-import { t } from "../lib/i18n";
-import { showPlansFor } from "../lib/paid-features";
-import type { PlayedPhrase } from "../lib/use-game-phrases";
+import { t } from "../vue/i18n";
+import { showPlansFor } from "../vue/paid-features";
+import type { PlayedPhrase } from "../lib/learn-types";
 import GameSave from "./GameSave.vue";
 import SpeakButton from "./SpeakButton.vue";
 

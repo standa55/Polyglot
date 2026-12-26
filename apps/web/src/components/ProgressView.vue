@@ -9,9 +9,9 @@
 </template>
 
 <script setup lang="ts">
-import { t } from "../lib/i18n";
-import { me } from "../lib/me-store";
-import { followsPath, hasPlan, pathTitle } from "../lib/path-choice";
+import { t } from "../vue/i18n";
+import { me } from "../vue/me";
+import { followsPath, hasPlan, pathTitle } from "../vue/study-way";
 import BackLink from "./BackLink.vue";
 import DoneSoFar from "./DoneSoFar.vue";
 import RouteOffer from "./RouteOffer.vue";

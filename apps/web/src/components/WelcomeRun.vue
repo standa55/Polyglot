@@ -1,21 +1,5 @@
 <template>
-  <RunStage
-    v-if="run.phase.value === 'running' && run.sound.value"
-    class="run-stage"
-    :phrases="run.phrases.value"
-    :languages="languages"
-    :hint-lang="hintLang"
-    :sound="run.sound.value"
-    :sound-on="soundOn"
-    :hints="0"
-    :pace="run.pace.value"
-    no-leave
-    @end="run.end"
-    @failed="run.fail"
-    @coins="run.earn"
-    @met="run.met"
-    @sound="(on) => (soundOn = on)"
-  />
+  <RunStage v-if="phase === 'running'" class="run-stage" :run="run" />
   <div v-else class="run-intro card space-y-4">
     <div class="flex items-center gap-4">
       <MonsterFigure class="figure h-20 shrink-0" :monster="ownMonster" face="smile" />
@@ -29,14 +13,15 @@
 </template>
 
 <script setup lang="ts">
-import { t } from "../lib/i18n";
-import { ownMonster } from "../lib/own-monster";
-import type { useFirstRun } from "../lib/use-first-run";
+import { t } from "../vue/i18n";
+import { ownMonster } from "../vue/own-monster";
+import type { FirstRun } from "../client/first-run";
+import { fieldsOf } from "../vue/use-screen";
 import MonsterFigure from "./MonsterFigure.vue";
 import RunStage from "./RunStage.vue";
 
-defineProps<{ run: ReturnType<typeof useFirstRun>; languages: readonly string[]; hintLang: string }>();
-const soundOn = defineModel<boolean>("soundOn", { required: true });
+const { run } = defineProps<{ run: FirstRun }>();
+const { phase } = fieldsOf(run);
 </script>
 
 <style scoped>

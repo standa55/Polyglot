@@ -26,12 +26,12 @@
 <script setup lang="ts">
 import { Check } from "lucide-vue-next";
 import { reactive } from "vue";
-import { t } from "../lib/i18n";
-import type { SceneLine, SceneGame } from "../lib/types";
+import { t } from "../vue/i18n";
+import type { SceneGame, SceneLine } from "../lib/types";
 import { READABLE } from "../lib/word-help";
 import BackpackIcon from "./BackpackIcon.vue";
 
-defineProps<{ lines: SceneLine[]; lang: string; aims: string[]; game?: SceneGame }>();
+defineProps<{ lines: readonly SceneLine[]; lang: string; aims: readonly string[]; game?: SceneGame }>();
 
 const translated = reactive(new Set<number>());
 </script>

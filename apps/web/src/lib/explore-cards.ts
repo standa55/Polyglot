@@ -1,6 +1,6 @@
-import type { Expression, ExtractedPhrase, PickItem } from "./learn-api";
+import { etymologyEligible } from "./explore-notice";
+import type { Expression, ExtractedPhrase, PickItem } from "./learn-types";
 import type { TranslateExample, TranslateResult, TranslateTarget } from "./types";
-import { etymologyEligible } from "./use-word-explore";
 
 // Cards the learner did not translate themselves, rebuilt into the shape the mentor reads, so they offer the same
 // actions as a translated one.
@@ -12,7 +12,6 @@ function target(lang: string, text: string, examples: TranslateExample[] = []): 
     expressionType: null,
     equivalentNote: null,
     usageNote: null,
-    connotationWarning: null,
     alternatives: [],
     synonyms: [],
     examples,

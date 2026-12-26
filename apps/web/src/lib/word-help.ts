@@ -27,7 +27,7 @@ export function wordBeside(text: string, lang: string, from: Span | null, step: 
   const words = wordsIn(text, lang);
   if (!from) return words[0] ?? null;
   const beside =
-    step === 1 ? words.find(({ start }) => start >= from.end) : words.findLast(({ end }) => end <= from.start);
+    step === 1 ? words.find(({ start }) => start >= from.end) : words.filter(({ end }) => end <= from.start).at(-1);
   return beside ?? from;
 }
 

@@ -17,24 +17,25 @@
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { companions, declineClimb, joinClimb } from "../lib/climb-together";
-import { t } from "../lib/i18n";
+import { client } from "../vue/client";
+import { t } from "../vue/i18n";
 import MonsterFigure from "./MonsterFigure.vue";
 
 /** `quiet`: the screen has a main action of its own. */
 defineProps<{ quiet?: boolean }>();
 const emit = defineEmits<{ answered: [yes: boolean] }>();
-const asks = computed(() => (companions.value ?? []).filter(({ state }) => state === "asks"));
+const { climbTogether } = client;
+const asks = computed(() => (climbTogether.get().companions ?? []).filter(({ state }) => state === "asks"));
 const busy = ref(false);
 
 async function join(friendId: number): Promise<void> {
   busy.value = true;
-  if (await joinClimb(friendId)) emit("answered", true);
+  if (await climbTogether.join(friendId)) emit("answered", true);
   busy.value = false;
 }
 
 function decline(friendId: number): void {
-  void declineClimb(friendId);
+  void climbTogether.decline(friendId);
   emit("answered", false);
 }
 </script>

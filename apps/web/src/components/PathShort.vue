@@ -23,7 +23,7 @@
 <script setup lang="ts">
 import { aheadIn, SHORT_PLAN_DAYS, type ShortPlanDays } from "@polyglot/core/short-plan";
 import { computed, ref } from "vue";
-import { t } from "../lib/i18n";
+import { t } from "../vue/i18n";
 import { skillOfDay } from "../lib/path-stage";
 import type { PathPlan } from "../lib/types";
 import ClimbCard from "./ClimbCard.vue";

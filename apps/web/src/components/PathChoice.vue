@@ -12,11 +12,12 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { t } from "../lib/i18n";
-import { hasAscent, hasShortRoute, type StudyWay } from "../lib/path-choice";
+import type { Way } from "../client/study-way";
+import { t } from "../vue/i18n";
+import { hasAscent, hasShortRoute } from "../vue/study-way";
 import ClimbCard from "./ClimbCard.vue";
 
-const WAYS: readonly { way: StudyWay; title: string; text: string }[] = [
+const WAYS: readonly { way: Way; title: string; text: string }[] = [
   { way: "ascent", title: "web.learn.hub.path.title", text: "web.learn.hub.path.desc" },
   { way: "short", title: "web.short.title", text: "web.short.text" },
   { way: "free", title: "web.path.choice.free", text: "web.path.choice.freeText" },
@@ -24,7 +25,7 @@ const WAYS: readonly { way: StudyWay; title: string; text: string }[] = [
 
 /** `declined`: the learner studies freely already, so only the ways back are offered. */
 const props = defineProps<{ declined: boolean }>();
-const emit = defineEmits<{ choose: [way: StudyWay] }>();
+const emit = defineEmits<{ choose: [way: Way] }>();
 
 const ways = computed(() => {
   const open = { ascent: hasAscent.value, short: hasShortRoute.value, free: !props.declined };

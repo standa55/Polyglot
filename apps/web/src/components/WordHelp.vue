@@ -32,12 +32,13 @@
 <script setup lang="ts">
 import { sentenceAround } from "@polyglot/core/sentence-around";
 import { PopoverContent, PopoverPortal, PopoverRoot } from "reka-ui";
-import { onBeforeUnmount, onMounted, shallowRef } from "vue";
-import { t, lang as uiLang } from "../lib/i18n";
-import { me } from "../lib/me-store";
-import { settings } from "../lib/settings-store";
-import { useWordHelp } from "../lib/use-word-help";
+import { computed, onBeforeUnmount, onMounted, shallowRef } from "vue";
+import { createWordHelp, isWordKept } from "../client/word-help";
 import { isForeign, isShortEnough, type Span, wordAt, wordBeside } from "../lib/word-help";
+import { t, lang as uiLang } from "../vue/i18n";
+import { me } from "../vue/me";
+import { settings } from "../vue/settings";
+import { fieldsOf, useScreen } from "../vue/use-screen";
 import LimitNotice from "./LimitNotice.vue";
 import SuggestedWord from "./SuggestedWord.vue";
 
@@ -48,7 +49,10 @@ const BLOCKS = "p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,blockquote,div,section,articl
 /** What is sent by the extension when the learner calls it on our own site. */
 const EXTENSION_ASKS = "polyglot-word-help";
 
-const { ask, close, found, limit, save, saved, trouble, word } = useWordHelp();
+const help = useScreen(createWordHelp);
+const { ask, close, save } = help;
+const { found, limit, trouble, word } = fieldsOf(help);
+const saved = computed(() => isWordKept(help.get()));
 const range = shallowRef<Range | null>(null);
 const place = { getBoundingClientRect: () => range.value?.getBoundingClientRect() ?? new DOMRect() };
 

@@ -10,7 +10,7 @@
       <!-- The height is held, so the board stays put while words and messages change. -->
       <div class="mt-2 flex min-h-14 flex-col justify-center text-center">
         <p v-if="built" :lang="lang" :class="['break-words text-xl font-semibold', WORD_TONE[view.tone]]">{{ built }}</p>
-        <p role="status" :class="['text-sm', status.kind === 'intro' ? 'text-ink-muted' : 'font-semibold']">{{ snakeMessage(status, built) }}</p>
+        <p role="status" :class="['text-sm', status.kind === 'intro' ? 'text-ink-muted' : 'font-semibold']">{{ snakeMessage(client.language, status, built) }}</p>
       </div>
       <div class="hint flex justify-center gap-2">
         <button type="button" class="btn-secondary" @click="emit('act', { type: 'hint' })"><Lightbulb class="size-4 shrink-0" aria-hidden="true" />{{ t("web.snake.hint") }}</button>
@@ -24,9 +24,10 @@
 import type { SnakeAction } from "@polyglot/core/word-snake";
 import { Lightbulb } from "lucide-vue-next";
 import { computed } from "vue";
-import { t } from "../lib/i18n";
-import { builtWord, snakeMessage, WORD_TONE } from "../lib/snake-text";
-import type { BoardView, SnakeStatus } from "../lib/use-snake-board";
+import { t } from "../vue/i18n";
+import { type BoardView, builtWord, type SnakeStatus, snakeMessage } from "../client/snake-board";
+import { client } from "../vue/client";
+import { WORD_TONE } from "../vue/game-text";
 import LangBadge from "./LangBadge.vue";
 import SnakeBoard from "./SnakeBoard.vue";
 

@@ -29,17 +29,17 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { t } from "../lib/i18n";
+import { t } from "../vue/i18n";
 import { MAX_LEARNING_LANGS } from "../lib/learning-langs";
-import { settings } from "../lib/settings-store";
+import { settings } from "../vue/settings";
 import type { Language } from "../lib/types";
 import AppSelect from "./AppSelect.vue";
 import ChoiceFlag from "./ChoiceFlag.vue";
 
 defineProps<{
   native: string | undefined;
-  learning: string[];
-  learnable: Language[];
+  learning: readonly string[];
+  learnable: readonly Language[];
   tooMany: boolean;
   busy: boolean;
   failed: boolean;

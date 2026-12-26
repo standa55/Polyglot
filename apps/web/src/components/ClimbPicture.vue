@@ -37,9 +37,10 @@ import { computed } from "vue";
 import { CLIMB_MARKS, CLIMB_ROUTE, climbPosition, markOf } from "../lib/climb";
 import { GOAL_LEVELS } from "../lib/learning-langs";
 import { pathSkills } from "../lib/path-stage";
-import { snowOn, useSky } from "../lib/sky";
+import { snowOn } from "../lib/sky";
 import type { Climber } from "../lib/climb-together";
 import type { PathPlan } from "../lib/types";
+import { useSky } from "../vue/sky";
 import ClimbSky from "./ClimbSky.vue";
 import MonsterFigure from "./MonsterFigure.vue";
 

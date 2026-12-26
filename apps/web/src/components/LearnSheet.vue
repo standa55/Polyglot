@@ -13,7 +13,7 @@
             @click="onClick($event, mode)"
           >
             <span :class="['grid size-10 shrink-0 place-items-center rounded-full', HUE_SOFT[mode.hue]]">
-              <component :is="mode.icon" class="size-5" aria-hidden="true" />
+              <component :is="MODE_ICON[mode.page]" class="size-5" aria-hidden="true" />
             </span>
             <span class="min-w-0 flex-1">{{ t(`web.learn.hub.${mode.page}.title`) }}</span>
             <PaidBadge v-if="needsPlan(mode.page)" />
@@ -29,12 +29,13 @@
 import { Check } from "lucide-vue-next";
 import { computed } from "vue";
 import { HUE_SOFT } from "../lib/hues";
-import { t } from "../lib/i18n";
+import { t } from "../vue/i18n";
 import { type LearnMode, activityGroups } from "../lib/learn-modes";
 import type { PageName } from "../lib/types";
 import { isPlainClick } from "../lib/navigation";
-import { useLearnFeatures } from "../lib/use-learn-features";
-import { needsPlan, showPlansFor } from "../lib/paid-features";
+import { MODE_ICON } from "../vue/learn-icons";
+import { useLearnFeatures } from "../vue/use-learn-features";
+import { needsPlan, showPlansFor } from "../vue/paid-features";
 import PaidBadge from "./PaidBadge.vue";
 import BottomSheet from "./BottomSheet.vue";
 

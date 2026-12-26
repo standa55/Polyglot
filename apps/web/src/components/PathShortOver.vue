@@ -19,9 +19,9 @@
 
 <script setup lang="ts">
 import { Flag } from "lucide-vue-next";
-import { t } from "../lib/i18n";
-import { hasAscent } from "../lib/path-choice";
-import { SKILL_ICON } from "../lib/path-icons";
+import { t } from "../vue/i18n";
+import { hasAscent } from "../vue/study-way";
+import { SKILL_ICON } from "../vue/path-icons";
 import type { PathPlan } from "../lib/types";
 import ClimbCard from "./ClimbCard.vue";
 import ListMark from "./ListMark.vue";

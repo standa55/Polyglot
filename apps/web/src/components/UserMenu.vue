@@ -16,7 +16,7 @@
         <span class="sb-label min-w-0 flex-1">
           <span class="block break-words text-sm font-semibold text-sidebar-fg">{{ name }}</span>
           <!-- Its height is kept while the plan is not known yet, so the name does not jump. -->
-          <span class="block min-h-6 truncate text-sm text-sidebar-muted">{{ planName }}</span>
+          <span class="block min-h-6 break-words text-sm text-sidebar-muted">{{ planName }}</span>
         </span>
         <Ellipsis class="sb-label size-5 shrink-0 text-sidebar-muted" aria-hidden="true" />
       </DropdownMenuTrigger>
@@ -41,7 +41,7 @@
             <MessageSquarePlus class="size-4" aria-hidden="true" />{{ t("web.report.title") }}
           </DropdownMenuItem>
           <DropdownMenuSeparator class="my-1 h-px bg-line" />
-          <DropdownMenuItem :class="menuItem" @select="signOut">
+          <DropdownMenuItem :class="menuItem" @select="client.account.signOut">
             <LogOut class="size-4" aria-hidden="true" />{{ t("web.nav.signOut") }}
           </DropdownMenuItem>
         </DropdownMenuContent>
@@ -51,7 +51,6 @@
 </template>
 
 <script setup lang="ts">
-import { signOut } from "../lib/sign-out";
 import { Download, Ellipsis, LogOut, MessageSquarePlus, Puzzle, TicketPercent } from "lucide-vue-next";
 import {
   DropdownMenuContent,
@@ -63,11 +62,9 @@ import {
 } from "reka-ui";
 import { computed, onMounted } from "vue";
 import { EXTENSION_STORE_URL } from "../lib/extension-store";
-import { installApp } from "../lib/install-app";
-import { loadMe, me, planName } from "../lib/me-store";
-import { t } from "../lib/i18n";
-import { currentGuideKind } from "../lib/pwa-runtime";
-import { reportOpen } from "../lib/report-form";
+import { loadMe, me, planName } from "../vue/me";
+import { t } from "../vue/i18n";
+import { client } from "../vue/client";
 import type { PageName } from "../lib/types";
 import MonsterFigure from "./MonsterFigure.vue";
 
@@ -78,17 +75,17 @@ const menuItem = "menu-item";
 
 // No "@": the username is a Telegram handle or, for a Google sign-up, a first name. Telegram may have none, hence the nickname.
 const name = computed(() => me.value?.username || me.value?.profile?.nickname || "Polyglot Monster");
-const installable = computed(() => currentGuideKind() !== "none");
+const installable = computed(() => client.install.kind() !== "none");
 
 // The phone's drawer closes first, or what opens next would stand behind it.
 function install(): void {
   emit("close");
-  void installApp();
+  void client.install.begin();
 }
 
 function report(): void {
   emit("close");
-  reportOpen.value = true;
+  client.report.show();
 }
 
 onMounted(() => void loadMe());

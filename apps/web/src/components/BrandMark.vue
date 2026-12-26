@@ -6,6 +6,6 @@
 
 <script setup lang="ts">
 import { drawMonsterIcon } from "../lib/monster-icon";
-import { ownMonster } from "../lib/own-monster";
-import { PRERENDERED } from "../lib/prerendered";
+import { ownMonster } from "../vue/own-monster";
+import { PRERENDERED } from "../dom/prerendered";
 </script>

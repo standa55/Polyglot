@@ -5,15 +5,15 @@
     <!-- Brought by a friend: one question, then what the friend sent. -->
     <p v-if="inviter" class="mt-4 break-words text-base">{{ t(inviter.word ? "web.friends.wordFrom" : "web.friends.from", { name: inviter.name }) }}</p>
     <div v-else-if="step !== 'done'" :class="['flex min-h-11 items-center gap-2', step === 'languages' && !inSheet && 'mt-2']">
-      <button v-if="step !== 'languages'" type="button" class="btn-icon shrink-0" :title="t('web.welcome.back')" :aria-label="t('web.welcome.back')" @click="back">
+      <button v-if="step !== 'languages'" type="button" class="btn-icon shrink-0" :title="t('web.welcome.back')" :aria-label="t('web.welcome.back')" @click="welcome.back">
         <ChevronLeft class="size-5" aria-hidden="true" />
       </button>
       <!-- Beside the two controls of a game the words have no room on a phone; a screen reader still says them. -->
       <StepProgress :class="['min-w-0 flex-1 max-sm:[&>div]:w-20', (playing || step === 'run') && 'max-sm:[&>p]:sr-only']" :current="steps.indexOf(step) + 1" :total="steps.length" />
       <template v-if="playing || step === 'run'">
         <!-- The run has its own beside its pause. -->
-        <GameVoiceSwitch v-if="playing" v-model="soundOn" :access="words.audio.value" />
-        <button type="button" class="inline-flex min-h-11 shrink-0 items-center px-1 text-sm text-ink-muted underline underline-offset-4 hover:text-ink" @click="skip">{{ t("web.snake.skip") }}</button>
+        <GameVoiceSwitch v-if="playing" v-model="soundOn" :access="words.get().audio" />
+        <button type="button" class="inline-flex min-h-11 shrink-0 items-center px-1 text-sm text-ink-muted underline underline-offset-4 hover:text-ink" @click="welcome.skip">{{ t("web.snake.skip") }}</button>
       </template>
     </div>
 
@@ -29,9 +29,9 @@
           :too-many="tooMany"
           :busy="busy"
           :failed="failed"
-          @native="pickNative"
-          @toggle="toggle"
-          @next="saveLanguages"
+          @native="welcome.pickNative"
+          @toggle="welcome.toggle"
+          @next="welcome.saveLanguages"
         />
 
         <div v-else-if="step === 'level'" class="card">
@@ -39,7 +39,7 @@
           <LangBadge v-if="learning.length > 1" class="mt-2" :code="levelLang" aria-hidden="true" />
           <ul class="mt-4 space-y-2">
             <li v-for="answer in LEVEL_ANSWERS" :key="answer.level">
-              <button type="button" :class="['choice w-full text-base font-medium', levels[levelLang] === answer.level && 'choice-on']" :aria-pressed="levels[levelLang] === answer.level" @click="pickLevel(answer.level)">
+              <button type="button" :class="['choice w-full text-base font-medium', levels[levelLang] === answer.level && 'choice-on']" :aria-pressed="levels[levelLang] === answer.level" @click="welcome.pickLevel(answer.level)">
                 {{ t(answer.label) }}
               </button>
             </li>
@@ -48,32 +48,32 @@
 
         <div v-else-if="playing && dealFailed" role="alert" class="card space-y-4">
           <p class="text-base">{{ t("web.common.error") }}</p>
-          <button type="button" class="btn-primary" @click="retryDeal">{{ t("web.common.retry") }}</button>
+          <button type="button" class="btn-primary" @click="welcome.retryDeal">{{ t("web.common.retry") }}</button>
         </div>
         <div v-else-if="playing && dealing" class="card"><MonsterLoader :label="t('web.common.loading')" /></div>
         <WelcomeFeed
-          v-else-if="step === 'feed' && words.feedView.value"
-          :view="words.feedView.value"
-          :streak="words.streak.value"
-          :seconds="words.seconds.value"
-          :fullness="words.fullness.value"
+          v-else-if="step === 'feed' && feed"
+          :view="feed"
+          :streak="words.streak()"
+          :seconds="words.seconds()"
+          :fullness="words.fullness()"
           @touch="words.wakeVoice"
           @play="words.play"
           @next="words.goOn"
         />
         <WelcomeSnake
-          v-else-if="step === 'snake' && words.snakeView.value && words.snake.value"
-          :view="words.snakeView.value"
-          :lang="snakeItemLang(words.snake.value, words.snakeView.value.item)"
-          :status="words.status.value"
+          v-else-if="step === 'snake' && board"
+          :view="board"
+          :lang="words.snakeLang()"
+          :status="words.status()"
           @touch="words.wakeVoice"
           @act="words.act"
         />
-        <WelcomeRun v-else-if="step === 'run'" v-model:sound-on="soundOn" :run="run" :languages="learning" :hint-lang="hintLang" />
+        <WelcomeRun v-else-if="step === 'run'" :run="run" />
 
         <div v-else-if="step === 'done' && failed" role="alert" class="card space-y-4">
           <p class="text-base">{{ t("web.common.error") }}</p>
-          <button type="button" class="btn-primary" @click="finish">{{ t("web.common.retry") }}</button>
+          <button type="button" class="btn-primary" @click="welcome.finish">{{ t("web.common.retry") }}</button>
         </div>
         <WelcomeEnd
           v-else-if="step === 'done' && ending"
@@ -85,7 +85,7 @@
           :busy="busy"
           :offer-ended="offerEnded"
           :buy-failed="buyFailed"
-          @buy="buy"
+          @buy="welcome.buy"
           @done="emit('done')"
           @listen="run.listen"
         />
@@ -96,14 +96,13 @@
 </template>
 
 <script setup lang="ts">
-import { snakeItemLang } from "@polyglot/core/word-snake";
 import { ChevronLeft } from "lucide-vue-next";
 import { computed, onMounted } from "vue";
-import { lang, t } from "../lib/i18n";
-import { shownPhrase } from "../lib/phrase-run/shown";
-import { languageName, settings } from "../lib/settings-store";
-import { useWelcome } from "../lib/use-welcome";
+import { createWelcome } from "../client/welcome";
 import { LEVEL_ANSWERS } from "../lib/welcome-steps";
+import { t } from "../vue/i18n";
+import { languageName, settings } from "../vue/settings";
+import { fieldsOf, useScreen } from "../vue/use-screen";
 import GameVoiceSwitch from "./GameVoiceSwitch.vue";
 import LangBadge from "./LangBadge.vue";
 import MonsterLoader from "./MonsterLoader.vue";
@@ -118,54 +117,21 @@ import WelcomeSnake from "./WelcomeSnake.vue";
 defineProps<{ inSheet?: boolean }>();
 const emit = defineEmits<{ done: [] }>();
 
-const {
-  back,
-  busy,
-  buy,
-  buyFailed,
-  dealFailed,
-  dealing,
-  ending,
-  failed,
-  finish,
-  inviter,
-  learnable,
-  learning,
-  levelLang,
-  levels,
-  native,
-  next,
-  offerEnded,
-  pickLevel,
-  pickNative,
-  retryDeal,
-  run,
-  saveLanguages,
-  skip,
-  soundOn,
-  start,
-  starting,
-  step,
-  steps,
-  toggle,
-  tooMany,
-  words,
-} = useWelcome({
-  search: window.location.search,
-  deviceLangs: navigator.languages,
-  leave: (url) => window.location.assign(url),
-});
+const welcome = useScreen(createWelcome, { search: window.location.search });
+const { run, words } = welcome;
+const { busy, buyFailed, dealFailed, dealing, ending, failed, inviter, learning, levels, native, offerEnded, starting, step, tooMany } = fieldsOf(welcome);
+const learnable = computed(welcome.learnable);
+const steps = computed(welcome.steps);
+const levelLang = computed(welcome.levelLang);
+const next = computed(welcome.next);
+const soundOn = computed({ get: welcome.soundOn, set: welcome.turnSound });
+const feed = computed(words.feedView);
+const board = computed(words.snakeView);
+const phrases = computed(() => ({ missed: run.missed(), right: run.right() }));
 
-onMounted(start);
+onMounted(welcome.start);
 
 const playing = computed(() => step.value === "feed" || step.value === "snake");
-
-const hintLang = computed(() => native.value ?? lang.value);
-const phrases = computed(() => {
-  const { missed, right } = run.played.value;
-  const shown = (list: typeof right) => list.map((phrase) => shownPhrase(phrase, hintLang.value));
-  return { missed: shown(missed), right: shown(right) };
-});
 
 /** What the learner sees as one screen: each comes and goes as a whole. */
 const key = computed(() => {

@@ -20,7 +20,7 @@
               <component :is="item.icon" :class="['size-[22px]', HUE_ICON[item.hue]]" aria-hidden="true" />
               <NewsBadge v-if="collapsed && newsOf(item.page)" class="-top-2" />
             </span>
-            <span class="sb-label min-w-0 truncate text-sidebar-fg">{{ t(item.label) }}</span>
+            <span class="sb-label min-w-0 break-words text-sidebar-fg">{{ t(item.label) }}</span>
             <span v-if="item.page === 'plan' && planName" class="sb-label ml-auto shrink-0 font-medium text-sidebar-muted">{{ planName }}</span>
             <span
               v-if="newsOf(item.page)"
@@ -42,7 +42,7 @@
             :class="[MENU_LINE, MENU_LINE_IDLE]"
           >
             <ShieldUser :class="['mx-px size-[22px] shrink-0', HUE_ICON.violet]" aria-hidden="true" />
-            <span class="sb-label min-w-0 truncate">{{ t("web.nav.admin") }}</span>
+            <span class="sb-label min-w-0 break-words">{{ t("web.nav.admin") }}</span>
             <ExternalLink class="sb-label ml-auto size-4 shrink-0" aria-hidden="true" />
           </a>
         </SidebarTip>
@@ -55,12 +55,12 @@
 <script setup lang="ts">
 import { ExternalLink, ShieldUser } from "lucide-vue-next";
 import { computed, useId } from "vue";
-import { friendNews, newsLabel } from "../lib/friend-news";
+import { friendNews, newsLabel } from "../vue/friend-news";
 import { HUE_ICON, HUE_SOFT } from "../lib/hues";
-import { t } from "../lib/i18n";
-import { me, planName } from "../lib/me-store";
-import { isInMenuItem, MENU_GROUP_DIVIDER, menuGroups } from "../lib/nav-menu";
-import { followsPath, hasPlan, pathTitle } from "../lib/path-choice";
+import { t } from "../vue/i18n";
+import { me, planName } from "../vue/me";
+import { isInMenuItem, MENU_GROUP_DIVIDER, menuGroups } from "../vue/nav-menu";
+import { followsPath, hasPlan, pathTitle } from "../vue/study-way";
 import { isPlainClick } from "../lib/navigation";
 import type { PageName } from "../lib/types";
 import NewsBadge from "./NewsBadge.vue";

@@ -29,10 +29,10 @@
 <script setup lang="ts">
 import { CalendarCheck, Flag, ListChecks } from "lucide-vue-next";
 import { computed } from "vue";
-import { t } from "../lib/i18n";
-import { SKILL_ICON, TASK_ICON } from "../lib/path-icons";
+import { t } from "../vue/i18n";
+import { SKILL_ICON, TASK_ICON } from "../vue/path-icons";
 import { skillHref } from "../lib/path-stage";
-import { languageName } from "../lib/settings-store";
+import { languageName } from "../vue/settings";
 import type { PathHistoryItem } from "../lib/types";
 import CardFold from "./CardFold.vue";
 import ListMark from "./ListMark.vue";

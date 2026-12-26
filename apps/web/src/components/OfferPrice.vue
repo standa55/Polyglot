@@ -14,7 +14,7 @@
 <script setup lang="ts">
 import { formatPlanPrice } from "@polyglot/core/plan-price";
 import { computed } from "vue";
-import { t } from "../lib/i18n";
+import { t } from "../vue/i18n";
 import type { WelcomeOffer } from "../lib/types";
 
 const props = defineProps<{ offer: WelcomeOffer; trial: boolean }>();

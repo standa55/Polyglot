@@ -28,10 +28,13 @@ simple, minimal, large — "broad strokes", sized like the Google Store
    from `lucide-vue-next`; language flags only through `LangFlag` / `LangBadge`.
 4. **Nothing jumps.** Opening a setting, saving, or reloading a card must not shift the
    layout. Settings open in a popover or sheet, never as an inline block that pushes content.
+   **No sheet over a sheet where it can be avoided** (owner, 2026-12-26): a list that only leads on to sheets unfolds in the
+   page (`CardFold`) or is a page of its own, and each of its lines opens one sheet. From inside a sheet, close it first or
+   change its content. A menu, a select or a question that confirms a deletion may stand over a sheet.
 5. **Same thing, same look.** Reuse the shared component instead of restyling in place:
    `LangBadge` for a language label, `.card`, `.btn-primary`, `.btn-secondary`, `.field`,
    `.page-title` (every page's `h1`, no exceptions — the loading page draws it too), `BackLink` above a
-   sub-page's title (it leads to where the learner came from, `lib/came-from.ts`; its `href` is only for a page opened
+   sub-page's title (it leads to where the learner came from, `dom/came-from.ts`; its `href` is only for a page opened
    directly, and an address is opened in place with `openAddress`, never a bare `pushState`), `LibraryRow` for a saved video or article, `BannerLine`, `BottomSheet`,
    `DaysBar` for days towards a reward, `RewardShelf` for the rewards (emblems, not cartoons:
    `AGENTS.md` rule 10).
@@ -54,7 +57,7 @@ simple, minimal, large — "broad strokes", sized like the Google Store
    block of its own on a page.
    1. **Needed now**, on any page: no internet, a new version.
    2. **News, told once:** reminders moved to the app, a reward just earned (any page but Progress and the Path); on
-      Translate only, reminders offered to the installed app and the second way to sign in (`lib/second-way.ts`).
+      Translate only, reminders offered to the installed app and the second way to sign in (`client/second-way.ts`).
    3. **Invitations**, on the start page only: the first steps (among friends too), the short route (`RouteOffer`), installing
       the app. One a visit: once it is answered, no other takes its place until the next visit. The route and the app, passed by
       on three days, rest for a week, and the next one gets its turn.
@@ -64,7 +67,7 @@ simple, minimal, large — "broad strokes", sized like the Google Store
 
    The first two and the beta line are one line of one size (`BannerLine`), so changing places moves nothing; an invitation is a
    card, low enough on a phone to leave the page's own box on the first screen. The loading page keeps the room of the last
-   visit's banner (`lib/banner-memory.ts`). Not counted: the bar of a test account and `PathBar`, which are tools.
+   visit's banner (`client/banner.ts`). Not counted: the bar of a test account and `PathBar`, which are tools.
    `PAGES=banners` of the visual audit walks through them all. Why: `@docs/decisions/2026-12-26-one-banner-at-a-time.md`.
 
 ## Colour
@@ -130,16 +133,17 @@ pictures, so a picture that loads a new file from `public/` needs a link to it i
 
 | Class | Size | Use |
 |---|---|---|
-| `text-sm` | 17px | captions, buttons, badges, helper and meta text, every notice in a tinted box (limits, errors, warnings), a word's connotation note |
-| `text-base` | 19px | all body text: examples, notes, explanations, etymology, chat turns (the `body` default) |
-| `text-xl` | 22px | translation words, block titles |
-| `text-2xl` | 26px | big numbers, section headings |
-| `text-3xl` | 32px | page titles (`.page-title`), the headword on a card |
+| `text-sm` | 16px | captions, buttons, badges, helper and meta text, every notice in a tinted box (limits, errors, warnings), a word's usage note |
+| `text-base` | 18px | all body text: examples, notes, explanations, etymology, chat turns (the `body` default) |
+| `text-xl` | 20px | translation words, block titles |
+| `text-2xl` | 24px | big numbers, section headings |
+| `text-3xl` | 30px | page titles (`.page-title`), the headword on a card |
 
-The screen of a game being played carries `.game-type`: the same classes give 15 / 17 / 20 / 24 / 30 there, so the text
+The screen of a game being played carries `.game-type`: there `text-sm` is 15px and `text-base` 17px, so the text
 leaves the room to the game (owner, 2026-12-26). A game's menu, results and word lists keep the sizes above.
+Two pixels more all over, headings too, was tried and looked huge on large screens (owner, 2026-12-26).
 
-`text-xs` (13px) is the navigation bar label and appears nowhere but `QuickNav` and the count on the menu button (`NewsBadge`). `text-lg` is not used. Extra sizes create the "every line a different size" look.
+`text-xs` (12px) is the navigation bar label and appears nowhere but `QuickNav` and the count on the menu button (`NewsBadge`). `text-lg` is not used. Extra sizes create the "every line a different size" look.
 Never add arbitrary sizes like `text-[13px]`.
 A headline never shrinks to fit: when its last word and button need more than a line, the button
 moves under the word.
@@ -240,13 +244,15 @@ checked is named in the reply. A bug the owner finds on a device becomes a row h
 | Open it by finger | The keyboard does not come up until a field is tapped | `pickerScenarios` |
 | Phone on its side, 320px phone | The list inside scrolls and its first item can be tapped | `pickerScenarios` with `VIEWS=all` |
 | Search or filter inside it | The field does not move while the results change | `pickerScenarios` |
+| Open a sheet from a row of the page (the plan's settings), close it by Escape or its button | It is the only sheet open, the focus returns to its row, the page under it has not moved | `pathWalk` |
+| At the very top of a phone's page, open a sheet or the menu by a tap in Safari and close it | The page has not moved. Safari gives a tapped button no focus, so it returns to `<main>`: `useReturnFocus` for a dialog without a reka-ui trigger, never a bare `focus()` | `dictionaryWalk` |
 | Pick an item; press Escape | It closes and the choice shows; Escape leaves the sheet under it open | `iconsWalk` |
 | Open each first step on a phone and a computer | Nothing is cut off while the screen beside the sheet is free (`sheet-tall`) | `stepsWalk` |
 | Drag something down inside the sheet (a sweet, a line over letters) | Only that moves; the sheet is not pulled shut | `stepsWalk` |
 
 The emoji picker passes them in both its places: `VIEWS=all PAGES=icons,words pnpm --filter @polyglot/web visual`.
 An iPhone's keyboard covers the page **without resizing it**: `innerHeight`, `dvh` and `position: fixed` do not notice.
-Only `visualViewport` does, so a tall popover, or one with a field, takes its place from `lib/visible-spot.ts`. The audit
+Only `visualViewport` does, so a tall popover, or one with a field, takes its place from `dom/visible-spot.ts`. The audit
 imitates that keyboard; the real one still needs an iPhone.
 
 ## Help with a word
@@ -277,8 +283,8 @@ once and the request follows by itself. No greyed-out list, no "Saving…".
 - **Wait for the answer** when the next step needs it (the translation itself, a check of an answer), and always for money,
   signing in and deleting what cannot be brought back.
 
-`saveNotifications` in `lib/settings-store.ts` does this for settings: changes go one after another, and a refused one is taken
-back alone. `lib/background-saves.ts` does it for the words of a photo; what a page did not hear the end of is asked again on the next.
+`saveNotifications` in `vue/settings.ts` does this for settings: changes go one after another, and a refused one is taken
+back alone. `client/word-saves.ts` does it for the words of a photo; what a page did not hear the end of is asked again on the next.
 
 ## Accessibility
 
@@ -317,9 +323,9 @@ only for the English string is broken.
 - **Nothing overflows or overlaps.** No horizontal scroll, no text under an icon or a button,
   no button pushed off the card. Rows that hold text use `min-w-0` on the text and
   `shrink-0` on icons.
-- **Wrap first, cut last.** Body text and buttons wrap. Truncate (`truncate`) only a label
-  whose full text is reachable elsewhere (a title, the next screen); never truncate a
-  translation, an error or a button's only label.
+- **Wrap, never cut.** The words of the interface wrap; they never end in "…". When a row has no room,
+  first drop what says nothing new, then let the text take a second line. Only the learner's or an author's own text may be cut to one line, with `own-line`, and only
+  where a press opens it whole. The audit reports any other text that is cut.
 - **Short text keeps the shape.** A one-word value must not collapse a card or make a
   button row jump; reserve space for content that arrives later.
 - Screenshot the changed screen at 390px and 1440px before calling it done.
@@ -355,7 +361,7 @@ language label or a flag list.
 | `WordHeadline` | Emoji + word; `after` slot for sound and chips | `text`, `emoji`, `size` (`md`/`lg`/`xl`), `tone`, `as`, `reserveIcon`, `variant` (`plain`/`chip`) |
 | `TranslationLines` | Flag + text per translation | `lines`, `size` (`sm`/`base`/`xl`) |
 
-Sizes and tones live in `apps/web/src/lib/word-card.ts` and map only onto the type scale above.
+Sizes and tones live in `apps/web/src/vue/word-card.ts` and map only onto the type scale above.
 `WordCard` passes `iconColumn` to every `IconRow` inside it, so the emoji and the translation
 flags stay in one column. Every language label on a card — the word's own and each translation
 section — is `LangBadge` (flag and name, no frame, 36px tall to line up with the buttons).
@@ -367,7 +373,8 @@ The name says what is inside ("About this word", "Etymology", "Details"), never 
 **A review answer is the translation and its synonyms, nothing more** (owner, 2026-12-26): they sit on one tonal panel, so
 it is clear where the answer ends, and the rest waits folded in named rows: "Details" of the translation, "About this word"
 (its meaning, the note, examples), "Etymology", "Other languages".
-How a word lands (`ConnotationNote`) is a muted line with a small amber icon, never a warning box: it is advice, not an alarm.
+How a word lands (`UsageNote`) is the one note on a translation: a short muted line with a small amber icon, never a
+warning box (it is advice, not an alarm) and never a second paragraph beside it.
 
 ```vue
 <WordCard as="li">
@@ -379,7 +386,7 @@ How a word lands (`ConnotationNote`) is a muted line with a small amber icon, ne
 </WordCard>
 ```
 
-The translate card is `TranslateCard`: the page owns the word, `useWordExplore`, `useCardDetails` and `useCardSave`, the
+The translate card is `TranslateCard`: the page owns the word, `createWordExplore`, `createCardDetails` and `createCardSave`, the
 card draws them all. A new action goes into the card.
 
 The translate card ends with a quiet "Customize" text button that opens the card template (`CardTemplateSheet`, the
@@ -408,7 +415,7 @@ No component decides what is paid. Three places do, and each is data:
 |---|---|
 | Which plan has the feature, Free included | `plan_feature_access`, and the plan's video allowance; edited in the admin panel |
 | May this person use it (plan, role, personal opening) | the server, as `access` in `/api/me`: `ok`, `locked` or `off` |
-| What each state looks like and does; a feature's icon and name | `FEATURE_GATES` in core (`@polyglot/core/paid-features`), `PAID_FEATURES` in `lib/paid-features.ts` |
+| What each state looks like and does; a feature's icon and name | `FEATURE_GATES` in core (`@polyglot/core/paid-features`), `PAID_FEATURES` in `vue/paid-features.ts` |
 
 - **A component that is one paid feature** takes `access` (`PaidFeatureProps`), emits `locked` with its own id
   (`PaidFeatureEmits`), and gets both from `usePaidFeature`: it draws `gate` and sends every press through `press`.
@@ -427,9 +434,10 @@ No component decides what is paid. Three places do, and each is data:
 Settings opens on the languages; every other setting is a `SettingsRow` in one card: icon, name, what is set now
 (when a word says it), and a `BottomSheet` with the setting itself. A row without a slot acts at once (Install the app).
 A new setting is a new row, never a new card on the page.
+A sheet whose changes are saved as they are made ends with **Done** (`done` on `SettingsRow` and `BottomSheet`).
 The reminders (`NotificationSheet`, the same sheet from Settings and from the first steps) save each change as it is made and
 end with **Done**, not Close (owner, 2026-12-25): "Close" left people unsure whether anything was saved. They come through the bot,
-so the row and the first step are only for a learner with Telegram (`reminders` in `settings-store.ts`, `remindersOffered` in core).
+so the row and the first step are only for a learner with Telegram (`reminders` in `vue/settings.ts`, `remindersOffered` in core).
 `GoalLevels` (the level to reach, one select per learned language, saved at once) stands in its row; the welcome steps ask the same in
 words (`LEVEL_ANSWERS`), as few newcomers can name their level in letters.
 
@@ -460,10 +468,10 @@ left when a text could not be placed.
   original (`lib/photo-overlay.ts`). While it is read, a light passes over the photo; then each translated place
   lights up once, so the learner sees what was translated. A one-line text may take the clear paper beside
   it, never a price or another text (`roomAround`, `above`). An eye button shows the original.
-  In the list under it each pair is one soft block of 17px text: the translation in bold, the original muted, each after
+  In the list under it each pair is one soft block of 16px text: the translation in bold, the original muted, each after
   its flag. The language stands at the left of the header: a tap
   opens `LanguageSearch` with every language, the learner's own first. "Is it Turkish?" stands above the photo, once per
-  language and again only when a text fits several (`usePhotoTranslation`).
+  language and again only when a text fits several (`createPhotoTranslation`).
 - **Words (`PhotoWords`, every plan):** the useful words marked and translated, the same words as `ToggleChip`s, one Save
   button. Labels never cover each other (`placeLabels`); one without room is only in the list.
   **Taking words works as selecting text does on a phone** (owner, 2026-12-25): a tap or a double tap on any printed word takes
@@ -494,7 +502,7 @@ Activities opens `LearnSheet`, a sheet over the page with every activity as a ro
 activity one in `ACTIVITY_GROUPS` (`lib/learn-modes.ts`); neither gets a tab of its own.
 Desktop shows neither the panel nor the tabs. Every tab and menu item has its own icon: two places never share one.
 
-## Side menu (`NavList`, `lib/nav-menu.ts`)
+## Side menu (`NavList`, `vue/nav-menu.ts`)
 
 One menu for the desktop sidebar and the phone drawer, in three groups with a heading each: every day (Translate, Dictionary,
 Review, Games, Activities), you and friends (My monster, Friends, the Path or Progress), account (Settings, Plan with its name). A thin line with room around it parts the groups, folded or not, and the headings are
@@ -511,14 +519,14 @@ a promo code, feedback, signing out. Nothing but the plan's name stands in both.
 The plan's name is never guessed: while `/api/me` is unknown both places leave it out, as "Free" there told a paying learner
 their plan was gone (2026-12-25). How it stays true to the plan page: `architecture.md` → Paid features.
 
-News from friends (`lib/friend-news.ts`: friend requests, unseen words, dictionary invitations) is a count on Friends, and a
+News from friends (`vue/friend-news.ts`: friend requests, unseen words, dictionary invitations) is a count on Friends, and a
 `NewsBadge` with the same number where Friends is out of sight: on the phone's menu button and on the folded sidebar's icon. How the numbers stay fresh:
 `architecture.md` → Friends.
 
 ## Word games (`SnakeView`, `SnakeBoard`, `FeedView`, `FeedStage`, `RunView`, `RunStage`, `SlopeView`, `SlopeStage`, `LockView`, `WordLock`, `CodeLock`, `RadioView`, `RadioSet`)
 
 Games live on their own page (`GamesView`). On the tiles of the games that play the learner's own words (snake, feed, explain) one line says how
-many wait for review, or whose words they are when none do (`lib/own-words.ts`); its place is kept until it is known. They wear the app's own parts — `.card`, `StepProgress`, `LangBadge`,
+many wait for review, or whose words they are when none do (`client/own-words.ts`); its place is kept until it is known. They wear the app's own parts — `.card`, `StepProgress`, `LangBadge`,
 the buttons — and outlined tiles like every other pickable thing. The snake's body lies *under* the tiles and shows only
 in the gaps, so it never covers a letter; its eyes sit on the top edge of the last tile. The built word and every
 message share one fixed-height row above the board, where the playing hand does not hide them.
@@ -559,7 +567,7 @@ or punctuation: dictation makes slips of its own (owner, 2026-12-25). Then only 
 The box empties on sending, but a text not judged yet comes back when the page is opened again; the save button stands by the word. Voice and typing work as everywhere else.
 A judged word is said aloud, with `GameVoiceSwitch` beside the language. After the game the words nobody guessed stand first.
 "Run by the phrase" is the one 3D screen, with the same card rule. Its scenery paints with its own colours
-(`lib/phrase-run/scenery`), the same in both themes, since WebGL reads no stylesheet; every text and button over it uses the
+(`platform/phrase-run/scenery`), the same in both themes, since WebGL reads no stylesheet; every text and button over it uses the
 tokens. It must look like Polyglot Monster and no other runner (owner, 2026-12-25): a paved way instead of rails, stacks of books instead of
 trains, a pencil and a ruler as barriers, the monster's head on the coins. The monster there is the learner's own drawing, cut out flat: the owner turned down a rounded one (2026-12-24). Cities on
 the way belong only to the languages being learned, shown by one small flag and no names, and alternate with nature, so nobody takes
@@ -584,12 +592,18 @@ either is help, and those locks come back at the end as clues to remember. Every
 the row's gaps, so that the lock does not move further down a phone. After the game the words of the riddles stand under the choices for the
 next one, each with its own Save and sound: those of the locks that needed help in sight, the rest in a fold. A new sentence must need understanding, not
 one known word, and numbers in a clue are always words.
-"Radio intercept" (`RadioView`, `RadioSet`) is a steel receiver in an ordinary card. The knob turns by a finger, the arrow keys or the
-buttons beside it, and each of them alone catches every wave; there is no hurry and no fail. It plays in full without sound: the bar shows
-the way and the phrase is put together from its translation, also when one recording did not load. A wrong word is struck out, never
+"Radio intercept" (`RadioView`, `RadioSet`) is a steel receiver in an ordinary card. Three or four voices are on
+the air at once, and the learner is told in their own language what the wanted one says: the search is listening and understanding, not following
+a bar (owner, 2026-12-26: one voice was too easy and had no point). The knob turns by a finger, the arrow keys or the
+buttons beside it, and each of them alone reaches every voice; "Intercept" takes the voice that is heard. A wrong one gets a cross on the dial
+and tells what it was about; there is no hurry and no fail. The search and the caught wave are one broadcast (owner, 2026-12-26): the voice is
+not cut short, the noise melts away around it, it says its phrase once more, and what was looked for stays above the words.
+What is looked for stands in a tinted panel in bold, the same one before and after the catch (owner, 2026-12-26). The start is one short line and
+"Turn your sound on"; without sound, or when a recording did not load, a voice shows some of its words instead. A wrong word is struck out, never
 counted; the end names no score, only the phrases to remember. Every word of a caught phrase saves on a tap (the chip's own mark says so).
 A right answer turns its panel green with a large tick; an opened answer stays grey (owner, 2026-12-26: success was not seen).
-On a phone a caught wave leaves only "Listen" and "Slowly" of the receiver, or the words would not fit the screen.
+The clue, the dial, the knob and the button are in sight together on every phone. A caught wave leaves the dial and "Listen", "Slowly" there, on a
+shorter phone only the two buttons, or the words would not fit the screen.
 A sentence put together from words is `SentenceTiles` everywhere (the lessons use it too).
 The rules come from `@polyglot/core/word-snake` and `@polyglot/core/word-feed`, the engines the web may import (`architecture.md`).
 
@@ -601,7 +615,7 @@ drawing. It is glad with the learner or thinks; it is never sad, ill or angry wi
 Another person is shown by `PersonRow`: their monster, nickname and the actions.
 `/monster/` is where it is built. One floating Save bar (`.floating-bar`) serves the monster and the nickname together, with a small live monster on phones.
 No piercings or anything else a parent would mind: children build monsters too. A random monster wears one or two extras and nothing
-unfriendly (`randomMonster`). A monster in the static page carries `data-prerendered` (`lib/prerendered.ts`), so the
+unfriendly (`randomMonster`). A monster in the static page carries `data-prerendered` (`dom/prerendered.ts`), so the
 app's one never flashes before the learner's.
 The logo beside the app's name (`BrandMark`) and the browser tab's icon (`showTabIcon`) are the learner's monster too, on the
 logo's navy tile. Signed-out pages and the installed app's icon keep the app's own.
@@ -625,12 +639,12 @@ again more easily in the same lesson, and a lesson opens with two familiar thing
 day always brings something new, the others only while little waits to be repeated. Lessons stay under 15 steps. One left
 halfway, or lost with the browser, goes on the same day where it stopped; on another day its things are asked for, not
 shown again. After the third lesson of a day the monster falls asleep: the way on is still there, but small and still.
-Music plays behind (`lib/kids-music.ts`), another tune each lesson, much quieter while anything is said, and stops when
+Music plays behind (`platform/kids-music.ts`), another tune each lesson, much quieter while anything is said, and stops when
 nobody answers. The parent turns it off on the page or by the note beside the cross; the voice stays. The tunes are our
 own, played by `scripts/kids-music.ts`.
 Every question is heard, at every level: who reads their own language does not read English yet, so a written word is
 never asked in silence (owner, 2026-12-24). A new word is said twice; its picture says it again, only the arrow goes on.
-The pace is `PACE` in `lib/use-kids-game.ts`, one row per level: silences to look, to say a word along and to rest after the
+The pace is `PACE` in `client/kids-game.ts`, one row per level: silences to look, to say a word along and to rest after the
 joy. At the first level it should feel a little too slow to a grown-up, and a tap counts only after the word was heard.
 Nothing on the child's screen has a frame drawn on answering: the right tile turns green, a hint yellow, as a whole. All
 that moves keeps a layer of its own (`will-change`), or Safari leaves scraps of its edges behind.
@@ -641,7 +655,7 @@ One voice, the monster's, with nothing to choose (owner, 2026-12-25). It says th
 the child's own language, praise included (`lib/kids-lines.ts`), always the same few lines. `scripts/kids-lines.py` records both. At the first level it says what to do before every new question. Its language is the parent's own until the parent picks one.
 The lessons are one list, `lib/kids-content.ts`. After adding to it, record the new clips with
 `scripts/kids-lines.py <folder> words` and listen to them; a test fails while a clip or a picture is missing. Recorded something anew under
-the same name? Raise `KIDS_SOUND_VERSION`, or the saved copy plays once more.
+the same name? Raise `KIDS_SOUND_VERSION` (`lib/kids-sounds.ts`), or the saved copy plays once more.
 Nothing about the child leaves the device: no account, no requests, progress in `localStorage` only.
 
 ## Sign-in buttons (`SignInButtons`)
@@ -667,7 +681,8 @@ with the level found. Without the Path only "Grammar" offers the level test (bel
 
 Every step opens over the page the learner is on, in a sheet (`FirstStepSheet`), so closing it brings them back (owner,
 2026-12-25); none leads to another page. The sheet shows the step's own page with `in-sheet`, which leaves out what the sheet
-has already: the title, the way back. A step half done is not lost with the sheet: the level test goes on from the same question.
+has already: the title, the way back. Nothing in it opens a second sheet: the plan it ends with is the day and its button
+alone (`PathPlan in-sheet`), the note, the settings and the friends wait on the page. A step half done is not lost with the sheet: the level test goes on from the same question.
 Saving the monster closes the sheet; every step is ticked the moment it is done.
 
 ## The Ascent (`PathView`)
@@ -704,6 +719,9 @@ question or the day, then one floating button.
   The sky and the slopes are the learner's own (owner, 2026-12-26; `lib/sky.ts`): the sun by day, low at dawn and dusk, the
   moon at night; snow in winter, green in spring and summer, ochre in autumn, turned round south of the equator. The slope
   under the names of the levels stays dark in all of them. The hill of a short route has the same sky (`ClimbSky`). See each with `NOW=` in the audit.
+- **One language from task to task** (owner, 2026-12-26): what a plan opens is in its language, the activity after a finished day
+  included (`?lang=`, `inPlanLang` in `learn-modes.ts`). A new mode with a language to choose sets `takesLang` and reads `planLangIn`; one
+  written in some languages only names them in `langs`. On a card of the day the other languages wait folded below the grades.
 - **One set of words:** the Ascent is the whole, the *level* where the learner is, the *goal* the level they choose, a
   *step* one "I can", the *plan* what to do today. No "programme", "training" or "path" on the screen.
 - **The page is very simple** (owner, 2026-12-26: "clear, with no needless texts and elements"): the day with its one button,
@@ -711,8 +729,11 @@ question or the day, then one floating button.
   the history, the plan's settings (level, goal and pace; topics; reminders). Only a friend waiting for an answer
   opens a row by itself. Something new goes inside a row, never into a card of its own; `staysSimple` in the audit counts.
   The figures and the achievements are on `/progress/` (`ProgressView`), one tap from the history.
+- **The plan's settings open in sheets** (`PathSettings`; owner, 2026-12-26: folds within folds were bulky): the row unfolds a short
+  list, and each line of it opens its own sheet, one at a time: level, goal and pace; topics (`TopicPicker`, the same as on the way in); reminders. The
+  page under them does not move. A refused save is told in a toast, since the sheet hides the page's own message.
 - **The level is the learner's to say** (`PathLevel`; owner, 2026-12-26: "I skipped the test and stand at A1, but I want C1"). Level, test,
-  goal and pace are one row of the settings; a link among the steps, where one looks for it, opens that row at the level.
+  goal and pace are one sheet of the settings; a link among the steps, where one looks for it, opens that sheet at once.
 - **Today comes first.** The day has at most three parts (`dayParts`): repeating, new words (saving them, then learning them),
   the scene of the current step (`PathScene`). Only the one to do now has a figure: how many words are left. The button says
   what it does ("Review words", `TASK_ACTION`), never "Start" or "Continue" (owner, 2026-12-26: under "10 of 20" it was not
@@ -730,7 +751,8 @@ question or the day, then one floating button.
   Every stage has its one button in the same place: among the new words it saves them, gets more while the plan wants more,
   then leads on. A task that is done is ticked and struck through (owner, 2026-12-26).
   The bar is one line in every language, no taller than its button (owner, 2026-12-26: a bubble of three lines was too fat):
-  the short name of the part, the count, the way on. Where it stands in the page and floats over nothing it has no fill.
+  the short name of the part, the count, the way on, and no marks for the parts of the day (owner, 2026-12-26: three little
+  bars before the name were not understood); how far the day is stands on the Ascent. Where it stands in the page and floats over nothing it has no fill.
 - **The history is a diary, not a report** (owner, 2026-12-26: "the results of everything done"): a card a day, a folded row for
   each thing done, its result inside, a scene with its whole talk (`SceneTalk`). A past day can be gone through again (owner: "restore the lesson,
   a snapshot of it"): its words as cards, its scene from the start. No totals and no charts. A row with nothing inside has no chevron (`PathHistoryRow`).
@@ -742,11 +764,11 @@ question or the day, then one floating button.
 - **A word to oneself is behind the picture** (`PathNote`; owner, 2026-12-26: "but not so much that they avoid the app"). A tap on
   the climb opens what the learner wrote to themselves, or an empty field. Offered in words once, with the level just found.
   It is never shown unasked, never in a reminder, never counted, and no model reads it.
-- **Left half-way, it goes on from there.** The device remembers for the day the stage and the scene (`lib/path-place.ts`),
-  the cards shown and the words picked (`lib/kept-today.ts`); "Continue" in the bar and on the plan leads back to them.
+- **Left half-way, it goes on from there.** The device remembers for the day the stage and the scene (`client/day-place.ts`),
+  the cards shown and the words picked (the `today` port); "Continue" in the bar and on the plan leads back to them.
   On another device the day goes on from its first open stage.
 - **A mark in a list is not a button** (owner, 2026-12-26: "one wants to press the circles"). A line that only tells has a `ListMark`:
-  a green tick when done, before that a grey picture of its own (`lib/path-icons.ts`; the owner found a plain dot dull), in gold on the
+  a green tick when done, before that a grey picture of its own (`vue/path-icons.ts`; the owner found a plain dot dull), in gold on the
   one to do now (owner, 2026-12-26: "it should be clear by colour that a level is passed: green and yellow"). A stage of the plan is coloured the
   same way: green with a tick when all its steps are done, gold while under way, and a screen reader hears "done". A new step gets its picture there; a test asks for it. Where the lines come in turn the
   class `trail` joins them, as on the picture. Rings, filled circles and tonal plates are for what can be pressed.
@@ -754,7 +776,7 @@ question or the day, then one floating button.
   they are (`climbersOn` keeps them apart), and the row under the plan says the same in words. Nobody is shown before both
   have said yes, and what each will see is written beside the yes (`web.climb.sees`), on the plan, on Friends and on the
   page of a link. A no is not told to the other. The friends are read together with the plan, or their row would push the others down.
-- **The reminders are set here too** (owner, 2026-12-26): a folded row with `NotificationForm study`, the times, the time zone
+- **The reminders are set here too** (owner, 2026-12-26): a sheet with `NotificationForm study`, the times, the time zone
   and the channel. It is the one schedule of Settings, not a second; which words come at the other times is left to Settings.
 - **The week and the month are summed up in words** (core `learning-path/advice.ts`, `PathSummary`; owner, 2026-12-26). Once
   each in their own time at most the model says what was done and what comes next; with both there they stand in one row, the week first. The
@@ -762,7 +784,7 @@ question or the day, then one floating button.
   it is thinking or when it fails. Nothing is said early: the first words wait for seven days of study by the plan (study
   before it does not count), a week needs four days of study in it, a month twelve. A skill practised is told as
   practised, never as mastered: no "confidently", "fast", "already can". The week's words leave the page after two weeks.
-- **The learner's topics run through all of it** (`lib/path-topics.ts`, core `learning-topics`): up to five, from the list or
+- **The learner's topics run through all of it** (`client/study-way.ts`, core `learning-topics`): up to five, from the list or
   in their own words. One is the topic of the day; the new words of the day begin with it. New words, phrases, the mentor, a talk and
   the games on the dictionary (snake, feed, explain) follow them. Games and lessons written beforehand do not, and no
   screen says they do. Studying freely, the learner is not followed by them; they are kept for the way back.
@@ -794,7 +816,7 @@ wait begins, and in a live call its place is always kept, so coming and going ne
 There is a like and no dislike, and no counts (owner, 2026-12-25). One learner's like, or a channel one of them added,
 is enough: it gets a star and stands first for everyone, all of them shown. The like is a line icon without a fill,
 muted, never coloured; a given one is lightly filled in and pressed again is taken back. Shown at once
-(`lib/suggestion-likes.ts`).
+(`client/likes.ts`).
 A video's title in a foreign language has "Translate the title" under it (`TitleTranslation`, inside `VideoCard`).
 
 ## A page of several long lists

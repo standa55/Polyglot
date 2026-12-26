@@ -1,6 +1,6 @@
 import type { PathMinutes, ShortPlanDays } from "@polyglot/core";
 import type { Monster } from "@polyglot/core/learner-profile";
-import type { FeatureState, PaidFeatureId } from "@polyglot/core/paid-features";
+import type { AccessId, FeatureState, PaidFeatureId } from "@polyglot/core/paid-features";
 import type { RewardId } from "@polyglot/core/rewards";
 import type { FeedSession } from "@polyglot/core/word-feed";
 import type { SnakeSession } from "@polyglot/core/word-snake";
@@ -217,7 +217,6 @@ export interface TemplateFields {
   examples: boolean;
   alternatives: boolean;
   equivalentNote: boolean;
-  connotationWarning: boolean;
 }
 
 export interface TemplateState {
@@ -400,7 +399,6 @@ export interface EntryDetailTarget {
   expressionType: string | null;
   equivalentNote: string | null;
   usageNote: string | null;
-  connotationWarning: string | null;
   synonyms: string[];
   alternatives: string[];
   examples: TranslateExample[];
@@ -449,7 +447,6 @@ export interface TranslateTarget {
   expressionType: string | null;
   equivalentNote: string | null;
   usageNote: string | null;
-  connotationWarning: string | null;
   alternatives: string[];
   synonyms: string[];
   examples: TranslateExample[];
@@ -869,4 +866,15 @@ export interface WordOfDay {
   example: { target: string; native: string };
   entryId: number | null;
   audio: AudioAccess;
+}
+
+/** Who Telegram says has signed in, signed by it: goes to the server as it is. */
+export interface TelegramLoginUser {
+  id: number;
+  first_name: string;
+  last_name?: string;
+  username?: string;
+  photo_url?: string;
+  auth_date: number;
+  hash: string;
 }

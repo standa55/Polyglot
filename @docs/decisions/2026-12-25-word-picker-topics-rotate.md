@@ -17,7 +17,7 @@ place of the emoji and for topics that change.
 - A topic is offered only for the languages with enough real material (`learningLangs`), so the model need not invent.
 - "Words with a dark past" takes its words from a list checked against dictionaries (`curated-words.ts`), English only for
   now; the model just translates them. Asked to pick by itself, it told the legend of salary paid in salt as a fact.
-- The icon is chosen by the topic's slug in `lib/topic-icons.ts`. The emoji stays in the database for the bot.
+- The icon is chosen by the topic's slug in `vue/topic-icons.ts`. The emoji stays in the database for the bot.
 
 ## Rejected
 
@@ -30,4 +30,4 @@ place of the emoji and for topics that change.
 
 The admin panel offers "Words with a dark past" for a language that has no list: the model picks there again.
 
-A topic is added in the admin panel and nobody lists its slug in `lib/topic-icons.ts`: it wears the page's general icon.
+A topic is added in the admin panel and nobody lists its slug in `vue/topic-icons.ts`: it wears the page's general icon.

@@ -1,0 +1,676 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`asks for the language of the plan, and folds the others away 1`] = `
+"
+== open /review/
+> GET /settings
+> GET /me
+> GET /review/next
+> POST /practice/steps {"mode":"cards","step":"opened","at":"2026-12-05T10:00:00Z"}
+> GET /path
+button "web.beta.labelweb.beta.help"
+# web.review.title
+Русский
+button "web.review.frontSettings" [expanded=false]
+## Hund
+web.translate.synonyms
+Köter
+animal
+Der Hund schläft.
+button "web.review.reveal"
+
+== press web.review.reveal
+> scrolls to web.review.how web.review.again web.revi
++ button "web.explore.word" [expanded=false]
+- button "web.review.reveal"
++ English
++ button "web.translate.copyLabel(text=собака)"
++ собака
++ web.translate.synonyms
++ пёс
++ собачка
++ web.review.how
++ button "web.review.again"
++ button "web.review.hard"
++ button "web.review.good"
++ button "web.review.easy"
++ button "web.dictionary.details"
++ Common word.
++ ### web.translate.alternatives
++ пёс
++ Der Hund schläft.
++ Собака спит.
++ Der Hund schläft.
++ Собака спит.
++ English
++ button "web.translate.copyLabel(text=dog)"
++ dog
++ web.translate.synonyms
++ пёс
++ собачка
++ button "web.dictionary.details"
++ Common word.
++ ### web.translate.alternatives
++ пёс
++ Der Hund schläft.
++ Собака спит.
++ Der Hund schläft.
++ Собака спит.
++ Čeština
++ button "web.translate.copyLabel(text=собака)"
++ собака
++ web.translate.synonyms
++ пёс
++ собачка
++ button "web.dictionary.details"
++ Common word.
++ ### web.translate.alternatives
++ пёс
++ Der Hund schläft.
++ Собака спит.
++ Der Hund schläft.
++ Собака спит.
++ Čeština
++ button "web.translate.copyLabel(text=dog)"
++ dog
++ web.translate.synonyms
++ пёс
++ собачка
++ button "web.dictionary.details"
++ Common word.
++ ### web.translate.alternatives
++ пёс
++ Der Hund schläft.
++ Собака спит.
++ Der Hund schläft.
++ Собака спит.
++ button "web.translate.aboutSource"
++ web.translate.nativeMeaning: собака
++ Der Hund schläft.
++ Der Hund schläft.
++ Собака спит.
++ button "web.dictionary.remove"
+focus lost
+"
+`;
+
+exports[`asks for the language of the plan, and folds the others away 2`] = `
+"
+== open /review/?day=2026-12-04&lang=cs
+> GET /settings
+> GET /me
+> GET /review/next?lang=cs&day=2026-12-04
+> POST /practice/steps {"mode":"cards","step":"opened","at":"2026-12-05T10:00:00Z"}
+> GET /path
+button "web.beta.labelweb.beta.help"
+# web.review.title
+Friday, December 4
+Русский
+button "web.review.frontSettings" [expanded=false]
+## Hund
+web.translate.synonyms
+Köter
+animal
+Der Hund schläft.
+button "web.review.reveal"
+
+== press web.review.reveal
+> scrolls to web.review.how web.review.again web.revi
++ button "web.explore.word" [expanded=false]
+- button "web.review.reveal"
++ Čeština
++ button "web.translate.copyLabel(text=собака)"
++ собака
++ web.translate.synonyms
++ пёс
++ собачка
++ web.review.how
++ button "web.review.again"
++ button "web.review.hard"
++ button "web.review.good"
++ button "web.review.easy"
++ button "web.dictionary.details"
++ Common word.
++ ### web.translate.alternatives
++ пёс
++ Der Hund schläft.
++ Собака спит.
++ Der Hund schläft.
++ Собака спит.
++ Čeština
++ button "web.translate.copyLabel(text=dog)"
++ dog
++ web.translate.synonyms
++ пёс
++ собачка
++ button "web.dictionary.details"
++ Common word.
++ ### web.translate.alternatives
++ пёс
++ Der Hund schläft.
++ Собака спит.
++ Der Hund schläft.
++ Собака спит.
++ button "web.translate.aboutSource"
++ web.translate.nativeMeaning: собака
++ Der Hund schläft.
++ Der Hund schläft.
++ Собака спит.
++ button "web.review.otherLanguages"
++ English
++ button "web.translate.copyLabel(text=собака)"
++ собака
++ web.translate.synonyms
++ пёс
++ собачка
++ button "web.dictionary.details"
++ Common word.
++ ### web.translate.alternatives
++ пёс
++ Der Hund schläft.
++ Собака спит.
++ Der Hund schläft.
++ Собака спит.
++ English
++ button "web.translate.copyLabel(text=dog)"
++ dog
++ web.translate.synonyms
++ пёс
++ собачка
++ button "web.dictionary.details"
++ Common word.
++ ### web.translate.alternatives
++ пёс
++ Der Hund schläft.
++ Собака спит.
++ Der Hund schläft.
++ Собака спит.
++ button "web.dictionary.remove"
+focus lost
+
+== press web.review.otherLanguages
+> GET /path
+"
+`;
+
+exports[`studies the words of one day again, in one language 1`] = `
+"
+== open /review/?day=2026-12-04&lang=de
+> GET /settings
+> GET /me
+> GET /review/next?lang=de&day=2026-12-04
+> POST /practice/steps {"mode":"cards","step":"opened","at":"2026-12-05T10:00:00Z"}
+> GET /path
+button "web.beta.labelweb.beta.help"
+# web.review.title
+Friday, December 4
+web.common.done
+button "web.review.doneMore"
+link "web.path.history.title" [/path/history/]
+"
+`;
+
+exports[`studies the words of one day again, in one language 2`] = `
+"
+== open /review/?day=2026-12-04&lang=de
+> GET /settings
+> GET /me
+> GET /review/next?lang=de&day=2026-12-04
+> POST /practice/steps {"mode":"cards","step":"opened","at":"2026-12-05T10:00:00Z"}
+> GET /path
+button "web.beta.labelweb.beta.help"
+# web.review.title
+Friday, December 4
+alert ""
+web.common.error
+button "web.common.retry"
+
+== press web.common.retry
+> GET /review/next?lang=de&day=2026-12-04
+- alert ""
+- web.common.error
+- button "web.common.retry"
++ Deutsch
++ button "web.audio.listenLabel(text=Hund)" [busy=false]
++ button "web.review.frontSettings" [expanded=false]
++ ## Hund
++ web.translate.synonyms
++ Köter
++ animal
++ Der Hund schläft.
++ button "web.review.reveal"
+focus lost
+"
+`;
+
+exports[`studies the words of one day again, in one language 3`] = `
+"
+== open /review/
+> GET /settings
+> GET /me
+> GET /review/next
+> POST /practice/steps {"mode":"cards","step":"opened","at":"2026-12-05T10:00:00Z"}
+> GET /path
+button "web.beta.labelweb.beta.help"
+# web.review.title
+alert ""
+web.common.error
+button "web.common.retry"
+"
+`;
+
+exports[`takes only one tap of a double tap, on the answer and on a grade 1`] = `
+"
+== open /review/
+> GET /settings
+> GET /me
+> GET /review/next
+> POST /practice/steps {"mode":"cards","step":"opened","at":"2026-12-05T10:00:00Z"}
+> GET /path
+button "web.beta.labelweb.beta.help"
+# web.review.title
+Deutsch
+button "web.audio.listenLabel(text=Hund)" [busy=false]
+button "web.review.frontSettings" [expanded=false]
+## Hund
+web.translate.synonyms
+Köter
+animal
+Der Hund schläft.
+button "web.review.reveal"
+
+== press web.review.reveal
+> scrolls to web.review.how web.review.again web.revi
++ button "web.explore.word" [expanded=false]
+- button "web.review.reveal"
++ Русский
++ button "web.translate.copyLabel(text=собака)"
++ собака
++ web.translate.synonyms
++ пёс
++ собачка
++ web.review.how
++ button "web.review.again"
++ button "web.review.hard"
++ button "web.review.good"
++ button "web.review.easy"
++ button "web.dictionary.details"
++ Common word.
++ ### web.translate.alternatives
++ пёс
++ Der Hund schläft.
++ Собака спит.
++ Der Hund schläft.
++ Собака спит.
++ button "web.translate.aboutSource"
++ web.translate.nativeMeaning: собака
++ Der Hund schläft.
++ Der Hund schläft.
++ Собака спит.
++ button "web.review.otherLanguages"
++ English
++ button "web.translate.copyLabel(text=dog)"
++ dog
++ web.translate.synonyms
++ пёс
++ собачка
++ button "web.dictionary.details"
++ Common word.
++ ### web.translate.alternatives
++ пёс
++ Der Hund schläft.
++ Собака спит.
++ Der Hund schläft.
++ Собака спит.
++ button "web.dictionary.remove"
+focus lost
+
+== press web.review.good
+> GET /path
+
+== wait 400 ms
+
+== press web.review.good
+> POST /review/1 {"rating":"good","seen":[1]}
+> POST /practice/steps {"mode":"cards","step":"started","at":"2026-12-05T10:00:00Z"}
+- button "web.audio.listenLabel(text=Hund)" [busy=false]
+- button "web.explore.word" [expanded=false]
++ button "web.audio.listenLabel(text=Katze)" [busy=false]
+- ## Hund
++ ## Katze
+- Русский
+- button "web.translate.copyLabel(text=собака)"
+- собака
+- web.translate.synonyms
+- пёс
+- собачка
+- web.review.how
+- button "web.review.again"
+- button "web.review.hard"
+- button "web.review.good"
+- button "web.review.easy"
+- button "web.dictionary.details"
+- Common word.
+- ### web.translate.alternatives
+- пёс
+- Der Hund schläft.
+- Собака спит.
+- Der Hund schläft.
+- Собака спит.
+- button "web.translate.aboutSource"
+- web.translate.nativeMeaning: собака
+- Der Hund schläft.
+- Der Hund schläft.
+- Собака спит.
+- button "web.review.otherLanguages"
+- English
+- button "web.translate.copyLabel(text=dog)"
+- dog
+- web.translate.synonyms
+- пёс
+- собачка
+- button "web.dictionary.details"
+- Common word.
+- ### web.translate.alternatives
+- пёс
+- Der Hund schläft.
+- Собака спит.
+- Der Hund schläft.
+- Собака спит.
+- button "web.dictionary.remove"
++ button "web.review.reveal"
+focus lost
+
+== press web.review.reveal
+
+== wait 400 ms
+> GET /path
+
+== press web.review.reveal
+> scrolls to web.review.how web.review.again web.revi
++ button "web.explore.word" [expanded=false]
+- button "web.review.reveal"
++ Русский
++ button "web.translate.copyLabel(text=собака)"
++ собака
++ web.translate.synonyms
++ пёс
++ собачка
++ web.review.how
++ button "web.review.again"
++ button "web.review.hard"
++ button "web.review.good"
++ button "web.review.easy"
++ button "web.dictionary.details"
++ Common word.
++ ### web.translate.alternatives
++ пёс
++ Der Hund schläft.
++ Собака спит.
++ Der Hund schläft.
++ Собака спит.
++ button "web.translate.aboutSource"
++ web.translate.nativeMeaning: собака
++ Der Hund schläft.
++ Der Hund schläft.
++ Собака спит.
++ button "web.review.otherLanguages"
++ English
++ button "web.translate.copyLabel(text=dog)"
++ dog
++ web.translate.synonyms
++ пёс
++ собачка
++ button "web.dictionary.details"
++ Common word.
++ ### web.translate.alternatives
++ пёс
++ Der Hund schläft.
++ Собака спит.
++ Der Hund schläft.
++ Собака спит.
++ button "web.dictionary.remove"
+focus lost
+"
+`;
+
+exports[`turns a card and answers it, and says when an answer did not arrive 1`] = `
+"
+== open /review/
+> GET /settings
+> GET /me
+> GET /review/next
+> POST /practice/steps {"mode":"cards","step":"opened","at":"2026-12-05T10:00:00Z"}
+> GET /path
+button "web.beta.labelweb.beta.help"
+# web.review.title
+Deutsch
+button "web.audio.listenLabel(text=Hund)" [busy=false]
+button "web.review.frontSettings" [expanded=false]
+## Hund
+web.translate.synonyms
+Köter
+animal
+Der Hund schläft.
+button "web.review.reveal"
+
+== press web.review.reveal
+> scrolls to web.review.how web.review.again web.revi
++ button "web.explore.word" [expanded=false]
+- button "web.review.reveal"
++ Русский
++ button "web.translate.copyLabel(text=собака)"
++ собака
++ web.translate.synonyms
++ пёс
++ собачка
++ web.review.how
++ button "web.review.again"
++ button "web.review.hard"
++ button "web.review.good"
++ button "web.review.easy"
++ button "web.dictionary.details"
++ Common word.
++ ### web.translate.alternatives
++ пёс
++ Der Hund schläft.
++ Собака спит.
++ Der Hund schläft.
++ Собака спит.
++ button "web.translate.aboutSource"
++ web.translate.nativeMeaning: собака
++ Der Hund schläft.
++ Der Hund schläft.
++ Собака спит.
++ button "web.review.otherLanguages"
++ English
++ button "web.translate.copyLabel(text=dog)"
++ dog
++ web.translate.synonyms
++ пёс
++ собачка
++ button "web.dictionary.details"
++ Common word.
++ ### web.translate.alternatives
++ пёс
++ Der Hund schläft.
++ Собака спит.
++ Der Hund schläft.
++ Собака спит.
++ button "web.dictionary.remove"
+focus lost
+
+== key 3
+> POST /review/1 {"rating":"good","seen":[1]}
+> POST /practice/steps {"mode":"cards","step":"started","at":"2026-12-05T10:00:00Z"}
++ web.review.stageUp(word=Hund, stage=web.progress.stage.learning)
+- button "web.audio.listenLabel(text=Hund)" [busy=false]
+- button "web.explore.word" [expanded=false]
++ button "web.audio.listenLabel(text=Katze)" [busy=false]
+- ## Hund
++ ## Katze
+- Русский
+- button "web.translate.copyLabel(text=собака)"
+- собака
+- web.translate.synonyms
+- пёс
+- собачка
+- web.review.how
+- button "web.review.again"
+- button "web.review.hard"
+- button "web.review.good"
+- button "web.review.easy"
+- button "web.dictionary.details"
+- Common word.
+- ### web.translate.alternatives
+- пёс
+- Der Hund schläft.
+- Собака спит.
+- Der Hund schläft.
+- Собака спит.
+- button "web.translate.aboutSource"
+- web.translate.nativeMeaning: собака
+- Der Hund schläft.
+- Der Hund schläft.
+- Собака спит.
+- button "web.review.otherLanguages"
+- English
+- button "web.translate.copyLabel(text=dog)"
+- dog
+- web.translate.synonyms
+- пёс
+- собачка
+- button "web.dictionary.details"
+- Common word.
+- ### web.translate.alternatives
+- пёс
+- Der Hund schläft.
+- Собака спит.
+- Der Hund schläft.
+- Собака спит.
+- button "web.dictionary.remove"
++ button "web.review.reveal"
+
+== wait 1000 ms
+> GET /path
+
+== press web.review.reveal
+> scrolls to web.review.how web.review.again web.revi
++ button "web.explore.word" [expanded=false]
+- button "web.review.reveal"
++ Русский
++ button "web.translate.copyLabel(text=собака)"
++ собака
++ web.translate.synonyms
++ пёс
++ собачка
++ web.review.how
++ button "web.review.again"
++ button "web.review.hard"
++ button "web.review.good"
++ button "web.review.easy"
++ button "web.dictionary.details"
++ Common word.
++ ### web.translate.alternatives
++ пёс
++ Der Hund schläft.
++ Собака спит.
++ Der Hund schläft.
++ Собака спит.
++ button "web.translate.aboutSource"
++ web.translate.nativeMeaning: собака
++ Der Hund schläft.
++ Der Hund schläft.
++ Собака спит.
++ button "web.review.otherLanguages"
++ English
++ button "web.translate.copyLabel(text=dog)"
++ dog
++ web.translate.synonyms
++ пёс
++ собачка
++ button "web.dictionary.details"
++ Common word.
++ ### web.translate.alternatives
++ пёс
++ Der Hund schläft.
++ Собака спит.
++ Der Hund schläft.
++ Собака спит.
++ button "web.dictionary.remove"
+focus lost
+
+== key 1
+> POST /review/2 {"rating":"again","seen":[1,2]}
+- Deutsch
+- button "web.audio.listenLabel(text=Katze)" [busy=false]
+- button "web.explore.word" [expanded=false]
+- button "web.review.frontSettings" [expanded=false]
+- ## Katze
+- web.translate.synonyms
+- Köter
+- animal
+- Der Hund schläft.
+- Русский
+- button "web.translate.copyLabel(text=собака)"
+- собака
+- web.translate.synonyms
+- пёс
+- собачка
+- web.review.how
+- button "web.review.again"
+- button "web.review.hard"
+- button "web.review.good"
+- button "web.review.easy"
+- button "web.dictionary.details"
+- Common word.
+- ### web.translate.alternatives
+- пёс
+- Der Hund schläft.
+- Собака спит.
+- Der Hund schläft.
+- Собака спит.
+- button "web.translate.aboutSource"
+- web.translate.nativeMeaning: собака
+- Der Hund schläft.
+- Der Hund schläft.
+- Собака спит.
+- button "web.review.otherLanguages"
+- English
+- button "web.translate.copyLabel(text=dog)"
+- dog
+- web.translate.synonyms
+- пёс
+- собачка
+- button "web.dictionary.details"
+- Common word.
+- ### web.translate.alternatives
+- пёс
+- Der Hund schläft.
+- Собака спит.
+- Der Hund schläft.
+- Собака спит.
+- button "web.dictionary.remove"
++ alert ""
++ web.common.error
++ button "web.common.retry"
+
+== wait 1000 ms
+
+== press web.common.retry
+> GET /review/next?seen=1%2C2
+- alert ""
+- web.common.error
+- button "web.common.retry"
++ Deutsch
++ button "web.audio.listenLabel(text=Baum)" [busy=false]
++ button "web.review.frontSettings" [expanded=false]
++ ## Baum
++ web.translate.synonyms
++ Köter
++ animal
++ Der Hund schläft.
++ button "web.review.reveal"
+focus lost
+"
+`;

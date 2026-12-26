@@ -7,7 +7,7 @@
 </template>
 
 <script setup lang="ts">
-import { t } from "../lib/i18n";
+import { t } from "../vue/i18n";
 
 defineProps<{ noLeave?: boolean }>();
 const emit = defineEmits<{ resume: []; leave: [] }>();

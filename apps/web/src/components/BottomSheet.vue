@@ -8,7 +8,7 @@
         :class="[{ 'sheet-dragged-out': dismissing }, panelClass]"
         class="sheet fixed inset-x-0 bottom-0 z-50 flex max-h-[calc(100dvh-var(--sheet-gap))] flex-col overflow-hidden rounded-t-3xl bg-surface-overlay shadow-level3 sm:inset-x-auto sm:bottom-auto sm:left-1/2 sm:top-1/2 sm:w-full sm:max-w-2xl sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-3xl"
         :aria-describedby="undefined"
-        @close-auto-focus="(event) => emit('closeAutoFocus', event)"
+        @close-auto-focus="onCloseAutoFocus"
       >
         <!-- Header and footer stay put while long content scrolls between them, so closing is always one tap away.
              On phones the header is also the drag zone: pull it down to dismiss the sheet. -->
@@ -41,7 +41,7 @@
         </div>
         <div class="shrink-0 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6">
           <slot name="footer">
-            <DialogClose class="btn-secondary w-full py-3 sm:w-auto sm:py-2">{{ t("web.dictionary.close") }}</DialogClose>
+            <DialogClose :class="[done ? 'btn-primary' : 'btn-secondary', 'w-full py-3 sm:w-auto sm:py-2']">{{ t(done ? "web.common.done" : "web.dictionary.close") }}</DialogClose>
           </slot>
         </div>
       </DialogContent>
@@ -53,15 +53,23 @@
 import { X } from "lucide-vue-next";
 import { DialogClose, DialogContent, DialogOverlay, DialogPortal, DialogRoot, DialogTitle } from "reka-ui";
 import { computed, ref, toRef, watch } from "vue";
-import { t } from "../lib/i18n";
+import { t } from "../vue/i18n";
 import { atTop, type DragSource, dragAllowed } from "../lib/sheet-drag";
-import { useTouchScrollLock } from "../lib/touch-scroll-lock";
+import { useReturnFocus } from "../vue/return-focus";
+import { useTouchScrollLock } from "../vue/touch-scroll-lock";
 
-const props = defineProps<{ open: boolean; panelClass?: string }>();
+/** `done`: what is changed inside is saved as it is made. "Close" left people unsure whether it was. */
+const props = defineProps<{ open: boolean; panelClass?: string; done?: boolean }>();
 /** `closeAutoFocus`: focus is about to return to what opened the sheet; prevent it when that is gone. */
 const emit = defineEmits<{ close: []; closeAutoFocus: [event: Event] }>();
 
 useTouchScrollLock(toRef(props, "open"));
+
+const returnFocus = useReturnFocus(toRef(props, "open"));
+function onCloseAutoFocus(event: Event): void {
+  emit("closeAutoFocus", event);
+  returnFocus(event);
+}
 
 /** How far the sheet must be pulled before letting go closes it. */
 const DISMISS_PX = 100;

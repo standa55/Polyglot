@@ -26,9 +26,9 @@
 
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
-import { t } from "../lib/i18n";
-import { monthAndYear } from "../lib/long-date";
-import { TASK_ICON } from "../lib/path-icons";
+import { lang as spoken, t } from "../vue/i18n";
+import { TASK_ICON } from "../vue/path-icons";
+import { monthAndYear } from "../lib/format";
 import type { PathPatch, PathPlan } from "../lib/types";
 import GoalLevels from "./GoalLevels.vue";
 import ListMark from "./ListMark.vue";
@@ -39,7 +39,7 @@ const emit = defineEmits<{ save: [patch: PathPatch]; reload: [] }>();
 
 const arrival = computed(() => {
   const pace = props.plan.arrivals.find(({ minutes }) => minutes === props.plan.minutes);
-  return pace ? monthAndYear(pace.at) : "";
+  return pace ? monthAndYear(pace.at, spoken.value) : "";
 });
 
 // The goal belongs to the settings: once it is stored there, the date here is out of date.

@@ -7,11 +7,11 @@
 
 <script setup lang="ts">
 import { ChevronLeft } from "lucide-vue-next";
-import { cameFrom, goBack } from "../lib/came-from";
-import { t } from "../lib/i18n";
+import { cameFrom, goBack } from "../dom/came-from";
+import { t } from "../vue/i18n";
 import { isPlainClick } from "../lib/navigation";
 import { pageAt } from "../lib/pages";
-import { pageTitle } from "../lib/path-choice";
+import { pageTitle } from "../vue/study-way";
 import type { PageName } from "../lib/types";
 
 const props = defineProps<{

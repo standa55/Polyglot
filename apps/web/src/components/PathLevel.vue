@@ -9,7 +9,7 @@
 </template>
 
 <script setup lang="ts">
-import { t } from "../lib/i18n";
+import { t } from "../vue/i18n";
 import { GOAL_LEVELS } from "../lib/learning-langs";
 import type { OwnLevel, PathLanguage } from "../lib/types";
 import AppSelect from "./AppSelect.vue";

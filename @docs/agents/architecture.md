@@ -140,7 +140,7 @@ Behavioral invariants, not API surface — read source for signatures.
 - `paid-features.ts` holds the ids a plan sells. The browser reads it through `@polyglot/core/paid-features`, and
   `paid-features-browser-safe` keeps it free of imports. The web's buttons are in `web-design.md`, "Paid features".
 - **An open page follows a plan that changed elsewhere** (the bot, another tab, a late bank, an admin, the end of a
-  period). Every web answer to a signed-in learner carries `LEARNER_PLAN_HEADER`; `me-store` asks `/api/me` again when it
+  period). Every web answer to a signed-in learner carries `LEARNER_PLAN_HEADER`; `platform/server-plan.ts` has `/api/me` asked again when it
   differs from the plan it holds, and the plan page reloads when `me.plan` changes. Never keep a second copy of the plan.
 - Every daily limit is counted in the learner's calendar day (`learnerDay`, their timezone from the settings) and comes
   back whole at their midnight. Never count a sliding 24 hours: there is no moment to tell the learner. Someone who
@@ -200,7 +200,49 @@ Behavioral invariants, not API surface — read source for signatures.
   when it is opened (`POST /api/translate/details`, asked with the signed card), never counted as a translation.
   Save completes the rest behind the answer (`completeSavedCard`), since reviews and the bot read a saved word's
   examples. The bot still gets whole cards: Telegram's expandable quote says nothing when it is opened.
-  Back to whole cards: stop sending `lazyDetails` (`apps/web/src/lib/api.ts`, `use-word-explore.ts`).
+  Back to whole cards: stop sending `lazyDetails` (`apps/web/src/client/api.ts`, `use-word-explore.ts`).
+
+### Screens apart from components — `apps/web/src`
+
+The library that draws the site can be swapped without touching what the site does (owner, 2026-12-26: Vue now, React later).
+Six folders, each knowing only what stands above it; `pnpm lint:deps` breaks the build on an import against the arrows:
+
+| Folder | Holds | Knows |
+| --- | --- | --- |
+| `lib/` | plain functions and types | core |
+| `client/` | what a screen knows and does; the ports it asks for | `lib/` |
+| `platform/` | how a browser does it: requests, storage, vibration, the live stream | `client/`, `lib/` |
+| `dom/` | the page a component stands in: history, scrolling, the tab's icon | `lib/` |
+| `vue/` | how Vue follows it: refs over the stores, gestures, focus, icons | all of them |
+| `components/` | what is drawn and which press calls what | `vue/`, `client/`, `dom/`, `lib/` |
+
+- **To swap the library, replace `vue/` and `components/`.** The others name no library. A phone app also replaces
+  `platform/` and `dom/`. `client/tsconfig.json` has no DOM, covers `client/` and `lib/` and runs in the build, so nothing
+  of a browser slips into them either.
+- **There are no exceptions to the arrows, and none are added:** a new screen starts in `client/`.
+- **A screen asks for interfaces, never for who does the work.** `client/ports.ts` names what screens need; a screen takes
+  only its own part of them (`ReviewPorts`). `createClient(ports)` in `container.ts` is the one place that puts everything
+  together: what the app has one of (the learner, the settings, the language, the outbox, toasts) is made once and handed to
+  the screens that need it. No library and no decorators: a port is a plain object, so a missing one is a type error, not a
+  surprise at run time. The site's ports are `platform/web-ports.ts`.
+- One screen is one `create<Screen>(ports, options)` that returns a `Store` (`client/store.ts`) and its actions: `review.ts`
+  is the pattern. A component gets it by `useScreen(createReview, options)` (`vue/use-screen.ts`), which hands the screen
+  everything it asks for and stops it with the component. The address is read by the component and comes in as
+  `options`. A test hands the screen its own ports.
+- **State is replaced, never changed in place.** Vue's deep `ref` hid the difference (`steps[step] = true`); a store does not.
+- **Vue follows whatever store is read while it draws** (`vue/use-store.ts`, through `watchStores`), so a template may call
+  any function of a screen. React would subscribe by hand: `useSyncExternalStore(store.subscribe, store.get)`.
+- What the whole site reads (`me`, `settings`, `t`) comes from `vue/` as refs over the client's stores: no logic there.
+- Which of its pictures a screen shows is decided there too (`reviewScreen`), and texts leave it as keys.
+- **A moving picture is a port too** (`client/game-ports.ts`): the component hands over a `Surface`, a canvas on the site, the
+  screen passes it to whoever draws there (`gameStages`), and hears of the game only through callbacks. The sound is opened by
+  the screen inside the tap, before its first wait.
+- Scrolling, focus, keys and open popovers' places stay in the component: each renderer has its own.
+- **Pin a screen before moving it.** `apps/web/test/screens` opens a whole page, presses what is on it by name, answers for
+  the server and keeps what was shown and asked as a snapshot. A scenario knows nothing of Vue but one `mount`, so it checks
+  the same page drawn by another library too. Record it on the commit before the move (a `git worktree`), then run the same
+  file on the new code: a snapshot recorded from the new code proves nothing. Break the new code on purpose a few times: a
+  slip the scenarios miss needs one more scenario.
 
 ### Grammar track — `packages/core/src/modules/grammar-track`, `packages/core/src/modules/exercises`
 
@@ -232,7 +274,7 @@ Behavioral invariants, not API surface — read source for signatures.
   so the learner can feel they explain it better now.
 - Words missed in one word game can be dealt by another (`again`, `againStarters` in `SnakeRequest` and `FeedRequest`): `pickSnakeItems` puts them
   before everything else, whatever their schedule, and `due` stays as the schedule has it, so nothing is graded for being asked again. The
-  browser carries them over (`lib/missed-words.ts`); an item says by `elsewhere` whether the other game could deal it, and only such a word is offered there.
+  browser carries them over (`client/missed-words.ts`); an item says by `elsewhere` whether the other game could deal it, and only such a word is offered there.
 - `apps/web` imports the engine through the `@polyglot/core/word-snake` entry (`session.ts`) and nothing else at runtime
   from core: the main entry pulls in Node-only code. The `word-snake-engine-browser-safe` rule keeps what that entry
   reaches free of any other import.
@@ -256,22 +298,22 @@ Behavioral invariants, not API surface — read source for signatures.
   (`word_explain` setting, zero credits). The server grades a guessed word; a miss is no grade.
 
 - "Run by the phrase" needs the server only to save a phrase: its 491 English phrases (`run-phrases.json`, prepared by a model, with their meaning in every
-  site language) and the host's recordings (`public/run/audio`, made by `run:audio`) ship with the site. All but the phrases is in `apps/web/src/lib/phrase-run`:
-  `run.ts` holds the rules and is tested by playing whole runs, `engine.ts` draws them. `engine.ts` is imported when a run begins,
+  site language) and the host's recordings (`public/run/audio`, made by `run:audio`) ship with the site. In `apps/web/src`, `lib/phrase-run/run.ts`
+  holds the rules and is tested by playing whole runs, `client/run-game.ts` what a run is given and what it leaves behind, and `platform/phrase-run/engine.ts` draws it. The engine is imported when a run begins,
   because it brings three.js; the service worker leaves that file out of what every visitor saves. Phrases are not the learner's
   words, so a run grades nothing. Each phrase has one topic (`RUN_TOPICS`), and every topic has at least four phrases for each stretch of each
   level, so a run can be made of one topic alone; a new topic needs that many. A run reports only `started`, `finished` and `saved`.
   Its finds and its shop serve the words: a rocket ends before the words appear, a shield never takes a wrong word, coins are worth more for right
   words in a row, and the letters on the way spell a word of the first stretch, already met (a missed one first), so no gate is given away. A press up at an open gate is
-  a dash to the chosen word: the time to choose is cut short only by the learner. Coins and the bag are kept on the device (`shop.ts`, `store.ts`);
+  a dash to the chosen word: the time to choose is cut short only by the learner. Coins and the bag are kept on the device (`lib/phrase-run/shop.ts`, `client/run-store.ts`);
   a helper from the bag is spent when it takes a blow, not when the run begins. No mistake ends a run: it costs coins of the current phrase and the
   streak, so whoever knows least meets all twelve phrases too. Three lives are a switch, off by default; without it nothing about lives is shown or sold, and
-  spare lives stay in the bag. A phrase missed is asked again in the next runs, up to half of each stretch, until it is right the first time in a run (`missed` in `store.ts`).
+  spare lives stay in the bag. A phrase missed is asked again in the next runs, up to half of each stretch, until it is right the first time in a run (`missed` in `client/run-store.ts`).
 - "Word slope" needs the server only for that too: a skier trains English phrasal verbs or collocations. The 332 pairs, thirty or more of each kind at each level from A1 to C1, come in families that
   share a word: give, wake, grow with "up", and some words have one partner. Every such word needs three pairs of its level and kind that list it as wrong,
   or it cannot be held; a wrong word is never the right one for the same partner in another pair, at any level (`slope-pairs.json`, prepared by a model, with their meaning in every site language) with a recorded example (`public/slope/audio`,
-  `pnpm --filter @polyglot/web slope:audio`). All but the pairs is in `apps/web/src/lib/slope`: `ride.ts` holds the rules and is tested by
-  riding whole slopes, `painter.ts` draws them in a plain 2D canvas, `game.ts` joins the two. When a pair comes back is kept on
+  `pnpm --filter @polyglot/web slope:audio`). In `apps/web/src`, `lib/slope/ride.ts` holds the rules and is tested by
+  riding whole slopes, `client/slope-game.ts` which pairs come and what is kept of them, and `platform/slope` draws it in a plain 2D canvas (`painter.ts`; `game.ts` joins it to the rules). When a pair comes back is kept on
   the device, on the schedule of kids mode (`lib/kids-memory.ts`), in the order the pairs were last met (`rememberRide`). It reports only `started`, `finished` and `saved`.
 - `packages/core/src/modules/meme-talk` ("English in memes", an activity, for testers until it is opened in the admin panel): the learner
   looks at a real meme and describes it in English; `describeMeme` answers with a comment, fixes, a native speaker's version and words to
@@ -281,14 +323,16 @@ Behavioral invariants, not API surface — read source for signatures.
   shows beside it: most famous templates are somebody's photo or film still and are not free (owner, 2026-12-26). The allowance is its own
   (`meme_talk` setting, zero credits). Who would rather not write taps "What does the meme mean?": the caption and the joke are shown in
   the interface language from `apps/web/src/memes/meme-meanings.<lang>.json`, prepared beforehand, so it costs nothing and works with the
-  allowance used up; for English it is `joke` itself. A new meme needs its text in all ten files (a test asks for it). Which memes were seen is kept on the device (`lib/memes.ts`); those marked `famous` come first.
+  allowance used up; for English it is `joke` itself. A new meme needs its text in all ten files (a test asks for it). Which memes were seen is kept on the device (`client/meme-talk.ts`); those marked `famous` come first.
 - What is still being tried out is not shown until the server says who may open it; whoever had it on the last visit sees it at once
-  (`apps/web/src/lib/tried-out.ts`), or its tile would push the page down on every visit.
-- "Radio intercept" (for testers until it is opened in the admin panel) is a listening game: turn a knob until a voice comes through the noise,
-  then put its sentence together. It says the phrases of the run and plays the run's recordings (`public/run/audio`), a clip fetched only when its
-  wave comes, so listening costs nothing on any plan. `apps/web/src/lib/radio`: `radio.ts` holds the rules (the dial, the tiles, the verdict),
-  `sound-alikes.ts` the words an ear confuses, `sound.ts` the noise and the voice. Two tiles of every wave only sound like a word that was said; a word that
+  (`apps/web/src/client/tried-out.ts`), or its tile would push the page down on every visit.
+- "Radio intercept" is a listening game: among several voices in the noise find the one that says what the
+  learner was told in their own language, then put its sentence together. It says the phrases of the run and plays the run's recordings (`public/run/audio`), the clips of a wave fetched only when it
+  comes, so listening costs nothing on any plan. In `apps/web/src`, `lib/radio/radio.ts` holds the rules (the dial, who else is on the air, the tiles, the verdict),
+  `lib/radio/sound-alikes.ts` the words an ear confuses, `client/radio-game.ts` the game and `platform/radio-sound.ts` the noise and the voice. Two tiles of every wave only sound like a word that was said; a word that
   sounds *the same* must never be one, and a test asks for two for every phrase the game may deal, so a new phrase may need a new group there.
+  The other voices share a word with the wanted one where they can, never its longest word, and never mean the same: one translation inside another
+  counts as the same, so two phrases of one level that mean the same need translations that show it.
   A single word is saved through `POST /api/games/radio/words`, only if it stands in that phrase, which is also its context.
 - The phrases of the run (the radio says them too) and the slope, and the books of "Crack the code" live in `packages/core/src/modules/game-phrases`, because both sides
   read them: the browser plays them (`@polyglot/core/run-phrases`, `/slope-pairs` and their `.json`, `/lock-books`), the server saves one by its id (`saveGamePhrase`), so nobody
@@ -347,7 +391,7 @@ length half-way keeps `short_from`; once the route is over the reminder (`study-
 
 Open to everyone as `shortRoute`, a feature apart from the Ascent's `path`. An API route both need carries `or: "shortRoute"` in
 `route-features.ts`; what stays `within("path")` is the Ascent's alone (summaries, climbing together), as is `short: null`.
-On the site `lib/path-choice.ts` answers `hasAscent`, `hasPlan`, `followsPath` and what the page is called: ask it, not `featureAccess("path")`.
+On the site `client/study-way.ts` answers `hasAscent`, `hasPlan`, `followsPath` and what the page is called: ask it, not `featureAccess("path")`.
 
 ### Climbing together — `packages/core/src/modules/climb-together`
 
@@ -416,7 +460,7 @@ Two friends see each other's place on the Ascent once both have said yes (`climb
 - `nickname-presets.ts` holds the ready names of every interface language. The first `GET /api/me`
   after onboarding gives the learner a random free one (`ensureLearnerProfile`).
 - The drawings are in `apps/web/src/lib/monster-art.ts`: one function of parts and a face. `MonsterBody` draws the
-  learner's own (`lib/own-monster.ts`) or the app's; the landing site never fills that store, so it shows the app's.
+  learner's own (`vue/own-monster.ts`) or the app's; the landing site never fills that store, so it shows the app's.
 
 ### Starter words — `packages/core/src/modules/starter-words`
 

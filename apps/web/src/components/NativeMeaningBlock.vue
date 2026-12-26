@@ -42,9 +42,9 @@
 import { Info } from "lucide-vue-next";
 import { computed } from "vue";
 import { nativeLead } from "../lib/card-order";
-import { t } from "../lib/i18n";
+import { t } from "../vue/i18n";
 import type { EntryDetail } from "../lib/types";
-import type { FoldState } from "../lib/use-card-details";
+import type { FoldState } from "../client/card-details";
 import CardFold from "./CardFold.vue";
 import LazyFold from "./LazyFold.vue";
 import ExampleList from "./ExampleList.vue";

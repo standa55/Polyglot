@@ -51,18 +51,18 @@
 <script setup lang="ts">
 import BackLink from "./BackLink.vue";
 import { BookOpen, Clapperboard, Landmark, Lightbulb, MessagesSquare, Music, Trophy, Tv, User } from "lucide-vue-next";
-import { type Component, computed, onMounted, ref } from "vue";
-import { ApiError } from "../lib/api";
-import { t } from "../lib/i18n";
-import { showPlansFor } from "../lib/paid-features";
-import { practiceStep } from "../lib/practice-log";
+import { type Component, computed, onMounted } from "vue";
+import { createExpressions } from "../client/expressions";
+import { planLangIn } from "../lib/path-stage";
+import { t } from "../vue/i18n";
+import { showPlansFor } from "../vue/paid-features";
 import { expressionCard } from "../lib/explore-cards";
-import { type Expression, learnApi } from "../lib/learn-api";
-import { toast } from "../lib/toast";
-import { useWordExplore } from "../lib/use-word-explore";
+import { toast } from "../vue/toast";
+import { fieldsOf, useScreen } from "../vue/use-screen";
+import { useWordExplore } from "../vue/word-explore";
 import LimitNotice from "./LimitNotice.vue";
 import MonsterLoader from "./MonsterLoader.vue";
-import { settings } from "../lib/settings-store";
+import { settings } from "../vue/settings";
 import SpeakButton from "./SpeakButton.vue";
 import TranslationLines from "./word/TranslationLines.vue";
 import WordCard from "./word/WordCard.vue";
@@ -83,20 +83,16 @@ const SOURCE_ICONS: Record<string, Component> = {
   sport: Trophy,
   other: Lightbulb,
 };
-// The server takes up to ten to steer away from; one alone let "more" bounce between two favourites.
-const AVOID_SIZE = 10;
-const shown: string[] = [];
 
-const expression = ref<Expression | null>(null);
+const expressions = useScreen(createExpressions, { lang: planLangIn(window.location.search) });
+const { expression, busy, failed, limit } = fieldsOf(expressions);
+const { next } = expressions;
 const nativeLang = computed(() => settings.value?.nativeLang ?? null);
 const explore = useWordExplore(() =>
   expression.value
     ? { kind: "card", card: expressionCard(expression.value, nativeLang.value), key: `expression:${expression.value.expression}` }
     : null,
 );
-const busy = ref(false);
-const failed = ref(false);
-const limit = ref<{ reason?: "plan" | "daily_ceiling"; resetAt?: string } | null>(null);
 
 const source = computed(() => {
   const shown = expression.value;
@@ -106,26 +102,6 @@ const source = computed(() => {
   if (title) return { icon, title };
   return shown.sourceKind === "folk" ? { icon, title: t("web.learn.expr.folk") } : null;
 });
-
-async function next(): Promise<void> {
-  if (busy.value) return;
-  busy.value = true;
-  failed.value = false;
-  limit.value = null;
-  practiceStep("expressions", "started");
-  try {
-    const fresh = (await learnApi.expression(shown.slice(-AVOID_SIZE))).expression;
-    expression.value = fresh;
-    shown.push(fresh.expression);
-    practiceStep("expressions", "finished");
-  } catch (err) {
-    if (err instanceof ApiError && err.code === "limit")
-      limit.value = { reason: err.body.reason as "plan" | "daily_ceiling", resetAt: err.body.resetAt };
-    else failed.value = true;
-  } finally {
-    busy.value = false;
-  }
-}
 
 onMounted(next);
 </script>

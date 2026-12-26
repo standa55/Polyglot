@@ -16,6 +16,8 @@
  * composition root (container.ts) and bootstrap/entry files import adapters.
  */
 
+const uiLibraries = ["^vue$", "node_modules/(vue|@vue|reka-ui|lucide-vue-next)/", "^(reka-ui|lucide-vue-next)$"];
+
 /** @type {import('dependency-cruiser').IConfiguration} */
 module.exports = {
   forbidden: [
@@ -178,6 +180,45 @@ module.exports = {
         path: "^packages/core/src/modules/",
         pathNot: "^packages/core/src/modules/$1/",
       },
+    },
+    // The learner's site is five layers, and what draws it can be changed without touching the rest
+    // (@docs/agents/architecture.md, "Screens apart from components"):
+    //   client/ what a screen knows and does -> platform/ how a browser does it -> vue/ how Vue follows it -> components/
+    //   lib/ plain functions anyone may use; dom/ the browser's page (history, scrolling), for whatever draws in it
+    {
+      name: "web-client-draws-nothing",
+      comment: "client/ runs under any renderer and on any platform: only itself, lib/ and core. Its tsconfig.json keeps the DOM out.",
+      severity: "error",
+      from: { path: "^apps/web/src/client/", pathNot: "\\.test\\.ts$" },
+      to: { pathNot: "^(apps/web/src/(client|lib)/|packages/core/|@polyglot/core)" },
+    },
+    {
+      name: "web-lib-knows-no-layer",
+      comment: "lib/ is plain functions: it reaches neither the server nor the library that draws.",
+      severity: "error",
+      from: { path: "^apps/web/src/lib/", pathNot: ["\\.test\\.ts$"] },
+      to: { path: ["^apps/web/src/(client|dom|platform|vue|components)/", ...uiLibraries] },
+    },
+    {
+      name: "web-dom-draws-nothing",
+      comment: "dom/ helps a component with the page it stands in, whatever library draws it.",
+      severity: "error",
+      from: { path: "^apps/web/src/dom/", pathNot: ["\\.test\\.ts$"] },
+      to: { path: ["^apps/web/src/(client|platform|vue|components)/", ...uiLibraries] },
+    },
+    {
+      name: "web-platform-draws-nothing",
+      comment: "platform/ is the browser behind the ports of client/, whatever library draws the site.",
+      severity: "error",
+      from: { path: "^apps/web/src/platform/", pathNot: ["\\.test\\.ts$"] },
+      to: { path: ["^apps/web/src/(vue|components)/", ...uiLibraries] },
+    },
+    {
+      name: "web-components-ask-the-client",
+      comment: "A component draws what client/ knows; it never goes to the server or the browser's storage around it.",
+      severity: "error",
+      from: { path: "^apps/web/src/components/" },
+      to: { path: "^apps/web/src/platform/" },
     },
     {
       name: "word-snake-engine-browser-safe",

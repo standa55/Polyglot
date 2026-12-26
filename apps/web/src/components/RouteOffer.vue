@@ -20,9 +20,10 @@
 
 <script setup lang="ts">
 import { X } from "lucide-vue-next";
-import { t } from "../lib/i18n";
+import { t } from "../vue/i18n";
 import { isPlainClick } from "../lib/navigation";
-import { hasAscent, startShort } from "../lib/path-choice";
+import { client } from "../vue/client";
+import { hasAscent } from "../vue/study-way";
 import ShortPicture from "./ShortPicture.vue";
 
 /** `lasting`: on a page of its own, so it cannot be put away and its button is a plain link. */
@@ -31,7 +32,7 @@ const emit = defineEmits<{ open: []; hide: [] }>();
 
 function open(event: MouseEvent): void {
   // The button has said it: a short route. Only with the Ascent open is there more to choose from.
-  if (!hasAscent.value) startShort();
+  if (!hasAscent.value) client.studyWay.keepShort(true);
   if (props.lasting || !isPlainClick(event)) return;
   event.preventDefault();
   emit("open");

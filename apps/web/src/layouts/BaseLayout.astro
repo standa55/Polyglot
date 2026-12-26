@@ -43,12 +43,12 @@ const { title } = Astro.props;
         if (typeof s.width === "number") root.style.setProperty("--sidebar-w", Math.min(420, Math.max(220, s.width)) + "px");
         if (s.collapsed === true) root.classList.add("sidebar-collapsed");
       } catch {}
-      // The chosen theme before first paint, so a dark choice never flashes light. Key mirrors lib/theme.ts.
+      // The chosen theme before first paint, so a dark choice never flashes light. Key mirrors platform/theme.ts.
       try {
         const theme = localStorage.getItem("web.theme");
         if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
       } catch {}
-      // The banner of the last visit to this page, so nothing moves when it comes. Key mirrors lib/banner-memory.ts.
+      // The banner of the last visit to this page, so nothing moves when it comes. Key mirrors client/banner.ts.
       try {
         const banner = JSON.parse(localStorage.getItem("bannerHeight:" + location.pathname) || "null");
         if (banner) document.documentElement.style.setProperty("--banner-h", banner.height + "px");
