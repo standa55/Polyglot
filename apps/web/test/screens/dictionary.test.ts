@@ -2,7 +2,7 @@
  * Spec — the dictionary as a learner works it: find words, page through them, filter, take a word out and back, put it in
  * another dictionary, open its card; make, rename and delete dictionaries, fill one, keep one together with friends.
  */
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { expectStory, Late, OFFLINE, openScreen, Refusal } from "./screen";
 
 const word = (id: number) => ({
@@ -178,6 +178,18 @@ it("opens a word's card", async () => {
   await screen.wait(500);
   await screen.press("web.dictionary.open", 1);
   expectStory(screen);
+});
+
+it("closes a word's card without moving the page", async () => {
+  const screen = await open();
+  await screen.press("web.dictionary.open");
+  const focus = vi.spyOn(HTMLElement.prototype, "focus");
+  await screen.key("Escape");
+  await screen.wait(1000);
+  expect(focus).toHaveBeenCalled();
+  // A plain focus() scrolls to what it is given.
+  for (const [options] of focus.mock.calls) expect(options).toEqual({ preventScroll: true });
+  focus.mockRestore();
 });
 
 it("makes, renames and deletes dictionaries", async () => {

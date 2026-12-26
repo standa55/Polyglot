@@ -245,6 +245,7 @@ checked is named in the reply. A bug the owner finds on a device becomes a row h
 | Phone on its side, 320px phone | The list inside scrolls and its first item can be tapped | `pickerScenarios` with `VIEWS=all` |
 | Search or filter inside it | The field does not move while the results change | `pickerScenarios` |
 | Open a sheet from a row of the page (the plan's settings), close it by Escape or its button | It is the only sheet open, the focus returns to its row, the page under it has not moved | `pathWalk` |
+| At the very top of a phone's page, open a sheet or the menu by a tap in Safari and close it | The page has not moved. Safari gives a tapped button no focus, so it returns to `<main>`: `useReturnFocus` for a dialog without a reka-ui trigger, never a bare `focus()` | `dictionaryWalk` |
 | Pick an item; press Escape | It closes and the choice shows; Escape leaves the sheet under it open | `iconsWalk` |
 | Open each first step on a phone and a computer | Nothing is cut off while the screen beside the sheet is free (`sheet-tall`) | `stepsWalk` |
 | Drag something down inside the sheet (a sweet, a line over letters) | Only that moves; the sheet is not pulled shut | `stepsWalk` |

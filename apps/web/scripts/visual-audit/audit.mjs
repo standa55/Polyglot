@@ -1892,6 +1892,37 @@ const walkStates = (page, shot) => {
   return { states, check };
 };
 
+/** What opens over the page and closes leaves it where it was, at the top and under the header. */
+async function dictionaryWalk(page, shot) {
+  const { states, check } = walkStates(page, shot);
+  // Safari gives a pressed button no focus: the nearest thing that can have it does, and that is <main>.
+  const pressAsSafari = (button) =>
+    button.evaluate((el) => {
+      document.querySelector("main").focus({ preventScroll: true });
+      el.click();
+    });
+  const sheet = page.locator("[role=dialog]");
+  const staysAt = async (top, button, what) => {
+    await page.evaluate((y) => window.scrollTo(0, y), top);
+    await pressAsSafari(button);
+    await sheet.waitFor();
+    if (what === "a word" && top === 0) await check("word");
+    await page.keyboard.press("Escape");
+    await sheet.waitFor({ state: "detached" });
+    // The focus goes back after the sheet is gone.
+    await page.waitForTimeout(500);
+    const now = await page.evaluate(() => scrollY);
+    if (now !== top) throw new Error(`closing ${what} moved the page from ${top} to ${now}`);
+  };
+  const word = page.locator("main li .btn-card:has(.lucide-book-open):visible").first();
+  await staysAt(0, word, "a word");
+  await staysAt(30, word, "a word");
+  const menu = page.locator("header button:has(.lucide-menu)");
+  if (await menu.isVisible()) await staysAt(0, menu, "the menu");
+  await page.evaluate(() => window.scrollTo(0, 0));
+  return states;
+}
+
 /** Naming a new dictionary: the emoji grid, its last group, the scenarios of a popover, and an emoji chosen. */
 async function iconsWalk(page, shot) {
   const { states, check } = walkStates(page, shot);
@@ -2844,6 +2875,7 @@ async function audit() {
           snake: snakeWalk,
           radio: radioWalk,
           share: shareWalk,
+          dictionary: dictionaryWalk,
           icons: iconsWalk,
           words: reactionWalk,
           locked: lockedWalk,

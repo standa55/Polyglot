@@ -8,7 +8,7 @@
         :class="[{ 'sheet-dragged-out': dismissing }, panelClass]"
         class="sheet fixed inset-x-0 bottom-0 z-50 flex max-h-[calc(100dvh-var(--sheet-gap))] flex-col overflow-hidden rounded-t-3xl bg-surface-overlay shadow-level3 sm:inset-x-auto sm:bottom-auto sm:left-1/2 sm:top-1/2 sm:w-full sm:max-w-2xl sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-3xl"
         :aria-describedby="undefined"
-        @close-auto-focus="(event) => emit('closeAutoFocus', event)"
+        @close-auto-focus="onCloseAutoFocus"
       >
         <!-- Header and footer stay put while long content scrolls between them, so closing is always one tap away.
              On phones the header is also the drag zone: pull it down to dismiss the sheet. -->
@@ -55,6 +55,7 @@ import { DialogClose, DialogContent, DialogOverlay, DialogPortal, DialogRoot, Di
 import { computed, ref, toRef, watch } from "vue";
 import { t } from "../vue/i18n";
 import { atTop, type DragSource, dragAllowed } from "../lib/sheet-drag";
+import { useReturnFocus } from "../vue/return-focus";
 import { useTouchScrollLock } from "../vue/touch-scroll-lock";
 
 /** `done`: what is changed inside is saved as it is made. "Close" left people unsure whether it was. */
@@ -63,6 +64,12 @@ const props = defineProps<{ open: boolean; panelClass?: string; done?: boolean }
 const emit = defineEmits<{ close: []; closeAutoFocus: [event: Event] }>();
 
 useTouchScrollLock(toRef(props, "open"));
+
+const returnFocus = useReturnFocus(toRef(props, "open"));
+function onCloseAutoFocus(event: Event): void {
+  emit("closeAutoFocus", event);
+  returnFocus(event);
+}
 
 /** How far the sheet must be pulled before letting go closes it. */
 const DISMISS_PX = 100;

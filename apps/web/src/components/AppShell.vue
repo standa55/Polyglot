@@ -58,6 +58,7 @@
         <DialogContent
           class="fixed inset-y-0 right-0 z-50 flex w-72 max-w-[85vw] flex-col rounded-l-2xl bg-surface text-sidebar-fg shadow-level1 md:hidden"
           :aria-describedby="undefined"
+          @close-auto-focus="returnFocusFromDrawer"
         >
           <!-- The header behind already shows the name: the drawer keeps it for screen readers only. -->
           <div class="flex h-12 items-center justify-end px-3">
@@ -116,6 +117,7 @@ import { PAGE_PATH, pageAt } from "../lib/pages";
 import { t } from "../vue/i18n";
 import type { FirstStepId } from "../client/first-steps";
 import { returnToFirstSteps } from "../vue/first-steps";
+import { useReturnFocus } from "../vue/return-focus";
 import { friendNews } from "../vue/friend-news";
 import { ownMonster } from "../vue/own-monster";
 import { pageTitle, pathTitle } from "../vue/study-way";
@@ -293,6 +295,7 @@ captureEarlyInput();
 watch(ownMonster, showTabIcon, { immediate: true });
 const drawerOpen = ref(false);
 useTouchScrollLock(drawerOpen);
+const returnFocusFromDrawer = useReturnFocus(drawerOpen);
 const { collapsed, dragging, toggle: toggleSidebar, startDrag } = useSidebar();
 
 onMounted(async () => {

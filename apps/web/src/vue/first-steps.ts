@@ -12,5 +12,5 @@ export const STEP_LABEL: Record<FirstStepId, string> = {
 /** For a sheet the list opened: the list is closed by now, so back to its button, which goes away with the last step. */
 export function returnToFirstSteps(event: Event): void {
   event.preventDefault();
-  (document.getElementById("first-steps") ?? document.querySelector("main"))?.focus();
+  (document.getElementById("first-steps") ?? document.querySelector("main"))?.focus({ preventScroll: true });
 }
