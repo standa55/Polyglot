@@ -37,6 +37,6 @@ export const CINEMA_WEEK: SceneGame = {
     give: { en: "Agree on this day", ru: "Договориться на этот день" }[lang],
     secrets: FREE.length,
     answers: DAYS.map((day) => day[lang][0]),
-    days: DAYS.map((day) => ({ short: day[lang][1], plan: day.plan?.[lang] ?? null })),
+    days: DAYS.map((day) => ({ short: day[lang][1], plan: day.plan?.[lang] ?? null, about: day.plan?.en ?? null })),
   }),
 };

@@ -709,7 +709,7 @@ export type SceneGame = { how: string; give: string; secrets: number; answers: s
   | { kind: "shelf"; things: { color: string; size: string; detail: string; inside: string }[] }
   | { kind: "map"; start: string }
   | { kind: "flat"; rooms: { name: string; spots: string[] }[] }
-  | { kind: "week"; days: { short: string; plan: string | null }[] }
+  | { kind: "week"; days: { short: string; plan: string | null; about: string | null }[] }
   | { kind: "stall"; goods: string[][] }
 );
 

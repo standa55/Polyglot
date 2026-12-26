@@ -692,7 +692,8 @@ question or the day, then one floating button.
   something the learner does not; the learner finds it out by asking and acts on it on a board above the answer box (`SceneBoard`): hands
   over a backpack, walks to a house, looks for the keys, pays at the stall, picks an evening. Describing what stands on the screen
   was no game but a translation. Core judges the act, not the model; another secret is dealt each time. What a picture means has to be
-  seen from the picture: an icon beside the backpack went unread. Small talk and family stay plain talk. Audit: `PATH_A1=1 PAGES=pathGames`.
+  seen from the picture: an icon beside the backpack went unread. The boards are drawn scenes (a store room, streets, rooms, a stall, a
+  calendar) in the palette of `styles/picture.css`, not grids of buttons with icons (owner, 2026-12-26: "better pictures"). Small talk and family stay plain talk. Audit: `PATH_A1=1 PAGES=pathGames`.
 - **Everyone has the short route, testers alone the Ascent** (owner, 2026-12-26): without it the page, the menu, the bar and the tab say
   "Short route" (`pathTitle`), the Ascent is named nowhere, and the main button at the end is another route. Until such a learner sets out,
   the menu says Progress and no bar stands over the site. A new text about the plan is read as both of them would: `ACCESS='{"path":"off"}'` in the audit.

@@ -5,7 +5,7 @@
       <div :class="['max-w-[85%] min-w-0 rounded-2xl px-4 py-3 text-base [overflow-wrap:anywhere]', line.role === 'user' ? 'bg-primary-soft text-primary-soft-fg' : 'bg-surface-muted']">
         <span v-if="line.role === 'user'" class="sr-only">{{ t("web.talk.you") }}: </span>
         <template v-if="line.answer !== undefined">
-          <BackpackIcon v-if="game?.kind === 'shelf' && game.things[line.answer]" class="h-18 w-12" v-bind="game.things[line.answer]" />
+          <div v-if="game?.kind === 'shelf' && game.things[line.answer]" class="picture rounded-xl px-2 pt-1 [--tone:var(--slate)]"><BackpackIcon class="h-24 w-18" v-bind="game.things[line.answer]" /></div>
           <p :class="game?.kind === 'shelf' && 'sr-only'">{{ game?.answers[line.answer] }}</p>
         </template>
         <p v-else class="whitespace-pre-line" :lang="lang" v-bind="line.role === 'user' ? {} : READABLE">{{ line.content }}</p>
@@ -35,3 +35,5 @@ defineProps<{ lines: SceneLine[]; lang: string; aims: string[]; game?: SceneGame
 
 const translated = reactive(new Set<number>());
 </script>
+
+<style scoped src="../styles/picture.css"></style>
