@@ -1867,6 +1867,7 @@
   "web.lock.next": "Nächstes Schloss",
   "web.lock.result": "Sofort und ohne Übersetzung geöffnet: {clean} von {total}.",
   "web.lock.remember": "Hinweise zum Merken",
+  "web.lock.sentences": "Sätze aus den Rätseln: {count}",
   "web.lock.wordsHelped": "Wörter zum Merken",
   "web.lock.wordsClean": "Wörter der sofort geöffneten Schlösser: {count}",
   "web.learn.hub.slope.title": "Wörterabfahrt",

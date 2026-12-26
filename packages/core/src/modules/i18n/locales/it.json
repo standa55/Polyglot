@@ -1867,6 +1867,7 @@
   "web.lock.next": "Prossima serratura",
   "web.lock.result": "Aperte al primo colpo e senza traduzione: {clean} su {total}.",
   "web.lock.remember": "Indizi da ricordare",
+  "web.lock.sentences": "Frasi degli indovinelli: {count}",
   "web.lock.wordsHelped": "Parole da ricordare",
   "web.lock.wordsClean": "Parole delle serrature aperte al primo colpo: {count}",
   "web.learn.hub.slope.title": "Discesa di parole",

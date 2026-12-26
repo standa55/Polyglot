@@ -8,11 +8,13 @@
  * 4. A phrase counts as known only at the first try and without the answer, and it is kept at once.
  * 5. A recording that did not come makes this wave a silent one; the next is tried with sound again.
  * 6. A hidden page is quiet, and everything ends with the screen.
+ * 7. The phrase of a wave is saved whole, by its id; one the dictionary has is known from the start, and after the game both are.
  */
 import type { RunPhrase } from "@polyglot/core/run-phrases";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { clientOf, keptIn } from "../../test/client-of";
 import type { Tile } from "../lib/radio/radio";
+import type { Settings } from "../lib/types";
 import { createRadioGame } from "./radio-game";
 import { loadRadio } from "./radio-store";
 
@@ -24,7 +26,7 @@ const PHRASES = ["bread", "milk", "rice", "soup", "fish", "salt", "corn", "meat"
   hints: { en: `the ${word} one` },
 })) as unknown as readonly RunPhrase[];
 
-function visit(heard = async () => true) {
+function visit(heard = async () => true, learnApi = {}) {
   const storage = keptIn(new Map());
   const sound = {
     prepare: vi.fn(),
@@ -42,6 +44,7 @@ function visit(heard = async () => true) {
   const open = vi.fn(() => sound);
   const client = clientOf({
     storage,
+    learnApi: { savedGamePhrases: async () => ({ ids: [] }), ...learnApi },
     radios: { open },
     gameBooks: { phrases: async () => PHRASES },
     presence: {
@@ -54,6 +57,7 @@ function visit(heard = async () => true) {
     },
     requests: { send: async () => null },
   });
+  client.settings.change({ learningLangs: ["en"], nativeLang: "en" } as Settings);
   const game = client.open(createRadioGame);
   game.pickLevel("A1");
   return { game, open, sound, storage, show: (here: boolean) => show(here) };
@@ -91,6 +95,22 @@ beforeEach(() => void vi.useFakeTimers());
 afterEach(() => void vi.useRealTimers());
 
 describe("a game of waves", () => {
+  it("saves the phrase of a wave whole, and knows what the dictionary has", async () => {
+    const savedGamePhrases = vi.fn(async (_: string, ids: string[]) => ({ ids: ids.slice(1, 2) }));
+    const saveGamePhrase = vi.fn(async () => ({ entryId: 1 }));
+    const { game } = visit(undefined, { savedGamePhrases, saveGamePhrase });
+    expect(game.phrase()).toBeNull();
+    await game.begin();
+    const ids = game.get().waves.map(({ phrase }) => phrase.id);
+    expect(savedGamePhrases).toHaveBeenCalledExactlyOnceWith("radio", ids);
+    const phrase = game.phrase();
+    expect(phrase).toMatchObject({ id: ids[0], text: `We eat ${ids[0]} at home.`, savable: true });
+    await vi.advanceTimersByTimeAsync(0);
+    await game.phrases.save(phrase?.id ?? "");
+    expect(saveGamePhrase).toHaveBeenCalledExactlyOnceWith("radio", ids[0]);
+    expect([...game.phrases.get().saved].sort()).toEqual(ids.slice(0, 2).sort());
+  });
+
   it("opens the sound inside the tap and catches a voice only when told to", async () => {
     const { game, open, sound } = visit();
     const begun = game.begin();

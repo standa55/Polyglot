@@ -1,5 +1,5 @@
 /**
- * Spec — Crack the code: five locks opened by clues, their words offered after the game, a game left halfway found again.
+ * Spec — Crack the code: five locks opened by clues, their sentences and words offered after the game, a game left halfway found again.
  */
 import { expect, it } from "vitest";
 import { type Answers, expectStory, openScreen, Refusal, type Screen } from "./screen";
@@ -54,6 +54,7 @@ it("opens five locks, with a wrong code, a translation and a code shown", async 
     await back.press(kept().index === 4 ? "web.welcome.finish" : "web.lock.next");
   }
   await back.press("web.translate.save", 1);
+  await back.press("web.translate.save: die Bäckerei");
   back.answer({ "POST /games/lock/phrases": new Refusal(500) });
   await back.press("web.translate.save", 1);
   expectStory(back);

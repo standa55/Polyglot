@@ -63,6 +63,7 @@ focus дом
 + ein Gebäude, in dem Menschen wohnen
 + web.review.front.example
 + Das Haus hat einen kleinen Garten.
++ button "web.translate.save: Das Haus hat einen kleinen Garten."
 + web.explain.helpers
 + das Gebäude
 + button "web.translate.save: das Gebäude"
@@ -109,6 +110,7 @@ focus lost
 - ein Gebäude, in dem Menschen wohnen
 - web.review.front.example
 - Das Haus hat einen kleinen Garten.
+- button "web.translate.save: Das Haus hat einen kleinen Garten."
 - web.explain.helpers
 - das Gebäude
 - button "web.translate.save: das Gebäude"
@@ -161,6 +163,7 @@ focus Flasche
 + ein Gebäude, in dem Menschen wohnen
 + web.review.front.example
 + Das Haus hat einen kleinen Garten.
++ button "web.translate.save: Das Haus hat einen kleinen Garten."
 + web.explain.helpers
 + das Gebäude
 + button "web.translate.save: das Gebäude"
@@ -193,6 +196,7 @@ focus web.snake.next
 - ein Gebäude, in dem Menschen wohnen
 - web.review.front.example
 - Das Haus hat einen kleinen Garten.
+- button "web.translate.save: Das Haus hat einen kleinen Garten."
 - web.explain.helpers
 - das Gebäude
 - button "web.translate.save: das Gebäude"

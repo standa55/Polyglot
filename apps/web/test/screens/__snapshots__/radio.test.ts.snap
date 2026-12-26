@@ -80,6 +80,7 @@ button "web.radio.start"
 > GET /run/audio/a2-idiom-10.mp3
 > GET /run/audio/a2-idiom-6.mp3
 > GET /run/audio/a2-idiom-2.mp3
+> POST /games/radio/phrases/saved {"ids":["a2-idiom-10","a2-confusing-2","a2-collocation-8","a2-phrasal-1","a2-preposition-2","a2-idiom-5"]}
 > scrolls to web.radio.seek(count=3) Мир тесен: я тож
 > scrolls to web.radio.signal.close
 > plays /run/audio/a2-idiom-2.mp3
@@ -191,6 +192,7 @@ focus lost
 - ## web.radio.ask
 + web.radio.shown
 + ## It's a small world: I know him too!
++ button "web.translate.saved: It's a small world: I know him too!" [disabled=true]
 - button "it's"
 - button "world"
 - button "him"
@@ -218,18 +220,14 @@ focus lost
 focus It's a small world: I know him too!
 
 == press web.translate.save
+
+== press web.translate.save (2)
 > POST /games/radio/words {"id":"a2-idiom-10","word":"it's"}
-> POST /practice/steps {"mode":"radio","step":"saved","at":"2026-12-05T10:00:01Z"}
-- button "web.translate.save: it's" [pressed=false]
-+ button "web.translate.saved: it's" [pressed=true]
-
-== press web.translate.save (2)
-> POST /games/radio/words {"id":"a2-idiom-10","word":"a"}
 + alert ""
-+ a: web.common.error
++ it's: web.common.error
 
 == press web.translate.save (2)
-> POST /games/radio/words {"id":"a2-idiom-10","word":"a"}
+> POST /games/radio/words {"id":"a2-idiom-10","word":"it's"}
 
 == press web.radio.next
 > GET /run/audio/a2-grammar-6.mp3
@@ -243,9 +241,10 @@ focus It's a small world: I know him too!
 - button "web.radio.slow"
 - web.radio.shown
 - ## It's a small world: I know him too!
+- button "web.translate.saved: It's a small world: I know him too!" [disabled=true]
 - Мир тесен: я тоже его знаю!
 - web.radio.words
-- button "web.translate.saved: it's" [pressed=true]
+- button "web.translate.save: it's" [pressed=false]
 - button "web.translate.save: a" [pressed=false]
 - button "web.translate.save: small" [pressed=false]
 - button "web.translate.save: world" [pressed=false]
@@ -254,7 +253,7 @@ focus It's a small world: I know him too!
 - button "web.translate.save: him" [pressed=false]
 - button "web.translate.save: too" [pressed=false]
 - alert ""
-- a: web.common.error
+- it's: web.common.error
 - button "web.radio.next"
 + web.radio.seek(count=3)
 + ## Это слишком дорого
@@ -334,6 +333,7 @@ focus web.radio.ask
 - ## web.radio.ask
 + web.snake.solved
 + ## It's too expensive.
++ button "web.translate.save: It's too expensive."
 - button "it's"
 - button "too"
 - button "expensive"
@@ -345,11 +345,26 @@ focus web.radio.ask
 - button "web.rules.check"
 - button "web.radio.show"
 + web.radio.words
-+ button "web.translate.saved: it's" [pressed=true]
++ button "web.translate.save: it's" [pressed=false]
 + button "web.translate.save: too" [pressed=false]
 + button "web.translate.save: expensive" [pressed=false]
++ alert ""
++ it's: web.common.error
 + button "web.radio.next"
 focus It's too expensive.
+
+== press web.translate.save: It's too expensive.
+> POST /games/radio/phrases {"id":"a2-confusing-2"}
++ alert ""
++ web.common.error
+
+== press web.translate.save: It's too expensive.
+> POST /games/radio/phrases {"id":"a2-confusing-2"}
+> POST /practice/steps {"mode":"radio","step":"saved","at":"2026-12-05T10:00:02Z"}
+- button "web.translate.save: It's too expensive."
++ button "web.translate.saved: It's too expensive." [disabled=true]
+- alert ""
+- web.common.error
 
 == press web.radio.next
 > GET /run/audio/a2-collocation-9.mp3
@@ -364,11 +379,14 @@ focus It's too expensive.
 - button "web.radio.slow"
 - web.snake.solved
 - ## It's too expensive.
+- button "web.translate.saved: It's too expensive." [disabled=true]
 - Это слишком дорого
 - web.radio.words
-- button "web.translate.saved: it's" [pressed=true]
+- button "web.translate.save: it's" [pressed=false]
 - button "web.translate.save: too" [pressed=false]
 - button "web.translate.save: expensive" [pressed=false]
+- alert ""
+- it's: web.common.error
 - button "web.radio.next"
 + web.radio.seek(count=3)
 + ## На прошлой неделе я простудился
@@ -458,6 +476,7 @@ focus web.radio.ask
 - ## web.radio.ask
 + web.snake.solved
 + ## I caught a cold last week.
++ button "web.translate.save: I caught a cold last week."
 - button "I"
 - button "caught"
 - button "a"
@@ -481,8 +500,6 @@ focus web.radio.ask
 + button "web.translate.save: cold" [pressed=false]
 + button "web.translate.save: last" [pressed=false]
 + button "web.translate.save: week" [pressed=false]
-+ alert ""
-+ a: web.common.error
 + button "web.radio.next"
 focus I caught a cold last week.
 
@@ -501,6 +518,7 @@ focus I caught a cold last week.
 - button "web.radio.slow"
 - web.snake.solved
 - ## I caught a cold last week.
+- button "web.translate.save: I caught a cold last week."
 - На прошлой неделе я простудился
 - web.radio.words
 - button "web.translate.save: I" [pressed=false]
@@ -509,8 +527,6 @@ focus I caught a cold last week.
 - button "web.translate.save: cold" [pressed=false]
 - button "web.translate.save: last" [pressed=false]
 - button "web.translate.save: week" [pressed=false]
-- alert ""
-- a: web.common.error
 - button "web.radio.next"
 + web.radio.seek(count=4)
 + ## Не сдавайся! У тебя получится
@@ -608,6 +624,7 @@ focus web.radio.ask
 - ## web.radio.ask
 + web.snake.solved
 + ## Don't give up! You can do it.
++ button "web.translate.save: Don't give up! You can do it."
 - button "don't"
 - button "give"
 - button "up"
@@ -651,6 +668,7 @@ focus Don't give up! You can do it.
 - button "web.radio.slow"
 - web.snake.solved
 - ## Don't give up! You can do it.
+- button "web.translate.save: Don't give up! You can do it."
 - Не сдавайся! У тебя получится
 - web.radio.words
 - button "web.translate.save: don't" [pressed=false]
@@ -756,6 +774,7 @@ focus web.radio.ask
 - ## web.radio.ask
 + web.snake.solved
 + ## This song is by the Beatles.
++ button "web.translate.save: This song is by the Beatles."
 - button "this"
 - button "song"
 - button "is"
@@ -796,6 +815,7 @@ focus This song is by the Beatles.
 - button "web.radio.slow"
 - web.snake.solved
 - ## This song is by the Beatles.
+- button "web.translate.save: This song is by the Beatles."
 - Это песня «Битлз»
 - web.radio.words
 - button "web.translate.save: this" [pressed=false]
@@ -891,6 +911,7 @@ focus web.radio.ask
 - ## web.radio.ask
 + web.snake.solved
 + ## Better late than never.
++ button "web.translate.save: Better late than never."
 - button "better"
 - button "late"
 - button "than"
@@ -921,12 +942,12 @@ focus Better late than never.
 - button "web.radio.slow"
 - web.snake.solved
 - ## Better late than never.
+- button "web.translate.save: Better late than never."
 + ## web.radio.done
 + ### web.run.missed
 + It's a small world: I know him too!
 + Мир тесен: я тоже его знаю!
 + button "web.audio.listenLabel(text=It's a small world: I know him too!)"
-+ button "web.translate.saved: It's a small world: I know him too!" [disabled=true]
 + Have you ever tried sushi?
 + Ты когда-нибудь пробовал суши?
 + button "web.audio.listenLabel(text=Have you ever tried sushi?)"
@@ -951,7 +972,6 @@ focus Better late than never.
 + It's too expensive.
 + Это слишком дорого
 + button "web.audio.listenLabel(text=It's too expensive.)"
-+ button "web.translate.save: It's too expensive."
 + I caught a cold last week.
 + На прошлой неделе я простудился
 + button "web.audio.listenLabel(text=I caught a cold last week.)"
@@ -1035,6 +1055,7 @@ button "web.radio.start"
 > GET /run/audio/b1-phrasal-9.mp3
 > GET /run/audio/b1-irregular-5.mp3
 > GET /run/audio/b1-grammar-4.mp3
+> POST /games/radio/phrases/saved {"ids":["b1-phrasal-9","b1-preposition-2","b1-phrasal-7","b1-collocation-6","b1-31","b1-preposition-6"]}
 > scrolls to web.radio.seek(count=3) Он забрал меня и
 > scrolls to web.radio.signal.someone
 - web.radio.needsSound
@@ -1143,6 +1164,7 @@ button "web.radio.start"
 
 == press web.radio.start
 > POST /practice/steps {"mode":"radio","step":"started","at":"2026-12-05T10:00:00Z"}
+> POST /games/radio/phrases/saved {"ids":["a2-idiom-10","a2-confusing-2","a2-collocation-8","a2-phrasal-1","a2-preposition-2","a2-idiom-5"]}
 > scrolls to web.radio.seek(count=3) Мир тесен: я тож
 > scrolls to web.radio.signal.close it's …
 - web.radio.needsSound
@@ -1246,6 +1268,7 @@ focus web.radio.ask.mute
 - ## web.radio.ask.mute
 + web.radio.shown
 + ## It's a small world: I know him too!
++ button "web.translate.saved: It's a small world: I know him too!" [disabled=true]
 - button "world"
 - button "him"
 - button "I"
@@ -1278,6 +1301,7 @@ focus It's a small world: I know him too!
 - web.radio.signal.caught
 - web.radio.shown
 - ## It's a small world: I know him too!
+- button "web.translate.saved: It's a small world: I know him too!" [disabled=true]
 - Мир тесен: я тоже его знаю!
 - web.radio.words
 - button "web.translate.save: it's" [pressed=false]

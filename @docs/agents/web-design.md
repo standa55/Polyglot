@@ -517,6 +517,8 @@ Help never costs work: a hint keeps the letters that are right, and each further
 Wherever the app shows or suggests a word in a studied language, it can be saved to the dictionary right there, in every part of the app (owner, 2026-12-25).
 After a game every word or phrase that is not in the dictionary has its own Save on its row (`GameSave`), in every game: hidden behind a
 tap on the word, it was not found (owner, 2026-12-24). Pressed, it stays and says "Saved". `GamePhrases` lists what a game with phrases of its own brought.
+Whole sentences are kept the same way, to talk them over with the mentor later (owner, 2026-12-26). Inside running text the button is `RoundSave`,
+right after what it saves.
 Every game ends with one quiet step beside "Play again" (`GameNext`, the rule in `lib/game-next.ts`): back to the day's plan it was opened from, else
 the missed words in another word game, else another game open to the learner. Never an activity, and never more than one.
 Nothing makes the learner wait: a finished or skipped word leaves by itself, sooner on a tap, and stays only while it is open.
@@ -543,7 +545,7 @@ translation, save), `GameHistory` (a fold under the game with every word played 
 "Explain it to the monster" (`ExplainView`) is an ordinary card: the word, the monster with its speech bubble (the only status
 line) and `ComposerCard`, whose placeholder is a way to begin. The bubble's first words name the language to answer in, with its flag. Every judged answer,
 guessed or not, ends the word: the learner's text (`TalkTranscript`), then words from the monster: the verdict with one guess; one better word
-("Instead of X:", never a word they already used); how a dictionary puts it; one short sentence with the word; two words that make this one easier to describe. Each word is one line: the word, a small
+("Instead of X:", never a word they already used); how a dictionary puts it; one short sentence with the word and its own Save; two words that make this one easier to describe. Each word is one line: the word, a small
 round blue Save (`SuggestedWord`), its translation. No explanations of the difference: that was "too many words" (owner, 2026-12-25). Never grammar
 or punctuation: dictation makes slips of its own (owner, 2026-12-25). Then only "Next word". One description and one answer a word, no chat under it: the owner asked that it never grows (2026-12-24).
 The box empties on sending, but a text not judged yet comes back when the page is opened again; the save button stands by the word. Voice and typing work as everywhere else.
@@ -570,7 +572,8 @@ follows from them. A game is five locks: four of the twelve small riddles (who, 
 one with digits. A riddle does not come again while others are left; the device remembers which were told. One that was solved ends with a sentence of its own. On a riddle's lock all the words stay in sight, because it is solved by ruling them out; digits turn on dials by
 arrows, a finger, the arrow keys or a typed digit. Both are the same steel padlock (`LockBody`). Tries are not limited: a wrong code
 points at the first clue it breaks. Translations open one by one, the words on the lock by a button of their own; asking for
-either is help, and those locks come back at the end as clues to remember. Every clue of a riddle has a `SpeakButton`; its place is taken from
+either is help, and those locks come back at the end as clues to remember. Every sentence of a riddle has its Save there: the clues to remember
+in sight, the rest in a fold, never during the riddle, where one more button in a row pushed the lock down a phone. Every clue of a riddle has a `SpeakButton`; its place is taken from
 the row's gaps, so that the lock does not move further down a phone. After the game the words of the riddles stand under the choices for the
 next one, each with its own Save and sound: those of the locks that needed help in sight, the rest in a fold. A new sentence must need understanding, not
 one known word, and numbers in a clue are always words.
@@ -582,7 +585,7 @@ and tells what it was about; there is no hurry and no fail. The search and the c
 not cut short, the noise melts away around it, it says its phrase once more, and what was looked for stays above the words.
 What is looked for stands in a tinted panel in bold, the same one before and after the catch (owner, 2026-12-26). The start is one short line and
 "Turn your sound on"; without sound, or when a recording did not load, a voice shows some of its words instead. A wrong word is struck out, never
-counted; the end names no score, only the phrases to remember. Every word of a caught phrase saves on a tap (the chip's own mark says so).
+counted; the end names no score, only the phrases to remember. A caught phrase has a round Save right after it; every word of it saves on a tap (the chip's own mark says so).
 A right answer turns its panel green with a large tick; an opened answer stays grey (owner, 2026-12-26: success was not seen).
 The clue, the dial, the knob and the button are in sight together on every phone. A caught wave leaves the dial and "Listen", "Slowly" there, on a
 shorter phone only the two buttons, or the words would not fit the screen.

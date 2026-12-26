@@ -1061,6 +1061,7 @@ focus web.welcome.finish
 
 == press web.welcome.finish
 > POST /practice/steps {"mode":"lock","step":"finished","at":"2026-12-05T10:00:01Z"}
+> POST /games/lock/phrases/saved {"ids":["de-interview-1","de-interview-14","de-interview-35","de-interview-11","de-interview-15","de-doctor-14","de-doctor-13","de-doctor-0","de-doctor-25","de-doctor-17","de-parcel-6","de-parcel-12","de-parcel-13","de-parcel-33","de-parcel-17","de-flat-3","de-flat-5","de-flat-13","de-flat-11","de-flat-16"]}
 > POST /games/lock/phrases/saved {"ids":["de-interview-0-0","de-interview-0-1","de-interview-0-2","de-interview-0-3","de-interview-1-0","de-interview-1-1","de-interview-1-2","de-interview-1-3","de-interview-2-0","de-interview-2-1","de-interview-2-2","de-interview-2-3","de-doctor-0-0","de-doctor-0-1","de-doctor-0-2","de-doctor-0-3","de-doctor-1-0","de-doctor-1-1","de-doctor-1-2","de-doctor-1-3","de-doctor-2-0","de-doctor-2-1","de-doctor-2-2","de-doctor-2-3","de-parcel-0-0","de-parcel-0-1","de-parcel-0-2","de-parcel-0-3","de-parcel-1-0","de-parcel-1-1","de-parcel-1-2","de-parcel-1-3","de-parcel-2-0","de-parcel-2-1","de-parcel-2-2","de-parcel-2-3","de-flat-0-0","de-flat-0-1","de-flat-0-2","de-flat-0-3","de-flat-1-0","de-flat-1-1","de-flat-1-2","de-flat-1-3","de-flat-2-0","de-flat-2-1","de-flat-2-2","de-flat-2-3"]}
 - web.welcome.step(current=5, total=5)
 - button "web.games.language: Deutsch" [expanded=false]
@@ -1083,7 +1084,87 @@ focus web.welcome.finish
 + ## web.snake.done
 + web.lock.result(clean=3, total=5)
 + ### web.lock.remember
-+ Dort riecht es nach frischem Brot.Там пахнет свежим хлебом.
++ Dort riecht es nach frischem Brot.
++ Там пахнет свежим хлебом.
++ button "web.audio.listenLabel(text=Dort riecht es nach frischem Brot.)" [busy=false]
++ button "web.translate.saved: Dort riecht es nach frischem Brot." [disabled=true]
++ button "web.lock.sentences(count=19)"
++ Toms Fahrrad ist kaputt, also kann er es nicht nehmen.
++ Велосипед Тома сломан, поэтому на нём он не ездит.
++ button "web.audio.listenLabel(text=Toms Fahrrad ist kaputt, also kann er es nicht nehmen.)" [busy=false]
++ button "web.translate.save: Toms Fahrrad ist kaputt, also kann er es nicht nehmen."
++ Tom fährt nicht mit dem Roller.
++ Том ездит не на самокате.
++ button "web.audio.listenLabel(text=Tom fährt nicht mit dem Roller.)" [busy=false]
++ button "web.translate.save: Tom fährt nicht mit dem Roller."
++ Unterwegs sieht Tom die Stadt.
++ По дороге Том видит город.
++ button "web.audio.listenLabel(text=Unterwegs sieht Tom die Stadt.)" [busy=false]
++ button "web.translate.save: Unterwegs sieht Tom die Stadt."
++ Die Bäckerei hat nur jemanden gesucht, der Auto fahren kann.
++ Пекарня искала только того, кто умеет водить машину.
++ button "web.audio.listenLabel(text=Die Bäckerei hat nur jemanden gesucht, der Auto fahren kann.)" [busy=false]
++ button "web.translate.save: Die Bäckerei hat nur jemanden gesucht, der Auto fahren kann."
++ Die Schmerzen dauern schon länger als eine Woche.
++ Боль длится дольше недели.
++ button "web.audio.listenLabel(text=Die Schmerzen dauern schon länger als eine Woche.)" [busy=false]
++ button "web.translate.save: Die Schmerzen dauern schon länger als eine Woche."
++ Weder Tee noch Tabletten helfen.
++ Не помогут ни чай, ни таблетки.
++ button "web.audio.listenLabel(text=Weder Tee noch Tabletten helfen.)" [busy=false]
++ button "web.translate.save: Weder Tee noch Tabletten helfen."
++ Dem Patienten fällt das Gehen schwer.
++ Пациенту трудно ходить.
++ button "web.audio.listenLabel(text=Dem Patienten fällt das Gehen schwer.)" [busy=false]
++ button "web.translate.save: Dem Patienten fällt das Gehen schwer."
++ Es ist nicht der Rücken.
++ Болит не спина.
++ button "web.audio.listenLabel(text=Es ist nicht der Rücken.)" [busy=false]
++ button "web.translate.save: Es ist nicht der Rücken."
++ Mit einem kranken Bein darf man keine Gymnastik machen.
++ С больной ногой нельзя делать зарядку.
++ button "web.audio.listenLabel(text=Mit einem kranken Bein darf man keine Gymnastik machen.)" [busy=false]
++ button "web.translate.save: Mit einem kranken Bein darf man keine Gymnastik machen."
++ Man stellt Blumen hinein.
++ В эту вещь ставят цветы.
++ button "web.audio.listenLabel(text=Man stellt Blumen hinein.)" [busy=false]
++ button "web.translate.save: Man stellt Blumen hinein."
++ Das Paket ist entweder vom Onkel oder von der Schwester.
++ Посылка либо от дяди, либо от сестры.
++ button "web.audio.listenLabel(text=Das Paket ist entweder vom Onkel oder von der Schwester.)" [busy=false]
++ button "web.translate.save: Das Paket ist entweder vom Onkel oder von der Schwester."
++ Das Paket ist weder vor der Tür noch im Supermarkt.
++ Посылка не под дверью и не в супермаркете.
++ button "web.audio.listenLabel(text=Das Paket ist weder vor der Tür noch im Supermarkt.)" [busy=false]
++ button "web.translate.save: Das Paket ist weder vor der Tür noch im Supermarkt."
++ Das Paket ist nicht auf der Post.
++ Посылка не на почте.
++ button "web.audio.listenLabel(text=Das Paket ist nicht auf der Post.)" [busy=false]
++ button "web.translate.save: Das Paket ist nicht auf der Post."
++ Der Nachbar nimmt nie Pakete vom Onkel an.
++ Сосед никогда не берёт посылки от дяди.
++ button "web.audio.listenLabel(text=Der Nachbar nimmt nie Pakete vom Onkel an.)" [busy=false]
++ button "web.translate.save: Der Nachbar nimmt nie Pakete vom Onkel an."
++ Wenn ein Spiel ist, wird es dort sehr laut.
++ Когда там матч, бывает очень шумно.
++ button "web.audio.listenLabel(text=Wenn ein Spiel ist, wird es dort sehr laut.)" [busy=false]
++ button "web.translate.save: Wenn ein Spiel ist, wird es dort sehr laut."
++ Deshalb ist es in der Wohnung kalt.
++ Из-за этого в квартире холодно.
++ button "web.audio.listenLabel(text=Deshalb ist es in der Wohnung kalt.)" [busy=false]
++ button "web.translate.save: Deshalb ist es in der Wohnung kalt."
++ Kaputt ist weder der Kühlschrank noch das Fenster.
++ Чинить нужно не холодильник и не окно.
++ button "web.audio.listenLabel(text=Kaputt ist weder der Kühlschrank noch das Fenster.)" [busy=false]
++ button "web.translate.save: Kaputt ist weder der Kühlschrank noch das Fenster."
++ Danach wird es wärmer.
++ После этого становится теплее.
++ button "web.audio.listenLabel(text=Danach wird es wärmer.)" [busy=false]
++ button "web.translate.save: Danach wird es wärmer."
++ Im Winter zieht niemand in eine Wohnung ohne Heizung.
++ Зимой никто не въезжает в квартиру без отопления.
++ button "web.audio.listenLabel(text=Im Winter zieht niemand in eine Wohnung ohne Heizung.)" [busy=false]
++ button "web.translate.save: Im Winter zieht niemand in eine Wohnung ohne Heizung."
 + button "Deutsch" [pressed=true]
 + button "English" [pressed=false]
 + button "web.feed.allLangs" [pressed=false]
@@ -1292,6 +1373,12 @@ focus web.welcome.finish
 focus web.snake.done
 
 == press web.translate.save (2)
+> POST /games/lock/phrases {"id":"de-interview-14"}
+> POST /practice/steps {"mode":"lock","step":"saved","at":"2026-12-05T10:00:01Z"}
+- button "web.translate.save: Toms Fahrrad ist kaputt, also kann er es nicht nehmen."
++ button "web.translate.saved: Toms Fahrrad ist kaputt, also kann er es nicht nehmen." [disabled=true]
+
+== press web.translate.save: die Bäckerei
 > POST /games/lock/phrases {"id":"de-interview-0-1"}
 > POST /practice/steps {"mode":"lock","step":"saved","at":"2026-12-05T10:00:01Z"}
 - button "web.translate.save: die Bäckerei"

@@ -67,6 +67,7 @@ button "web.memes.meaning"
 + → The animal looksПосле he, she, it у глагола есть -s.
 + ### web.memes.natural
 + The animal looks completely fed up, and that is exactly how we all feel on Mondays.
++ button "web.translate.save: The animal looks completely fed up, and that is exactly how we all feel on Mondays."
 + ### web.explain.helpers
 + fed up
 + button "web.translate.save: fed up"
@@ -100,6 +101,7 @@ focus web.memes.next
 - → The animal looksПосле he, she, it у глагола есть -s.
 - ### web.memes.natural
 - The animal looks completely fed up, and that is exactly how we all feel on Mondays.
+- button "web.translate.save: The animal looks completely fed up, and that is exactly how we all feel on Mondays."
 - ### web.explain.helpers
 - fed up
 - button "web.translate.saved: fed up" [disabled=true]
@@ -164,6 +166,7 @@ focus web.memes.task
 + → The animal looksПосле he, she, it у глагола есть -s.
 + ### web.memes.natural
 + The animal looks completely fed up, and that is exactly how we all feel on Mondays.
++ button "web.translate.save: The animal looks completely fed up, and that is exactly how we all feel on Mondays."
 + ### web.explain.helpers
 + fed up
 + button "web.translate.saved: fed up" [disabled=true]
@@ -189,6 +192,7 @@ focus web.memes.next
 - → The animal looksПосле he, she, it у глагола есть -s.
 - ### web.memes.natural
 - The animal looks completely fed up, and that is exactly how we all feel on Mondays.
+- button "web.translate.save: The animal looks completely fed up, and that is exactly how we all feel on Mondays."
 - ### web.explain.helpers
 + ## web.memes.done
 + ### web.memes.words
@@ -278,6 +282,7 @@ button "web.memes.meaning"
 + → The animal looksПосле he, she, it у глагола есть -s.
 + ### web.memes.natural
 + The animal looks completely fed up, and that is exactly how we all feel on Mondays.
++ button "web.translate.save: The animal looks completely fed up, and that is exactly how we all feel on Mondays."
 + ### web.explain.helpers
 + fed up
 + button "web.translate.save: fed up"
@@ -363,6 +368,7 @@ button "web.memes.meaning"
 + → The animal looksПосле he, she, it у глагола есть -s.
 + ### web.memes.natural
 + The animal looks completely fed up, and that is exactly how we all feel on Mondays.
++ button "web.translate.save: The animal looks completely fed up, and that is exactly how we all feel on Mondays."
 + ### web.explain.helpers
 + fed up
 + button "web.translate.save: fed up"

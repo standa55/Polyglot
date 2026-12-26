@@ -1867,6 +1867,7 @@
   "web.lock.next": "Следующий замок",
   "web.lock.result": "Открыто сразу и без перевода: {clean} из {total}.",
   "web.lock.remember": "Эти подсказки стоит запомнить",
+  "web.lock.sentences": "Фразы из загадок: {count}",
   "web.lock.wordsHelped": "Эти слова стоит запомнить",
   "web.lock.wordsClean": "Слова из замков, открытых сразу: {count}",
   "web.learn.hub.slope.title": "Словесный спуск",

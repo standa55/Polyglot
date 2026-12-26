@@ -337,8 +337,10 @@ Six folders, each knowing only what stands above it; `pnpm lint:deps` breaks the
 - The phrases of the run (the radio says them too) and the slope, and the books of "Crack the code" live in `packages/core/src/modules/game-phrases`, because both sides
   read them: the browser plays them (`@polyglot/core/run-phrases`, `/slope-pairs` and their `.json`, `/lock-books`), the server saves one by its id (`saveGamePhrase`), so nobody
   saves free text through a game. After a game `savedGamePhrases` says which ones the dictionary already has.
+  What the AI wrote in "Explain it to the monster" (its example) and in memes (the native speaker's version) has no id: it is saved as text through
+  `saveWordAsCard` with `sentences`, as one translation. A saved sentence is an ordinary entry, so the mentor answers about it from its card.
 
-- "Crack the code" needs the server only to save a word and to say a sentence or a word; it lives in `apps/web/src/lib/code-lock`. `puzzle.ts` makes a lock from a random
+- "Crack the code" needs the server only to save and to say a sentence or a word; it lives in `apps/web/src/lib/code-lock`. `puzzle.ts` makes a lock from a random
   answer: true clues are added until one answer is left, then the needless ones are taken out. Digits: `clues.ts` holds the meaning,
   `sayings.ts` and `numbers.ts` the sentences. Riddles: `stories.ts` holds the meaning of every sentence (`RULES`) and
   `packages/core/src/modules/game-phrases/datasets/lock-books/<lang>.json` the sentence itself **in the same order**, so a sentence is changed in all 11 books and in `RULES` together.
@@ -347,7 +349,7 @@ Six folders, each knowing only what stands above it; `pnpm lint:deps` breaks the
   the learner's words, so nothing is graded; only `started`, `finished` and `saved` are reported. A dial shows a word as its sentence needs it
   ("mit dem Zug"); `dictionary` beside it holds what is saved ("der Zug"), after the pattern of the starter words. The ids a word or a
   sentence is saved or spoken by carry the language (`lockWordId`, `lockSentenceId`), since one game may mix several; the server takes only
-  a language the learner studies. The sentences with digits are made up in the browser and are not spoken. A new language needs `LOCK_LANGS`,
+  a language the learner studies. The sentences with digits are made up in the browser and are neither spoken nor saved. A new language needs `LOCK_LANGS`,
   `sayings.ts`, `numbers.ts` and a book.
 
 ### Friends — `packages/core/src/modules/friends`

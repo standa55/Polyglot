@@ -182,6 +182,8 @@ export interface PlayedPhrase {
   text: string;
   meaning?: { lang: string; text: string };
   example?: string;
-  /** False without a meaning in the learner's own language: there is nothing to put on the card. */
+  /** Made up on the device: nothing can say it aloud. */
+  silent?: boolean;
+  /** False without a meaning in the learner's own language, or without a text the server knows: there is nothing to put on the card. */
   savable: boolean;
 }

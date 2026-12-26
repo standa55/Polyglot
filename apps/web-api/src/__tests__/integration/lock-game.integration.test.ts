@@ -1,10 +1,11 @@
 /**
- * The words and the sound of "Crack the code", end to end: browser → /api/games/lock → core → dictionary or speech.
+ * The words, the sentences and the sound of "Crack the code", end to end: browser → /api/games/lock → core → dictionary or speech.
  *
  * Spec:
  * - A word of a lock is saved in the form a dictionary holds, with the learner's own language as its translation; saving it
  *   again finds the same entry, and the game then knows it. One request may ask about words of several languages.
- * - Its text comes from the game's books: an unknown id or a sentence's id saves nothing.
+ * - A sentence of a riddle is saved too, whole, with the same sentence in the learner's language; the mentor then talks about it.
+ * - Every text comes from the game's books: an unknown id saves nothing.
  * - A language the learner does not study, or their own one, is neither saved nor spoken.
  * - A sentence and a word are spoken from the books too. Without pronunciation in the plan the answer is "locked" and nothing is synthesised.
  */
@@ -54,11 +55,54 @@ describe("the words of a lock in the dictionary (integration)", () => {
     expect((await browser.post(`${PHRASES}/saved`, asked)).body).toEqual({ ids: [KITCHEN, "cs-home-2-0"] });
   });
 
-  it("saves nothing for an unknown id, a sentence, a language not studied, one's own language or a visitor", async () => {
+  // @business An interesting sentence from a game is kept too, to talk it over with the mentor later.
+  it("saves a sentence once, and the mentor answers about it", async () => {
+    const generateChat = vi.fn().mockResolvedValue("Passive voice.");
+    const harness = await createWebHarness((base) => ({
+      ai: { ...base.ai, generateChat },
+      featureAccess: { ...base.featureAccess, checkFeatureAccess: async () => ({ hasAccess: true }) },
+    }));
+    const userId = await arrangeWebLearner(uniqueTelegramId(), { learningLangs: ["de"] });
+    const browser = harness.as(userId);
+
+    const response = await browser.post(PHRASES, { id: "de-home-8" });
+    expect(response.status).toBe(200);
+    const { entryId } = response.body as { entryId: number };
+    expect(await vocabularyRepository.findById(entryId)).toMatchObject({
+      original: "Dort wird gekocht.",
+      inputType: "sentence",
+      nativeMeaning: "Там готовят еду.",
+    });
+    // One of those that rule out a word of the lock.
+    const denial = await browser.post(PHRASES, { id: "de-home-24" });
+    expect(await vocabularyRepository.findById((denial.body as { entryId: number }).entryId)).toMatchObject({
+      original: "Es war nicht die Großmutter.",
+      nativeMeaning: "Это не бабушка.",
+    });
+    expect((await browser.post(PHRASES, { id: "de-home-8" })).body).toEqual({ entryId });
+    expect((await browser.post(`${PHRASES}/saved`, { ids: ["de-home-8", "de-home-9"] })).body).toEqual({
+      ids: ["de-home-8"],
+    });
+
+    const asked = await browser.post(`/api/dictionary/${entryId}/mentor`, { question: "Why wird?" });
+    expect(asked).toMatchObject({ status: 200, body: { answer: "Passive voice." } });
+    expect(JSON.stringify(generateChat.mock.calls[0]?.[0])).toContain("Dort wird gekocht.");
+  });
+
+  it("saves nothing for an unknown id, a language not studied, one's own language or a visitor", async () => {
     const harness = await createWebHarness();
     const userId = await arrangeWebLearner(uniqueTelegramId(), { nativeLang: "ru", learningLangs: ["de", "ru"] });
     const browser = harness.as(userId);
-    for (const id of ["de-home-2-9", "de-home-0", "sk-home-2-0", "fr-home-2-0", "ru-home-2-0", "der Tisch"])
+    for (const id of [
+      "de-home-2-9",
+      "de-home-36",
+      "sk-home-2-0",
+      "fr-home-2-0",
+      "fr-home-0",
+      "ru-home-0",
+      "ru-home-2-0",
+      "der Tisch",
+    ])
       expect((await browser.post(PHRASES, { id })).status, id).toBe(404);
     expect(await vocabularyRepository.findByUser(userId)).toEqual([]);
     expect((await harness.anonymous().post(PHRASES, { id: KITCHEN })).status).toBe(401);

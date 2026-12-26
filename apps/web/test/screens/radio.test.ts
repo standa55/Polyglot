@@ -1,4 +1,4 @@
-/** Spec — Wave: the wanted voice found among several by ear, its phrase put together from tiles, the words kept; by reading alone with the sound off. */
+/** Spec — Wave: the wanted voice found among several by ear, its phrase put together from tiles, the phrase and its words kept; by reading alone with the sound off. */
 import { expect, it } from "vitest";
 import {
   type Answers,
@@ -102,6 +102,12 @@ it("catches six waves: wrong first, slowly, given up, and keeps their words", as
     );
     await screen.press("web.rules.check");
     if (!screen.has("web.radio.words")) await screen.press("web.radio.show");
+    if (wave === 1) {
+      screen.answer({ "POST /games/radio/phrases": new Refusal(500) });
+      await screen.press(`web.translate.save: ${said}`);
+      screen.answer({ "POST /games/radio/phrases": { entryId: 904 } });
+      await screen.press(`web.translate.save: ${said}`);
+    }
     await screen.press(wave === 5 ? "web.welcome.finish" : "web.radio.next");
   }
   await screen.press("web.audio.listen");

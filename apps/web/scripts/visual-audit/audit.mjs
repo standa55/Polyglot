@@ -859,6 +859,9 @@ async function lockWalk(page, shot) {
     if (left === 5) await check("open");
     await next.click();
   }
+  // The sentences of the riddles, folded.
+  await page.locator("section .card details > summary").click();
+  await check("sentences");
   // The words of the locks, each with its own Save.
   const save = page.locator("section .card li:has(.btn-icon)").last().locator("button").last();
   await save.click();
@@ -969,6 +972,10 @@ async function radioWalk(page, shot) {
 
   await search("keys");
   await form.locator(".btn-secondary").click();
+  // The first phrase is in the dictionary already; this one is kept whole.
+  const keep = page.locator(".game h2 + button");
+  await keep.click();
+  if ((await keep.getAttribute("aria-disabled")) !== "true") throw new Error("the phrase of a wave was not saved at the press");
   await check("shown");
   await next.click();
 

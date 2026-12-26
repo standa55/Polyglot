@@ -107,12 +107,7 @@
             <p class="text-base text-ink-muted">{{ t("web.lock.result", { clean: game.clean(), total: LOCKS_PER_GAME }) }}</p>
           </div>
         </div>
-        <div v-if="toRemember.length > 0" class="space-y-2">
-          <h3 class="text-xl font-semibold">{{ t("web.lock.remember") }}</h3>
-          <ul class="divide-y divide-line">
-            <li v-for="(clue, i) in toRemember" :key="i" class="py-3"><ClueText :clue="clue" :into="into" translated /></li>
-          </ul>
-        </div>
+        <GamePhrases game="lock" :titles="SENTENCE_TITLES" :missed="sentences.helped" :right="sentences.rest" :audio="game.speech(game.playedLang())" />
       </template>
       <div v-else class="flex items-center gap-4">
         <MonsterFigure class="h-20 shrink-0" :monster="ownMonster" face="think" />
@@ -173,7 +168,7 @@ const into = computed(game.into);
 const story = computed(game.story);
 const clues = computed(game.clues);
 const words = computed(game.words);
-const toRemember = computed(game.toRemember);
+const sentences = computed(game.sentences);
 const level = computed(() => game.get().saved.level);
 const index = computed(() => game.get().saved.index);
 onMounted(game.resume);
@@ -181,6 +176,7 @@ onMounted(game.resume);
 const heading = useTemplateRef<HTMLElement>("heading");
 const clueRows = useTemplateRef<HTMLElement[]>("clueRows");
 const nextButton = useTemplateRef<HTMLElement>("nextButton");
+const SENTENCE_TITLES = { missed: "web.lock.remember", right: "web.lock.sentences" };
 const WORD_TITLES = { missed: "web.lock.wordsHelped", right: "web.lock.wordsClean" };
 
 /** The clue whose sound did not come, and why. */
