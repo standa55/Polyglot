@@ -1,5 +1,5 @@
 import type { ServiceContainer } from "../../ports/container.js";
-import type { SourceUsage } from "../../ports/vocabulary.repository.js";
+import type { Example, SourceUsage } from "../../ports/vocabulary.repository.js";
 import { type EnrichSavedEntryDeps, enrichSavedEntry } from "./enrich-saved-entry.js";
 
 export type SaveReadyEntryDeps = EnrichSavedEntryDeps & Pick<ServiceContainer, "vocabularyDictionaryRepository">;
@@ -13,7 +13,7 @@ export interface ReadyEntry {
   /** The note about the word, for one whose explanation and examples were prepared in advance. */
   sourceUsage?: SourceUsage;
   /** The learner's own language first: it is also the entry's short meaning. */
-  translations: readonly { lang: string; text: string }[];
+  translations: readonly { lang: string; text: string; examples?: Example[] }[];
   plan?: string;
 }
 
@@ -36,7 +36,8 @@ export async function keepReadyEntry(
   const source = deps.languageCache.getLang(lang);
   const translations = input.translations.flatMap((translation) => {
     const target = deps.languageCache.getLang(translation.lang);
-    return target ? [{ targetLangId: target.id, text: translation.text, details: { synonyms: [], examples: [] } }] : [];
+    const details = { synonyms: [], examples: translation.examples ?? [] };
+    return target ? [{ targetLangId: target.id, text: translation.text, details }] : [];
   });
   const [first] = translations;
   if (!source || !first) return null;

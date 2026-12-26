@@ -861,7 +861,7 @@ export interface WordOfDay {
   id: number;
   lang: string;
   text: string;
-  translations: { lang: string; text: string }[];
+  translations: { lang: string; text: string; example: string }[];
   meaning: string;
   example: { target: string; native: string };
   entryId: number | null;

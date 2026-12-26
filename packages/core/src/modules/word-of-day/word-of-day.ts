@@ -19,8 +19,8 @@ export interface WordOfDay {
   id: number;
   lang: string;
   text: string;
-  /** The native language first, then the others the learner studies. */
-  translations: { lang: string; text: string }[];
+  /** The native language first, then the others the learner studies; each with the example sentence in that language. */
+  translations: { lang: string; text: string; example: string }[];
   /** What the word means, in the native language. */
   meaning: string;
   example: { target: string; native: string };
@@ -123,7 +123,11 @@ export async function saveWordOfDay(
     text,
     lang,
     inputType: "word",
-    translations,
+    // The native sentence already stands beside the word's own example, in `sourceUsage`.
+    translations: translations.map(({ example: sentence, ...translation }, i) => ({
+      ...translation,
+      examples: i > 0 && sentence ? [{ context: "", target: sentence, native: example.native }] : [],
+    })),
     sourceUsage: { explanation: meaning, synonyms: [], examples: [{ context: "", ...example }] },
   });
   return kept?.entryId ?? null;
@@ -135,7 +139,7 @@ function inLanguages(row: DailyWord, lang: string, settings: UserLanguageSetting
   if (!text || !row.texts[nativeLang] || lang === nativeLang) return null;
   const translations = [...new Set([nativeLang, ...learningLangs])].flatMap((code) => {
     const translation = code === lang ? undefined : row.texts[code];
-    return translation ? [{ lang: code, text: translation }] : [];
+    return translation ? [{ lang: code, text: translation, example: row.examples[code] ?? "" }] : [];
   });
   return {
     id: row.id,

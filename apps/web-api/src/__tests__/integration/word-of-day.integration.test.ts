@@ -5,6 +5,7 @@
  * - The learner gets a word of their level with its translation, meaning and example, and the same one when asked again.
  * - A word already in the dictionary (in either direction, removed too) or already looked up is not shown.
  * - Saving puts the prepared card into the dictionary once and asks the AI for nothing, and the word then comes back as saved.
+ * - With several languages the example is shown, and saved, in each of them.
  * - Seeding again changes nothing; a corrected word is rewritten in place.
  * - A language the learner does not study, an unknown id and a visitor with no session get nothing.
  */
@@ -18,7 +19,7 @@ interface Today {
   id: number;
   lang: string;
   text: string;
-  translations: { lang: string; text: string }[];
+  translations: { lang: string; text: string; example: string }[];
   meaning: string;
   example: { target: string; native: string };
   entryId: number | null;
@@ -50,7 +51,7 @@ describe("word of the day (integration)", () => {
     const row = dailyWordRows().find((candidate) => candidate.level === "C1" && candidate.texts.de === today?.text);
     expect(today).toMatchObject({
       lang: "de",
-      translations: [{ lang: "ru", text: row?.texts.ru }],
+      translations: [{ lang: "ru", text: row?.texts.ru, example: row?.examples.ru }],
       meaning: row?.meanings.ru,
       example: { target: row?.examples.de, native: row?.examples.ru },
       entryId: null,
@@ -71,6 +72,28 @@ describe("word of the day (integration)", () => {
     expect(asked).toEqual([]);
     expect((await browser.post(`/api/word-of-day/${today?.id}/save`, { language: "de" })).body).toEqual({ entryId });
     expect(todayOf(await browser.get("/api/word-of-day"))).toMatchObject({ id: today?.id, entryId });
+  });
+
+  // @business A learner of several languages compares the same sentence in all of them.
+  it("shows and saves the example in every language of the learner", async () => {
+    const harness = await createWebHarness();
+    const userId = await arrangeWebLearner(uniqueTelegramId(), { learningLangs: ["de", "en"] });
+    const browser = harness.as(userId);
+
+    const today = todayOf(await browser.get("/api/word-of-day"));
+    const other = today?.lang === "de" ? "en" : "de";
+    const row = await wordOfDayRepository.findById(today?.id ?? 0);
+    expect(today?.translations).toEqual(
+      ["ru", other].map((lang) => ({ lang, text: row?.texts[lang], example: row?.examples[lang] })),
+    );
+
+    const saved = await browser.post(`/api/word-of-day/${today?.id}/save`, { language: today?.lang });
+    const entry = await vocabularyRepository.findById((saved.body as { entryId: number }).entryId);
+    const examplesOf = (text?: string) => entry?.translations.find((line) => line.text === text)?.details?.examples;
+    expect(examplesOf(row?.texts.ru)).toEqual([]);
+    expect(examplesOf(row?.texts[other])).toEqual([
+      { context: "", target: row?.examples[other], native: row?.examples.ru },
+    ]);
   });
 
   // @business A learner is not taught a word they have already met.

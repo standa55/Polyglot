@@ -456,7 +456,7 @@ mode changes; the visual audit checks this.
 
 The row above the box holds the word of the day on its left (`WordOfDay`, translate mode only): one quiet line in a height that
 is always held, so it can arrive late. A tap opens a `BottomSheet` with the word, its
-translations, meaning, an example and Save.
+translations, meaning, an example in the same languages as the translations, and Save.
 
 ## A photo, translated or for words (`PhotoSheet`)
 
