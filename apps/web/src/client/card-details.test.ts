@@ -19,7 +19,6 @@ const translation = (lang: string, usageNote: string | null = null) => ({
   expressionType: null,
   equivalentNote: null,
   usageNote,
-  connotationWarning: null,
   alternatives: [],
   synonyms: [],
   examples: [],

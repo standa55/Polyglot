@@ -9,7 +9,7 @@ exports[`adds the Google account that comes back in the address 1`] = `
 > GET /auth/config
 > GET /auth/methods
 > GET /extensions
-> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true,"connotationWarning":true}}
+> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true}}
 > POST /auth/link/google {"credential":"t1"}
 > GET /settings
 button "web.beta.labelweb.beta.help"
@@ -57,7 +57,7 @@ exports[`adds the Google account that comes back in the address 2`] = `
 > GET /auth/config
 > GET /auth/methods
 > GET /extensions
-> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true,"connotationWarning":true}}
+> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true}}
 > POST /auth/link/google {"credential":"t1"}
 button "web.beta.labelweb.beta.help"
 # web.settings.title
@@ -162,7 +162,7 @@ exports[`keeps the extension: its connections, its card, what it looked up 1`] =
 > GET /auth/config
 > GET /auth/methods
 > GET /extensions
-> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true,"connotationWarning":true}}
+> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true}}
 button "web.beta.labelweb.beta.help"
 # web.settings.title
 web.settings.interfaceLang
@@ -472,7 +472,7 @@ exports[`lists the ways to sign in, and adds one 1`] = `
 > GET /auth/config
 > GET /auth/methods
 > GET /extensions
-> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true,"connotationWarning":true}}
+> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true}}
 button "web.beta.labelweb.beta.help"
 # web.settings.title
 web.settings.interfaceLang
@@ -531,7 +531,7 @@ exports[`lists the ways to sign in, and adds one 2`] = `
 > GET /auth/config
 > GET /auth/methods
 > GET /extensions
-> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true,"connotationWarning":true}}
+> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true}}
 button "web.beta.labelweb.beta.help"
 # web.settings.title
 web.settings.interfaceLang
@@ -579,7 +579,7 @@ exports[`opens on what was kept, and follows the server until something is chang
 > GET /auth/methods
 > GET /extensions
 > GET /me
-> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true,"connotationWarning":true}}
+> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true}}
 button "web.beta.labelweb.beta.help"
 # web.settings.title
 web.settings.interfaceLang
@@ -629,7 +629,7 @@ exports[`opens, makes and removes test accounts 1`] = `
 > GET /auth/config
 > GET /auth/methods
 > GET /extensions
-> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true,"connotationWarning":true}}
+> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true}}
 button "web.beta.labelweb.beta.help"
 # web.settings.title
 web.settings.interfaceLang
@@ -708,7 +708,7 @@ exports[`opens, makes and removes test accounts 2`] = `
 > GET /auth/config
 > GET /auth/methods
 > GET /extensions
-> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true,"connotationWarning":true}}
+> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true}}
 link "Polyglot Monster. web.nav.translate" [/translate/]
 button "web.nav.collapseMenu" [expanded=true]
 ## web.nav.group.study
@@ -784,7 +784,7 @@ exports[`plans the reminders 1`] = `
 > GET /auth/config
 > GET /auth/methods
 > GET /extensions
-> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true,"connotationWarning":true}}
+> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true}}
 button "web.beta.labelweb.beta.help"
 # web.settings.title
 web.settings.interfaceLang
@@ -1077,7 +1077,7 @@ exports[`saves the languages, and says what is wrong with them 1`] = `
 > GET /auth/config
 > GET /auth/methods
 > GET /extensions
-> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true,"connotationWarning":true}}
+> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true}}
 button "web.beta.labelweb.beta.help"
 # web.settings.title
 web.settings.interfaceLang
@@ -1181,7 +1181,7 @@ exports[`sends a report 1`] = `
 > GET /auth/config
 > GET /auth/methods
 > GET /extensions
-> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true,"connotationWarning":true}}
+> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true}}
 button "web.beta.labelweb.beta.help"
 # web.settings.title
 web.settings.interfaceLang

@@ -261,7 +261,7 @@ exports[`goes through the site by its menu, and back 1`] = `
 > GET /auth/config
 > GET /auth/methods
 > GET /extensions
-> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true,"connotationWarning":true}}
+> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true}}
 link "Polyglot Monster. web.nav.translate" [/translate/]
 button "web.nav.collapseMenu" [expanded=true]
 ## web.nav.group.study
@@ -472,7 +472,7 @@ focus web.nav.openMenu. web.friends.news(n=5)
 > GET /auth/config
 > GET /auth/methods
 > GET /extensions
-> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true,"connotationWarning":true}}
+> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true}}
 - link "web.friends.title. web.friends.news(n=6)" [current=page /friends/]
 + link "web.friends.title. web.friends.news(n=6)" [/friends/]
 - link "web.nav.settings" [/settings/]
@@ -830,7 +830,7 @@ exports[`moves the reminders to the installed app 6`] = `
 > GET /auth/config
 > GET /auth/methods
 > GET /extensions
-> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true,"connotationWarning":true}}
+> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true}}
 button "web.beta.labelweb.beta.help"
 # web.settings.title
 web.settings.interfaceLang
@@ -1505,7 +1505,7 @@ focus web.translate.placeholder
 > GET /auth/config
 > GET /auth/methods
 > GET /extensions
-> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true,"connotationWarning":true}}
+> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true}}
 - link "Polyglot Monster. web.nav.translate" [/translate/]
 - button "web.nav.collapseMenu" [expanded=true]
 - ## web.nav.group.study

@@ -409,7 +409,7 @@ exports[`shows over the page which plans have what was locked 1`] = `
 > GET /auth/methods
 > GET /extensions
 > GET /plan
-> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true,"connotationWarning":true}}
+> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true}}
 button "web.beta.labelweb.beta.help"
 # web.settings.title
 web.settings.interfaceLang
@@ -468,7 +468,7 @@ exports[`shows over the page which plans have what was locked 2`] = `
 > GET /auth/methods
 > GET /extensions
 > GET /plan
-> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true,"connotationWarning":true}}
+> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true}}
 button "web.beta.labelweb.beta.help"
 # web.settings.title
 web.settings.interfaceLang
@@ -553,7 +553,7 @@ exports[`shows over the page which plans have what was locked 3`] = `
 > GET /auth/methods
 > GET /extensions
 > GET /plan
-> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true,"connotationWarning":true}}
+> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true}}
 button "web.beta.labelweb.beta.help"
 # web.settings.title
 web.settings.interfaceLang
@@ -638,7 +638,7 @@ exports[`shows over the page which plans have what was locked 4`] = `
 > GET /auth/config
 > GET /auth/methods
 > GET /extensions
-> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true,"connotationWarning":true}}
+> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true}}
 button "web.beta.labelweb.beta.help"
 # web.settings.title
 web.settings.interfaceLang
@@ -677,7 +677,7 @@ exports[`shows over the page which plans have what was locked 5`] = `
 > GET /auth/methods
 > GET /extensions
 > GET /plan
-> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true,"connotationWarning":true}}
+> POST /template/preview {"fields":{"synonyms":true,"examples":true,"alternatives":false,"equivalentNote":true}}
 button "web.beta.labelweb.beta.help"
 # web.settings.title
 web.settings.interfaceLang

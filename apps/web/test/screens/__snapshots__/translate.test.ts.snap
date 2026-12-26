@@ -527,13 +527,11 @@ focus lost
 + web.template.field.alternatives
 + checkbox "web.template.field.equivalentNote" [checked]
 + web.template.field.equivalentNote
-+ checkbox "web.template.field.connotationWarning" [checked]
-+ web.template.field.connotationWarning
 + button "web.dictionary.close"
 focus web.dictionary.close
 
 == press web.template.field.synonyms
-> PUT /template {"fields":{"synonyms":false,"examples":true,"alternatives":false,"equivalentNote":true,"connotationWarning":true}}
+> PUT /template {"fields":{"synonyms":false,"examples":true,"alternatives":false,"equivalentNote":true}}
 - web.translate.synonyms
 - button "web.translate.searchSynonym(text=Köter)"
 - web.translate.synonyms
@@ -548,7 +546,7 @@ focus web.dictionary.close
 + web.common.error
 
 == press web.template.field.alternatives
-> PUT /template {"fields":{"synonyms":false,"examples":true,"alternatives":true,"equivalentNote":true,"connotationWarning":true}}
+> PUT /template {"fields":{"synonyms":false,"examples":true,"alternatives":true,"equivalentNote":true}}
 + ### web.translate.alternatives
 + пёс
 - checkbox "web.template.field.alternatives" [unchecked]
@@ -557,7 +555,7 @@ focus web.dictionary.close
 + button "web.translate.translateAgain"
 
 == press web.template.field.examples
-> PUT /template {"fields":{"synonyms":false,"examples":false,"alternatives":true,"equivalentNote":true,"connotationWarning":true}}
+> PUT /template {"fields":{"synonyms":false,"examples":false,"alternatives":true,"equivalentNote":true}}
 - Der Hund schläft.
 - Собака спит.
 - Der Hund schläft.
@@ -591,8 +589,6 @@ focus web.dictionary.close
 - web.template.field.alternatives
 - checkbox "web.template.field.equivalentNote" [checked]
 - web.template.field.equivalentNote
-- checkbox "web.template.field.connotationWarning" [checked]
-- web.template.field.connotationWarning
 - alert ""
 - web.common.error
 - web.template.nextCards
@@ -961,7 +957,7 @@ focus lost
 focus web.explore.questionPlaceholder
 
 == press web.explore.explain
-> POST /mentor {"card":{"original":"Hund","sourceLang":"de","targetLangs":["ru","en"],"sentence":false,"emoji":"🐕","nativeMeaning":"собака","unverified":false,"correction":null,"sourceUsage":{"headword":"Hund","explanation":"","synonyms":["Köter"],"examples":[]},"translations":[{"lang":"ru","text":"собака","expressionType":"literal","equivalentNote":null,"usageNote":"Common word.","connotationWarning":null,"alternatives":["пёс"],"synonyms":["пёс","собачка"],"examples":[{"context":"Der Hund schläft.","target":"Der Hund schläft.","native":"Собака спит."},{"context":"Der Hund schläft.","target":"Der Hund schläft.","native":"Собака спит."}]},{"lang":"en","text":"dog","expressionType":"literal","equivalentNote":null,"usageNote":null,"connotationWarning":null,"alternatives":[],"synonyms":["пёс","собачка"],"examples":[]}],"senses":null,"savedEntryId":null,"saveToken":"tok","inputType":"word","context":null,"etymologyEligible":true,"features":{"clarification":true,"mentor":true,"etymology":true},"deferredDetails":["source","en"]},"explain":true,"history":[]}
+> POST /mentor {"card":{"original":"Hund","sourceLang":"de","targetLangs":["ru","en"],"sentence":false,"emoji":"🐕","nativeMeaning":"собака","unverified":false,"correction":null,"sourceUsage":{"headword":"Hund","explanation":"","synonyms":["Köter"],"examples":[]},"translations":[{"lang":"ru","text":"собака","expressionType":"literal","equivalentNote":null,"usageNote":"Common word.","alternatives":["пёс"],"synonyms":["пёс","собачка"],"examples":[{"context":"Der Hund schläft.","target":"Der Hund schläft.","native":"Собака спит."},{"context":"Der Hund schläft.","target":"Der Hund schläft.","native":"Собака спит."}]},{"lang":"en","text":"dog","expressionType":"literal","equivalentNote":null,"usageNote":null,"alternatives":[],"synonyms":["пёс","собачка"],"examples":[]}],"senses":null,"savedEntryId":null,"saveToken":"tok","inputType":"word","context":null,"etymologyEligible":true,"features":{"clarification":true,"mentor":true,"etymology":true},"deferredDetails":["source","en"]},"explain":true,"history":[]}
 + alert ""
 + web.common.error
 "
