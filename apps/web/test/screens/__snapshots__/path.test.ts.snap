@@ -24,7 +24,6 @@ button "web.path.advice.pace(n=10)"
 ### web.path.summary.month
 This month you practised telling stories and explaining the way. The past tense came back more than once: “I went yesterday”.
 button "web.path.program(level=B2)"
-You are between A2 and B1.web.path.goal(level=B2)
 button "web.path.level.change"
 ### Telling it well
 link "Tell a story from your life – web.path.done" [/path/?lang=en&skill=B2.1.1]
@@ -105,7 +104,6 @@ button "web.common.retry"
 + ### web.path.summary.month
 + This month you practised telling stories and explaining the way. The past tense came back more than once: “I went yesterday”.
 + button "web.path.program(level=B2)"
-+ You are between A2 and B1.web.path.goal(level=B2)
 + button "web.path.level.change"
 + ### Telling it well
 + link "Tell a story from your life – web.path.done" [/path/?lang=en&skill=B2.1.1]
@@ -190,7 +188,6 @@ button "web.path.advice.pace(n=10)"
 ### web.path.summary.month
 This month you practised telling stories and explaining the way. The past tense came back more than once: “I went yesterday”.
 button "web.path.program(level=B2)"
-You are between A2 and B1.web.path.goal(level=B2)
 button "web.path.level.change"
 ### Telling it well
 link "Tell a story from your life – web.path.done" [/path/?lang=en&skill=B2.1.1]
@@ -312,7 +309,6 @@ button "web.path.advice.pace(n=10)"
 ### web.path.summary.month
 This month you practised telling stories and explaining the way. The past tense came back more than once: “I went yesterday”.
 button "web.path.program(level=B2)"
-You are between A2 and B1.web.path.goal(level=B2)
 button "web.path.level.change"
 ### Telling it well
 link "Tell a story from your life – web.path.done" [/path/?lang=en&skill=B2.1.1]
@@ -445,7 +441,6 @@ button "web.path.advice.pace(n=10)"
 ### web.path.summary.month
 This month you practised telling stories and explaining the way. The past tense came back more than once: “I went yesterday”.
 button "web.path.program(level=B2)"
-You are between A2 and B1.web.path.goal(level=B2)
 button "web.path.level.change"
 ### Telling it well
 link "Tell a story from your life – web.path.done" [/path/?lang=en&skill=B2.1.1]
@@ -503,7 +498,6 @@ button "web.path.advice.pace(n=10)"
 ### web.path.summary.month
 This month you practised telling stories and explaining the way. The past tense came back more than once: “I went yesterday”.
 button "web.path.program(level=B2)"
-You are between A2 and B1.web.path.goal(level=B2)
 button "web.path.level.change"
 ### Telling it well
 link "Tell a story from your life – web.path.done" [/path/?lang=en&skill=B2.1.1]
@@ -578,7 +572,6 @@ button "web.path.advice.pace(n=10)"
 ### web.path.summary.month
 This month you practised telling stories and explaining the way. The past tense came back more than once: “I went yesterday”.
 button "web.path.program(level=B2)"
-You are between A2 and B1.web.path.goal(level=B2)
 button "web.path.level.change"
 ### Telling it well
 link "Tell a story from your life – web.path.done" [/path/?lang=en&skill=B2.1.1]
@@ -656,7 +649,6 @@ button "web.path.advice.pace(n=10)"
 ### web.path.summary.month
 This month you practised telling stories and explaining the way. The past tense came back more than once: “I went yesterday”.
 button "web.path.program(level=B2)"
-You are between A2 and B1.web.path.goal(level=B2)
 button "web.path.level.change"
 ### Telling it well
 link "Tell a story from your life – web.path.done" [/path/?lang=en&skill=B2.1.1]
@@ -741,7 +733,6 @@ focus web.dictionary.close
 - ### web.path.summary.month
 - This month you practised telling stories and explaining the way. The past tense came back more than once: “I went yesterday”.
 - button "web.path.program(level=B2)"
-- You are between A2 and B1.web.path.goal(level=B2)
 - button "web.path.level.change"
 - ### Telling it well
 - link "Tell a story from your life – web.path.done" [/path/?lang=en&skill=B2.1.1]
@@ -869,7 +860,6 @@ focus web.short.howLong
 + ### web.path.summary.month
 + This month you practised telling stories and explaining the way. The past tense came back more than once: “I went yesterday”.
 + button "web.path.program(level=B2)"
-+ You are between A2 and B1.
 + button "web.path.changeShort"
 + ### Telling it well
 + link "Tell a story from your life – web.path.done" [/path/?lang=en&skill=B2.1.1]
@@ -1028,7 +1018,6 @@ button "web.path.advice.pace(n=10)"
 ### web.path.summary.month
 This month you practised telling stories and explaining the way. The past tense came back more than once: “I went yesterday”.
 button "web.path.program(level=B2)"
-You are between A2 and B1.web.path.goal(level=B2)
 button "web.path.level.change"
 ### Telling it well
 link "Tell a story from your life – web.path.done" [/path/?lang=en&skill=B2.1.1]
@@ -1406,7 +1395,6 @@ focus lost
 + ### web.path.summary.month
 + This month you practised telling stories and explaining the way. The past tense came back more than once: “I went yesterday”.
 + button "web.path.program(level=B2)"
-+ You are between A2 and B1.
 + button "web.path.changeShort"
 + ### Telling it well
 + link "Tell a story from your life – web.path.done" [/path/?lang=en&skill=B2.1.1]
@@ -1698,7 +1686,6 @@ focus web.path.topics.title
 + ### web.path.summary.month
 + This month you practised telling stories and explaining the way. The past tense came back more than once: “I went yesterday”.
 + button "web.path.program(level=B2)"
-+ You are between A2 and B1.web.path.goal(level=B2)
 + button "web.path.level.change"
 + ### Telling it well
 + link "Tell a story from your life – web.path.done" [/path/?lang=de&skill=B2.1.1]
@@ -2775,7 +2762,6 @@ button "web.path.advice.pace(n=10)"
 ### web.path.summary.month
 This month you practised telling stories and explaining the way. The past tense came back more than once: “I went yesterday”.
 button "web.path.program(level=B2)"
-You are between A2 and B1.web.path.goal(level=B2)
 button "web.path.level.change"
 ### Telling it well
 link "Tell a story from your life – web.path.done" [/path/?lang=de&skill=B2.1.1]
@@ -2845,7 +2831,6 @@ button "web.path.advice.pace(n=10)"
 ### web.path.summary.month
 This month you practised telling stories and explaining the way. The past tense came back more than once: “I went yesterday”.
 button "web.path.program(level=B2)"
-You are between A2 and B1.web.path.goal(level=B2)
 button "web.path.level.change"
 ### Telling it well
 link "Tell a story from your life – web.path.done" [/path/?lang=en&skill=B2.1.1]
@@ -2915,7 +2900,6 @@ button "web.path.advice.pace(n=10)"
 ### web.path.summary.month
 This month you practised telling stories and explaining the way. The past tense came back more than once: “I went yesterday”.
 button "web.path.program(level=B2)"
-You are between A2 and B1.web.path.goal(level=B2)
 button "web.path.level.change"
 ### Telling it well
 link "Tell a story from your life – web.path.done" [/path/?lang=de&skill=B2.1.1]
@@ -2985,7 +2969,6 @@ button "web.path.advice.pace(n=10)"
 ### web.path.summary.month
 This month you practised telling stories and explaining the way. The past tense came back more than once: “I went yesterday”.
 button "web.path.program(level=B2)"
-You are between A2 and B1.web.path.goal(level=B2)
 button "web.path.level.change"
 ### Telling it well
 link "Tell a story from your life – web.path.done" [/path/?lang=en&skill=B2.1.1]
@@ -3262,7 +3245,6 @@ focus web.path.settings
 - ### web.path.summary.month
 - This month you practised telling stories and explaining the way. The past tense came back more than once: “I went yesterday”.
 - button "web.path.program(level=B2)"
-- You are between A2 and B1.web.path.goal(level=B2)
 - button "web.path.level.change"
 - ### Telling it well
 - link "Tell a story from your life – web.path.done" [/path/?lang=en&skill=B2.1.1]
@@ -3334,7 +3316,6 @@ focus web.path.settings
 + ### web.path.summary.month
 + This month you practised telling stories and explaining the way. The past tense came back more than once: “I went yesterday”.
 + button "web.path.program(level=B2)"
-+ You are between A2 and B1.web.path.goal(level=B2)
 + button "web.path.level.change"
 + ### Telling it well
 + link "Tell a story from your life – web.path.done" [/path/?lang=en&skill=B2.1.1]
@@ -3434,7 +3415,6 @@ focus web.dictionary.close
 - ### web.path.summary.month
 - This month you practised telling stories and explaining the way. The past tense came back more than once: “I went yesterday”.
 - button "web.path.program(level=B2)"
-- You are between A2 and B1.web.path.goal(level=B2)
 - button "web.path.level.change"
 - ### Telling it well
 - link "Tell a story from your life – web.path.done" [/path/?lang=en&skill=B2.1.1]
@@ -3535,7 +3515,6 @@ focus Gestern (web.path.level.gap) ich ins Kino gegangen.
 + ### web.path.summary.month
 + This month you practised telling stories and explaining the way. The past tense came back more than once: “I went yesterday”.
 + button "web.path.program(level=B2)"
-+ You are between A2 and B1.web.path.goal(level=B2)
 + button "web.path.level.change"
 + ### Telling it well
 + link "Tell a story from your life – web.path.done" [/path/?lang=en&skill=B2.1.1]
@@ -3624,7 +3603,6 @@ focus web.dictionary.close
 - ### web.path.summary.month
 - This month you practised telling stories and explaining the way. The past tense came back more than once: “I went yesterday”.
 - button "web.path.program(level=B2)"
-- You are between A2 and B1.web.path.goal(level=B2)
 - button "web.path.level.change"
 - ### Telling it well
 - link "Tell a story from your life – web.path.done" [/path/?lang=en&skill=B2.1.1]
@@ -3723,7 +3701,6 @@ focus web.path.choice.title
 + ### web.path.summary.month
 + This month you practised telling stories and explaining the way. The past tense came back more than once: “I went yesterday”.
 + button "web.path.program(level=B2)"
-+ You are between A2 and B1.web.path.goal(level=B2)
 + button "web.path.level.change"
 + ### Telling it well
 + link "Tell a story from your life – web.path.done" [/path/?lang=en&skill=B2.1.1]
