@@ -11,6 +11,9 @@ const shared = {
 
 export default defineConfig({
   test: {
+    // Since Node 25 it has a `localStorage` of its own, empty without a file, which would hide the make-believe browser's.
+    // Here and not in the project that needs it: a project's own flags do not reach the workers.
+    poolOptions: { forks: { execArgv: ["--no-experimental-webstorage"] } },
     coverage: {
       provider: "v8",
     },
