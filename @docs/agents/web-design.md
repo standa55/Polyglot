@@ -572,12 +572,18 @@ either is help, and those locks come back at the end as clues to remember. Every
 the row's gaps, so that the lock does not move further down a phone. After the game the words of the riddles stand under the choices for the
 next one, each with its own Save and sound: those of the locks that needed help in sight, the rest in a fold. A new sentence must need understanding, not
 one known word, and numbers in a clue are always words.
-"Radio intercept" (`RadioView`, `RadioSet`) is a steel receiver in an ordinary card. The knob turns by a finger, the arrow keys or the
-buttons beside it, and each of them alone catches every wave; there is no hurry and no fail. It plays in full without sound: the bar shows
-the way and the phrase is put together from its translation, also when one recording did not load. A wrong word is struck out, never
+"Radio intercept" (`RadioView`, `RadioSet`) is a steel receiver in an ordinary card. Three or four voices are on
+the air at once, and the learner is told in their own language what the wanted one says: the search is listening and understanding, not following
+a bar (owner, 2026-12-26: one voice was too easy and had no point). The knob turns by a finger, the arrow keys or the
+buttons beside it, and each of them alone reaches every voice; "Intercept" takes the voice that is heard. A wrong one gets a cross on the dial
+and tells what it was about; there is no hurry and no fail. The search and the caught wave are one broadcast (owner, 2026-12-26): the voice is
+not cut short, the noise melts away around it, it says its phrase once more, and what was looked for stays above the words.
+What is looked for stands in a tinted panel in bold, the same one before and after the catch (owner, 2026-12-26). The start is one short line and
+"Turn your sound on"; without sound, or when a recording did not load, a voice shows some of its words instead. A wrong word is struck out, never
 counted; the end names no score, only the phrases to remember. Every word of a caught phrase saves on a tap (the chip's own mark says so).
 A right answer turns its panel green with a large tick; an opened answer stays grey (owner, 2026-12-26: success was not seen).
-On a phone a caught wave leaves only "Listen" and "Slowly" of the receiver, or the words would not fit the screen.
+The clue, the dial, the knob and the button are in sight together on every phone. A caught wave leaves the dial and "Listen", "Slowly" there, on a
+shorter phone only the two buttons, or the words would not fit the screen.
 A sentence put together from words is `SentenceTiles` everywhere (the lessons use it too).
 The rules come from `@polyglot/core/word-snake` and `@polyglot/core/word-feed`, the engines the web may import (`architecture.md`).
 
@@ -655,7 +661,8 @@ with the level found. Without the Path nothing asks for the level test and the m
 
 Every step opens over the page the learner is on, in a sheet (`FirstStepSheet`), so closing it brings them back (owner,
 2026-12-25); none leads to another page. The sheet shows the step's own page with `in-sheet`, which leaves out what the sheet
-has already: the title, the way back. A step half done is not lost with the sheet: the level test goes on from the same question.
+has already: the title, the way back. Nothing in it opens a second sheet: the plan it ends with is the day and its button
+alone (`PathPlan in-sheet`), the note, the settings and the friends wait on the page. A step half done is not lost with the sheet: the level test goes on from the same question.
 Saving the monster closes the sheet; every step is ticked the moment it is done.
 
 ## The Ascent (`PathView`)

@@ -16,24 +16,29 @@
         </button>
       </div>
 
-      <div :class="['table gap-6', { seeking: stage === 'seek' }]">
-        <RadioSet ref="set" :at="at" :near="radio.near()" :status="radio.status()" :tuning="stage === 'seek'" @tune="radio.tune">
+      <div :class="['table', { seeking: stage === 'seek' }]">
+        <div v-if="clue && stage === 'seek'" id="radio-clue" ref="sought" class="clue wanted min-w-0 scroll-mt-16">
+          <p class="text-base">{{ t(meaning ? "web.radio.seek" : "web.radio.seek.word", { count: wave.voices.length }) }}</p>
+          <h2 :lang="clue.lang" class="break-words text-2xl font-bold">{{ clue.text }}</h2>
+        </div>
+
+        <RadioSet ref="set" class="set" :at="at" :near="radio.near()" :status="radio.status()" :readout="radio.readout()" :spots="radio.spots()" described-by="radio-clue" :tuning="stage === 'seek'" @tune="radio.tune">
           <template v-if="!mute()" #default><div class="flex flex-wrap justify-center gap-2">
             <button type="button" class="btn-secondary flex-1 !px-3" @click="hear()"><Volume2 class="size-4 shrink-0" aria-hidden="true" />{{ t("web.audio.listen") }}</button>
             <button type="button" class="btn-secondary flex-1 !px-3" @click="hear(true)"><Turtle class="size-4 shrink-0" aria-hidden="true" />{{ t("web.radio.slow") }}</button>
           </div></template>
         </RadioSet>
 
-        <div v-if="stage === 'seek'" class="min-w-0 space-y-2">
-          <h2 class="text-2xl font-semibold">{{ t("web.radio.seek") }}</h2>
-          <p class="text-base">{{ t(mute() ? "web.radio.seek.mute" : "web.radio.seek.how") }}</p>
+        <div v-if="stage === 'seek'" class="act page-action">
+          <button type="button" class="btn-primary w-full sm:w-auto" :disabled="!radio.canIntercept()" @click="intercept">{{ t("web.radio.intercept") }}</button>
         </div>
 
         <form v-else-if="stage === 'build'" class="min-w-0 space-y-4" @submit.prevent="radio.check">
-          <div class="space-y-1">
+          <div class="space-y-2">
             <h2 id="radio-task" ref="heading" tabindex="-1" class="scroll-mt-20 text-xl font-semibold outline-none">{{ t(mute() ? "web.radio.ask.mute" : "web.radio.ask") }}</h2>
             <p v-if="noClip" role="alert" class="text-sm text-danger">{{ t("web.radio.noClip") }}</p>
-            <p v-if="mute() && meaning" :lang="meaning.lang" class="break-words text-xl">{{ meaning.text }}</p>
+            <!-- What was looked for on the air is what is put together now. -->
+            <p v-if="meaning" :lang="meaning.lang" class="wanted break-words text-xl font-bold">{{ meaning.text }}</p>
           </div>
           <SentenceTiles :key="index" :model-value="placed" :tiles="wave.tiles" lang="en" task-id="radio-task" :wrong="wrong" @update:model-value="radio.place($event as readonly Tile[])" />
           <!-- The height of two lines is held, so the buttons stay where the finger left them. -->
@@ -91,7 +96,10 @@
         </div>
         <GamePhrases :key="game" game="radio" :missed="radio.missed()" :right="radio.right()" @listen="radio.listen" />
       </template>
-      <p v-else class="text-base">{{ t("web.radio.intro") }}</p>
+      <template v-else>
+        <p class="flex items-center gap-3 text-base font-semibold"><Volume2 class="size-5 shrink-0" aria-hidden="true" />{{ t("web.radio.needsSound") }}</p>
+        <p class="text-base">{{ t("web.radio.intro") }}</p>
+      </template>
 
       <GameLevel :levels="RUN_LEVELS" :model-value="radio.level()" @update:model-value="radio.pickLevel" />
       <label class="flex min-h-11 cursor-pointer items-center justify-between gap-4">
@@ -132,15 +140,28 @@ const { at, game, index, noClip, phase, placed, saved, shown, stage, waves, wron
 const { failedWord, hear, isLearnt, mute } = radio;
 const wave = computed(radio.wave);
 const meaning = computed(radio.meaning);
+const clue = computed(radio.clue);
 const words = fieldsOf(radio.words);
 
 const set = useTemplateRef<InstanceType<typeof RadioSet>>("set");
 const heading = useTemplateRef<HTMLElement>("heading");
+const sought = useTemplateRef<HTMLElement>("sought");
+/** The clue is read while the knob is turned: both in sight, the receiver first of all. */
+function takeUp(): void {
+  sought.value?.scrollIntoView({ block: "nearest" });
+  set.value?.takeUp();
+}
+function intercept(): void {
+  radio.intercept();
+  // The button has gone dead under the finger or the key: the search goes on from the knob.
+  if (radio.get().stage === "seek") takeUp();
+}
 watch([phase, stage, index, game], async () => {
   if (phase.value === "intro" || phase.value === "failed") return;
   await nextTick();
-  if (phase.value === "playing" && stage.value === "seek") return set.value?.takeUp();
+  if (phase.value === "playing" && stage.value === "seek") return takeUp();
   heading.value?.focus();
+  if (stage.value === "build") set.value?.settle();
   if (phase.value === "done") window.scrollTo({ top: 0 });
 });
 </script>
@@ -170,7 +191,26 @@ watch([phase, stage, index, game], async () => {
 }
 .table {
   display: grid;
+  gap: 1.5rem;
   grid-template-columns: minmax(0, 1fr);
+}
+/* What is looked for, and then put together: the same panel before and after the wave is caught. */
+.wanted {
+  @apply rounded-2xl bg-primary-soft px-4 py-3 text-primary-soft-fg;
+}
+.table.seeking {
+  gap: 1rem;
+}
+@media (max-height: 740px) {
+  .table.seeking {
+    gap: 0.5rem;
+  }
+  .clue {
+    @apply px-3 py-1.5;
+  }
+  .clue h2 {
+    @apply text-xl;
+  }
 }
 /* By the room the card has, not by the screen: beside the open menu a tablet's card is a phone's. */
 @container (min-width: 36rem) {
@@ -178,11 +218,33 @@ watch([phase, stage, index, game], async () => {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
     align-items: start;
   }
-  /* On a phone on its side the receiver takes the whole width while it is tuned. */
-  @media (max-height: 480px) {
-    .table.seeking {
-      grid-template-columns: minmax(0, 1fr);
-    }
+  .table.seeking {
+    grid-template-rows: auto 1fr;
+  }
+  .seeking .set {
+    grid-area: 1 / 1 / 3 / 2;
+  }
+  .seeking .clue {
+    grid-area: 1 / 2;
+  }
+  .seeking .act {
+    grid-area: 2 / 2;
+  }
+}
+/* On a phone on its side the receiver takes the whole width while it is tuned, and the button stands beside the clue. */
+@media (max-height: 480px) {
+  .table.seeking {
+    grid-template: auto auto / minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .seeking .clue {
+    grid-area: 1 / 1;
+  }
+  .seeking .act {
+    grid-area: 1 / 2;
+  }
+  .seeking .set {
+    grid-area: 2 / 1 / 3 / 3;
   }
 }
 </style>

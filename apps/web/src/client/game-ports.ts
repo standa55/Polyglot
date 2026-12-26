@@ -131,8 +131,12 @@ export interface GameBooks {
 
 /** The noise of the air and the voice in it. False from whatever speaks: there was nothing to hear. */
 export interface RadioSound {
-  /** A voice said over and over somewhere on the dial, first from afar. */
-  seek: (clip: string) => Promise<boolean>;
+  /** The knob soon passes from one voice to the next: each is to be there when it comes. */
+  prepare: (clips: readonly string[]) => void;
+  /** The noise of the air, and in it a voice said over and over, first from afar. False when the voice cannot be heard. */
+  seek: (clip?: string) => Promise<boolean>;
+  /** The voice now heard is the wanted one: it is not cut short, the noise leaves it, and it says its phrase once more. */
+  lock: () => void;
   /** 0 is only noise, 1 only the voice. */
   near: (near: number) => void;
   /** The clip alone, without the noise. */

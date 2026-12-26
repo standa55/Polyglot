@@ -1,4 +1,4 @@
-/** Spec — Wave: phrases found on the dial by ear, put together from tiles, their words kept; by the bar alone with the sound off. */
+/** Spec — Wave: the wanted voice found among several by ear, its phrase put together from tiles, the words kept; by reading alone with the sound off. */
 import { expect, it } from "vitest";
 import {
   type Answers,
@@ -23,22 +23,27 @@ const open = async (answers: Answers = {}, kept: object | null = null, before = 
 };
 const kept = () => JSON.parse(localStorage.getItem("polyglot.radio") ?? "null");
 
-/** Turns the knob up from the bottom of the dial until the voice is clear, and lets it rest. */
+const turn = (key: string) =>
+  document.querySelector("main [role=slider]")?.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true }));
+/** Turns the knob up until a voice is made out that was not yet taken for the wanted one. */
 const tuneIn = (screen: Screen) =>
-  screen.act("finds the wave", () => {
-    const knob = document.querySelector("main [role=slider]");
-    const turn = (key: string) => knob?.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true }));
-    return (async () => {
-      turn("Home");
-      for (let i = 0; i < 400; i++) {
-        await Promise.resolve();
-        if (knob?.getAttribute("aria-valuetext") === "web.radio.signal.hold") return;
-        turn("ArrowUp");
-      }
-      throw new Error("no wave on the dial");
-    })();
+  screen.act("finds a voice", async () => {
+    for (let i = 0; i < 400; i++) {
+      await Promise.resolve();
+      const heard = document.querySelector("main [role=slider]")?.getAttribute("aria-valuetext");
+      if (heard?.startsWith("web.radio.signal.hold")) return;
+      turn("ArrowUp");
+    }
+    throw new Error("no voice on the dial");
   });
-const rest = (screen: Screen) => screen.wait(700);
+/** Takes every voice from the bottom of the dial for the wanted one, until it is. */
+async function catchWave(screen: Screen): Promise<void> {
+  await screen.act("turns the knob to the bottom", () => void turn("Home"));
+  for (let voice = 0; voice < 4 && screen.has("web.radio.intercept"); voice++) {
+    await tuneIn(screen);
+    await screen.press("web.radio.intercept");
+  }
+}
 /** Puts these words on the line, in this order. */
 const say = (screen: Screen, words: readonly string[]) =>
   screen.act(`says "${words.join(" ")}"`, async () => {
@@ -50,16 +55,15 @@ const say = (screen: Screen, words: readonly string[]) =>
   });
 const tiles = () =>
   [...document.querySelectorAll("main [aria-labelledby=radio-task] button")].map((tile) => tile.textContent ?? "");
-/** The phrase on the air, read off the recording that was last asked for. */
+/** The phrases by what they mean: that is how the wanted one is named. */
 async function phrases(): Promise<Map<string, string>> {
   const { fullPhrase } = await import("@polyglot/core/run-phrases");
   const all = (await import("@polyglot/core/run-phrases.json")).default as unknown as Parameters<
     typeof fullPhrase
   >[0][];
-  return new Map(all.map((phrase) => [phrase.id, fullPhrase(phrase)]));
+  return new Map(all.map((phrase) => [phrase.hints.ru ?? "", fullPhrase(phrase)]));
 }
-const onAir = (screen: Screen): string =>
-  [...screen.story().matchAll(/\/run\/audio\/([\w-]+)\.mp3/g)].at(-1)?.[1] ?? "";
+const wanted = (): string => document.querySelector("#radio-clue h2")?.textContent ?? "";
 const wordsOf = (phrase: string): string[] =>
   phrase
     .replace(/[.,!?]/g, "")
@@ -71,9 +75,8 @@ it("catches six waves: wrong first, slowly, given up, and keeps their words", as
   const screen = await open({ "POST /games/radio/words": null });
   await screen.press("web.radio.start");
   await screen.press("web.radio.higher");
-  await tuneIn(screen);
-  await rest(screen);
-  const words = wordsOf(known.get(onAir(screen)) ?? "");
+  const words = wordsOf(known.get(wanted()) ?? "");
+  await catchWave(screen);
   const extra = tiles().find((tile) => !words.includes(tile.toLowerCase())) ?? "";
   await say(screen, [extra]);
   await screen.press("web.rules.check");
@@ -90,12 +93,12 @@ it("catches six waves: wrong first, slowly, given up, and keeps their words", as
   await screen.press("web.translate.save", 1);
   await screen.press("web.radio.next");
   for (let wave = 1; wave < 6; wave++) {
-    await tuneIn(screen);
-    await rest(screen);
+    const said = known.get(wanted()) ?? "";
+    await catchWave(screen);
     const right = tiles();
     await say(
       screen,
-      wordsOf(known.get(onAir(screen)) ?? "").map((word) => right.find((tile) => tile.toLowerCase() === word) ?? word),
+      wordsOf(said).map((word) => right.find((tile) => tile.toLowerCase() === word) ?? word),
     );
     await screen.press("web.rules.check");
     if (!screen.has("web.radio.words")) await screen.press("web.radio.show");
@@ -106,11 +109,11 @@ it("catches six waves: wrong first, slowly, given up, and keeps their words", as
   expect(kept()).toMatchSnapshot("kept");
 });
 
-it("is played by the bar with the sound off, and by the translation when a recording does not come", async () => {
+it("is played by reading with the sound off, and when a recording does not come", async () => {
   const screen = await open({}, { level: "A2", sound: false });
   await screen.press("web.radio.start");
   await tuneIn(screen);
-  await rest(screen);
+  await catchWave(screen);
   await screen.press("web.run.sound");
   await screen.press("web.run.sound");
   await screen.press("web.radio.show");
@@ -132,6 +135,6 @@ it("goes on in writing without the recordings", async () => {
   await screen.press("B1");
   await screen.press("web.radio.start");
   await tuneIn(screen);
-  await rest(screen);
+  await catchWave(screen);
   expectStory(screen);
 });

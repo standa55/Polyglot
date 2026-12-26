@@ -7,9 +7,25 @@ exports[`catches six waves: wrong first, slowly, given up, and keeps their words
       "due": 20793,
       "good": 1,
     },
+    "a2-collocation-9": {
+      "due": 20793,
+      "good": 0,
+    },
     "a2-confusing-2": {
       "due": 20793,
       "good": 1,
+    },
+    "a2-grammar-4": {
+      "due": 20793,
+      "good": 0,
+    },
+    "a2-grammar-6": {
+      "due": 20793,
+      "good": 0,
+    },
+    "a2-idiom-1": {
+      "due": 20793,
+      "good": 0,
     },
     "a2-idiom-10": {
       "due": 20793,
@@ -22,6 +38,10 @@ exports[`catches six waves: wrong first, slowly, given up, and keeps their words
     "a2-phrasal-1": {
       "due": 20793,
       "good": 1,
+    },
+    "a2-phrasal-11": {
+      "due": 20793,
+      "good": 0,
     },
     "a2-preposition-2": {
       "due": 20793,
@@ -42,6 +62,7 @@ exports[`catches six waves: wrong first, slowly, given up, and keeps their words
 button "web.beta.labelweb.beta.help"
 link "web.learn.hub.group.play" [/learn/games/]
 # web.learn.hub.radio.title
+web.radio.needsSound
 web.radio.intro
 web.run.level
 button "A1" [pressed=false]
@@ -57,8 +78,12 @@ button "web.radio.start"
 == press web.radio.start
 > POST /practice/steps {"mode":"radio","step":"started","at":"2026-12-05T10:00:00Z"}
 > GET /run/audio/a2-idiom-10.mp3
-> scrolls to web.radio.signal.noise
-> plays /run/audio/a2-idiom-10.mp3
+> GET /run/audio/a2-idiom-6.mp3
+> GET /run/audio/a2-idiom-2.mp3
+> scrolls to web.radio.seek(count=3) Мир тесен: я тож
+> scrolls to web.radio.signal.close
+> plays /run/audio/a2-idiom-2.mp3
+- web.radio.needsSound
 - web.radio.intro
 - web.run.level
 - button "A1" [pressed=false]
@@ -72,62 +97,74 @@ button "web.radio.start"
 - button "web.radio.start"
 + web.welcome.step(current=1, total=6)
 + switch "web.run.sound" [checked=true]
-+ web.radio.signal.noise
++ web.radio.seek(count=3)
++ ## Мир тесен: я тоже его знаю!
++ web.radio.signal.close
 + button "web.radio.lower"
 + slider "web.radio.knob" [valuenow=98]
 + button "web.radio.higher"
-+ ## web.radio.seek
-+ web.radio.seek.how
++ button "web.radio.intercept" [disabled]
 focus web.radio.knob
 
 == press web.radio.higher
 - slider "web.radio.knob" [valuenow=98]
-+ slider "web.radio.knob" [valuenow=99]
++ slider "web.radio.knob" [valuenow=98.3]
 
-== finds the wave
+== turns the knob to the bottom
+- web.radio.signal.close
++ web.radio.signal.noise
+- slider "web.radio.knob" [valuenow=98.3]
++ slider "web.radio.knob" [valuenow=88]
+
+== finds a voice
+> plays /run/audio/a2-idiom-10.mp3
 - web.radio.signal.noise
 + web.radio.signal.hold
-- slider "web.radio.knob" [valuenow=99]
-+ slider "web.radio.knob" [valuenow=90.3]
+- slider "web.radio.knob" [valuenow=88]
++ slider "web.radio.knob" [valuenow=90]
+- button "web.radio.intercept" [disabled]
++ button "web.radio.intercept"
 
-== wait 700 ms
-> plays /run/audio/a2-idiom-10.mp3
+== press web.radio.intercept
+> scrolls to web.radio.signal.caught web.audio.listen
+- web.radio.seek(count=3)
+- ## Мир тесен: я тоже его знаю!
 - web.radio.signal.hold
 - button "web.radio.lower"
-- slider "web.radio.knob" [valuenow=90.3]
+- slider "web.radio.knob" [valuenow=90]
 - button "web.radio.higher"
-- ## web.radio.seek
-- web.radio.seek.how
+- button "web.radio.intercept"
 + web.radio.signal.caught
 + button "web.audio.listen"
 + button "web.radio.slow"
 + ## web.radio.ask
-+ button "smell"
++ Мир тесен: я тоже его знаю!
 + button "world"
-+ button "too"
-+ button "small"
 + button "him"
-+ button "it's"
-+ button "know"
-+ button "now"
-+ button "a"
 + button "I"
++ button "it's"
++ button "small"
++ button "a"
++ button "know"
++ button "too"
++ button "is"
++ button "now"
 + button "web.rules.check" [disabled]
 + button "web.radio.show"
 focus web.radio.ask
 
-== says "smell"
-+ button "smell" [disabled]
+== says "world"
++ button "world" [disabled]
 - button "web.rules.check" [disabled]
 + button "web.rules.check"
 
 == press web.rules.check
 > plays /run/audio/a2-idiom-10.mp3
-+ web.radio.hint.decoy
++ web.radio.hint.short
 
-== press smell
-- button "smell" [disabled]
-- web.radio.hint.decoy
+== press world
+- button "world" [disabled]
+- web.radio.hint.short
 - button "web.rules.check"
 + button "web.rules.check" [disabled]
 focus lost
@@ -152,23 +189,22 @@ focus lost
 == press web.radio.show
 > plays /run/audio/a2-idiom-10.mp3
 - ## web.radio.ask
++ web.radio.shown
++ ## It's a small world: I know him too!
 - button "it's"
-- button "smell"
 - button "world"
-- button "too"
-- button "small"
 - button "him"
-- button "it's" [disabled]
-- button "know"
-- button "now"
-- button "a"
 - button "I"
+- button "it's" [disabled]
+- button "small"
+- button "a"
+- button "know"
+- button "too"
+- button "is"
+- button "now"
 - web.radio.hint.short
 - button "web.rules.check"
 - button "web.radio.show"
-+ web.radio.shown
-+ ## It's a small world: I know him too!
-+ Мир тесен: я тоже его знаю!
 + web.radio.words
 + button "web.translate.save: it's" [pressed=false]
 + button "web.translate.save: a" [pressed=false]
@@ -183,7 +219,7 @@ focus It's a small world: I know him too!
 
 == press web.translate.save
 > POST /games/radio/words {"id":"a2-idiom-10","word":"it's"}
-> POST /practice/steps {"mode":"radio","step":"saved","at":"2026-12-05T10:00:02Z"}
+> POST /practice/steps {"mode":"radio","step":"saved","at":"2026-12-05T10:00:01Z"}
 - button "web.translate.save: it's" [pressed=false]
 + button "web.translate.saved: it's" [pressed=true]
 
@@ -196,9 +232,10 @@ focus It's a small world: I know him too!
 > POST /games/radio/words {"id":"a2-idiom-10","word":"a"}
 
 == press web.radio.next
+> GET /run/audio/a2-grammar-6.mp3
 > GET /run/audio/a2-confusing-2.mp3
+> scrolls to web.radio.seek(count=3) Это слишком доро
 > scrolls to web.radio.signal.noise
-> plays /run/audio/a2-confusing-2.mp3
 - web.welcome.step(current=1, total=6)
 + web.welcome.step(current=2, total=6)
 - web.radio.signal.caught
@@ -219,65 +256,94 @@ focus It's a small world: I know him too!
 - alert ""
 - a: web.common.error
 - button "web.radio.next"
++ web.radio.seek(count=3)
++ ## Это слишком дорого
 + web.radio.signal.noise
 + button "web.radio.lower"
-+ slider "web.radio.knob" [valuenow=90.5]
++ slider "web.radio.knob" [valuenow=90]
 + button "web.radio.higher"
-+ ## web.radio.seek
-+ web.radio.seek.how
++ button "web.radio.intercept" [disabled]
 focus web.radio.knob
 
-== finds the wave
+== turns the knob to the bottom
+- slider "web.radio.knob" [valuenow=90]
++ slider "web.radio.knob" [valuenow=88]
+
+== finds a voice
+> plays /run/audio/a2-grammar-6.mp3
 - web.radio.signal.noise
 + web.radio.signal.hold
-- slider "web.radio.knob" [valuenow=90.5]
-+ slider "web.radio.knob" [valuenow=95.5]
+- slider "web.radio.knob" [valuenow=88]
++ slider "web.radio.knob" [valuenow=93]
+- button "web.radio.intercept" [disabled]
++ button "web.radio.intercept"
 
-== wait 700 ms
+== press web.radio.intercept
+> scrolls to web.radio.seek(count=3) Это слишком доро
+> scrolls to web.radio.signal.hold
+- web.radio.signal.hold
++ web.radio.signal.wrong
++ Ты когда-нибудь пробовал суши?
+- button "web.radio.intercept"
++ button "web.radio.intercept" [disabled]
+focus web.radio.knob
+
+== finds a voice
 > plays /run/audio/a2-confusing-2.mp3
+- web.radio.signal.wrong
+- Ты когда-нибудь пробовал суши?
++ web.radio.signal.hold
+- slider "web.radio.knob" [valuenow=93]
++ slider "web.radio.knob" [valuenow=100.8]
+- button "web.radio.intercept" [disabled]
++ button "web.radio.intercept"
+
+== press web.radio.intercept
+> scrolls to web.radio.signal.caught web.audio.listen
+- web.radio.seek(count=3)
+- ## Это слишком дорого
 - web.radio.signal.hold
 - button "web.radio.lower"
-- slider "web.radio.knob" [valuenow=95.5]
+- slider "web.radio.knob" [valuenow=100.8]
 - button "web.radio.higher"
-- ## web.radio.seek
-- web.radio.seek.how
+- button "web.radio.intercept"
 + web.radio.signal.caught
 + button "web.audio.listen"
 + button "web.radio.slow"
 + ## web.radio.ask
++ Это слишком дорого
 + button "it's"
-+ button "too"
 + button "is"
-+ button "extensive"
++ button "too"
 + button "expensive"
++ button "extensive"
 + button "web.rules.check" [disabled]
 + button "web.radio.show"
 focus web.radio.ask
 
 == says "it's too expensive"
-+ button "expensive"
+- button "is"
 + button "it's" [disabled]
++ button "is"
 + button "too" [disabled]
-- button "expensive"
-- button "web.rules.check" [disabled]
 + button "expensive" [disabled]
+- button "web.rules.check" [disabled]
 + button "web.rules.check"
 
 == press web.rules.check
 - ## web.radio.ask
++ web.snake.solved
++ ## It's too expensive.
 - button "it's"
 - button "too"
 - button "expensive"
 - button "it's" [disabled]
-- button "too" [disabled]
 - button "is"
-- button "extensive"
+- button "too" [disabled]
 - button "expensive" [disabled]
+- button "extensive"
 - button "web.rules.check"
 - button "web.radio.show"
-+ web.snake.solved
-+ ## It's too expensive.
-+ Это слишком дорого
 + web.radio.words
 + button "web.translate.saved: it's" [pressed=true]
 + button "web.translate.save: too" [pressed=false]
@@ -286,9 +352,11 @@ focus web.radio.ask
 focus It's too expensive.
 
 == press web.radio.next
+> GET /run/audio/a2-collocation-9.mp3
 > GET /run/audio/a2-collocation-8.mp3
+> GET /run/audio/a2-collocation-2.mp3
+> scrolls to web.radio.seek(count=3) На прошлой недел
 > scrolls to web.radio.signal.noise
-> plays /run/audio/a2-collocation-8.mp3
 - web.welcome.step(current=2, total=6)
 + web.welcome.step(current=3, total=6)
 - web.radio.signal.caught
@@ -302,83 +370,110 @@ focus It's too expensive.
 - button "web.translate.save: too" [pressed=false]
 - button "web.translate.save: expensive" [pressed=false]
 - button "web.radio.next"
++ web.radio.seek(count=3)
++ ## На прошлой неделе я простудился
 + web.radio.signal.noise
 + button "web.radio.lower"
-+ slider "web.radio.knob" [valuenow=95.7]
++ slider "web.radio.knob" [valuenow=100.9]
 + button "web.radio.higher"
-+ ## web.radio.seek
-+ web.radio.seek.how
++ button "web.radio.intercept" [disabled]
 focus web.radio.knob
 
-== finds the wave
+== turns the knob to the bottom
+- slider "web.radio.knob" [valuenow=100.9]
++ slider "web.radio.knob" [valuenow=88]
+
+== finds a voice
+> plays /run/audio/a2-collocation-9.mp3
 - web.radio.signal.noise
 + web.radio.signal.hold
-- slider "web.radio.knob" [valuenow=95.7]
-+ slider "web.radio.knob" [valuenow=102.3]
+- slider "web.radio.knob" [valuenow=88]
++ slider "web.radio.knob" [valuenow=92.3]
+- button "web.radio.intercept" [disabled]
++ button "web.radio.intercept"
 
-== wait 700 ms
+== press web.radio.intercept
+> scrolls to web.radio.seek(count=3) На прошлой недел
+> scrolls to web.radio.signal.hold
+- web.radio.signal.hold
++ web.radio.signal.wrong
++ Она вышла замуж в прошлом году
+- button "web.radio.intercept"
++ button "web.radio.intercept" [disabled]
+focus web.radio.knob
+
+== finds a voice
 > plays /run/audio/a2-collocation-8.mp3
+- web.radio.signal.wrong
+- Она вышла замуж в прошлом году
++ web.radio.signal.hold
+- slider "web.radio.knob" [valuenow=92.3]
++ slider "web.radio.knob" [valuenow=97.5]
+- button "web.radio.intercept" [disabled]
++ button "web.radio.intercept"
+
+== press web.radio.intercept
+> scrolls to web.radio.signal.caught web.audio.listen
+- web.radio.seek(count=3)
+- ## На прошлой неделе я простудился
 - web.radio.signal.hold
 - button "web.radio.lower"
-- slider "web.radio.knob" [valuenow=102.3]
+- slider "web.radio.knob" [valuenow=97.5]
 - button "web.radio.higher"
-- ## web.radio.seek
-- web.radio.seek.how
+- button "web.radio.intercept"
 + web.radio.signal.caught
 + button "web.audio.listen"
 + button "web.radio.slow"
 + ## web.radio.ask
-+ button "I"
-+ button "week"
-+ button "coat"
++ На прошлой неделе я простудился
 + button "a"
-+ button "lost"
-+ button "cold"
-+ button "caught"
++ button "I"
 + button "last"
++ button "week"
++ button "caught"
++ button "cold"
++ button "called"
++ button "least"
 + button "web.rules.check" [disabled]
 + button "web.radio.show"
 focus web.radio.ask
 
 == says "I caught a cold last week"
+- button "a"
+- button "last"
 - button "week"
-- button "coat"
-+ button "caught"
-- button "lost"
-- button "caught"
-- button "web.rules.check" [disabled]
++ button "a"
++ button "last"
 + button "week"
-+ button "I" [disabled]
-+ button "week" [disabled]
-+ button "coat"
 + button "a" [disabled]
-+ button "lost"
-+ button "cold" [disabled]
-+ button "caught" [disabled]
++ button "I" [disabled]
 + button "last" [disabled]
++ button "week" [disabled]
++ button "caught" [disabled]
++ button "cold" [disabled]
+- button "web.rules.check" [disabled]
 + button "web.rules.check"
 
 == press web.rules.check
 - ## web.radio.ask
++ web.snake.solved
++ ## I caught a cold last week.
 - button "I"
 - button "caught"
 - button "a"
 - button "cold"
 - button "last"
 - button "week"
-- button "I" [disabled]
-- button "week" [disabled]
-- button "coat"
 - button "a" [disabled]
-- button "lost"
-- button "cold" [disabled]
-- button "caught" [disabled]
+- button "I" [disabled]
 - button "last" [disabled]
+- button "week" [disabled]
+- button "caught" [disabled]
+- button "cold" [disabled]
+- button "called"
+- button "least"
 - button "web.rules.check"
 - button "web.radio.show"
-+ web.snake.solved
-+ ## I caught a cold last week.
-+ На прошлой неделе я простудился
 + web.radio.words
 + button "web.translate.save: I" [pressed=false]
 + button "web.translate.save: caught" [pressed=false]
@@ -392,9 +487,13 @@ focus web.radio.ask
 focus I caught a cold last week.
 
 == press web.radio.next
+> GET /run/audio/a2-idiom-1.mp3
 > GET /run/audio/a2-phrasal-1.mp3
-> scrolls to web.radio.signal.noise
-> plays /run/audio/a2-phrasal-1.mp3
+> GET /run/audio/a2-collocation-5.mp3
+> GET /run/audio/a2-confusing-10.mp3
+> scrolls to web.radio.seek(count=4) Не сдавайся! У т
+> scrolls to web.radio.signal.someone
+> plays /run/audio/a2-collocation-5.mp3
 - web.welcome.step(current=3, total=6)
 + web.welcome.step(current=4, total=6)
 - web.radio.signal.caught
@@ -413,70 +512,102 @@ focus I caught a cold last week.
 - alert ""
 - a: web.common.error
 - button "web.radio.next"
-+ web.radio.signal.noise
++ web.radio.seek(count=4)
++ ## Не сдавайся! У тебя получится
++ web.radio.signal.someone
 + button "web.radio.lower"
-+ slider "web.radio.knob" [valuenow=102.3]
++ slider "web.radio.knob" [valuenow=97.5]
 + button "web.radio.higher"
-+ ## web.radio.seek
-+ web.radio.seek.how
++ button "web.radio.intercept" [disabled]
 focus web.radio.knob
 
-== finds the wave
+== turns the knob to the bottom
+- web.radio.signal.someone
++ web.radio.signal.noise
+- slider "web.radio.knob" [valuenow=97.5]
++ slider "web.radio.knob" [valuenow=88]
+
+== finds a voice
+> plays /run/audio/a2-idiom-1.mp3
 - web.radio.signal.noise
 + web.radio.signal.hold
-- slider "web.radio.knob" [valuenow=102.3]
-+ slider "web.radio.knob" [valuenow=97]
+- slider "web.radio.knob" [valuenow=88]
++ slider "web.radio.knob" [valuenow=90.3]
+- button "web.radio.intercept" [disabled]
++ button "web.radio.intercept"
 
-== wait 700 ms
+== press web.radio.intercept
+> scrolls to web.radio.seek(count=4) Не сдавайся! У т
+> scrolls to web.radio.signal.hold
+- web.radio.signal.hold
++ web.radio.signal.wrong
++ Не напрягайся!
+- button "web.radio.intercept"
++ button "web.radio.intercept" [disabled]
+focus web.radio.knob
+
+== finds a voice
 > plays /run/audio/a2-phrasal-1.mp3
+- web.radio.signal.wrong
+- Не напрягайся!
++ web.radio.signal.hold
+- slider "web.radio.knob" [valuenow=90.3]
++ slider "web.radio.knob" [valuenow=94.3]
+- button "web.radio.intercept" [disabled]
++ button "web.radio.intercept"
+
+== press web.radio.intercept
+> scrolls to web.radio.signal.caught web.audio.listen
+- web.radio.seek(count=4)
+- ## Не сдавайся! У тебя получится
 - web.radio.signal.hold
 - button "web.radio.lower"
-- slider "web.radio.knob" [valuenow=97]
+- slider "web.radio.knob" [valuenow=94.3]
 - button "web.radio.higher"
-- ## web.radio.seek
-- web.radio.seek.how
+- button "web.radio.intercept"
 + web.radio.signal.caught
 + button "web.audio.listen"
 + button "web.radio.slow"
 + ## web.radio.ask
++ Не сдавайся! У тебя получится
++ button "you"
 + button "do"
 + button "can"
-+ button "gave"
-+ button "don't"
-+ button "you"
-+ button "doubt"
-+ button "it"
-+ button "give"
 + button "up"
++ button "don't"
++ button "gave"
++ button "give"
++ button "it"
++ button "doubt"
 + button "web.rules.check" [disabled]
 + button "web.radio.show"
 focus web.radio.ask
 
 == says "don't give up you can do it"
+- button "you"
 - button "do"
 - button "can"
+- button "up"
 - button "gave"
-- button "you"
-- button "doubt"
-- button "it"
-- button "web.rules.check" [disabled]
++ button "up"
 + button "you"
 + button "can"
 + button "do"
-+ button "it"
++ button "you" [disabled]
 + button "do" [disabled]
 + button "can" [disabled]
-+ button "gave"
-+ button "don't" [disabled]
-+ button "you" [disabled]
-+ button "doubt"
-+ button "it" [disabled]
-+ button "give" [disabled]
 + button "up" [disabled]
++ button "don't" [disabled]
++ button "gave"
++ button "give" [disabled]
++ button "it" [disabled]
+- button "web.rules.check" [disabled]
 + button "web.rules.check"
 
 == press web.rules.check
 - ## web.radio.ask
++ web.snake.solved
++ ## Don't give up! You can do it.
 - button "don't"
 - button "give"
 - button "up"
@@ -484,20 +615,17 @@ focus web.radio.ask
 - button "can"
 - button "do"
 - button "it"
+- button "you" [disabled]
 - button "do" [disabled]
 - button "can" [disabled]
-- button "gave"
-- button "don't" [disabled]
-- button "you" [disabled]
-- button "doubt"
-- button "it" [disabled]
-- button "give" [disabled]
 - button "up" [disabled]
+- button "don't" [disabled]
+- button "gave"
+- button "give" [disabled]
+- button "it" [disabled]
+- button "doubt"
 - button "web.rules.check"
 - button "web.radio.show"
-+ web.snake.solved
-+ ## Don't give up! You can do it.
-+ Не сдавайся! У тебя получится
 + web.radio.words
 + button "web.translate.save: don't" [pressed=false]
 + button "web.translate.save: give" [pressed=false]
@@ -510,9 +638,12 @@ focus web.radio.ask
 focus Don't give up! You can do it.
 
 == press web.radio.next
+> GET /run/audio/a2-grammar-4.mp3
 > GET /run/audio/a2-preposition-2.mp3
-> scrolls to web.radio.signal.noise
-> plays /run/audio/a2-preposition-2.mp3
+> GET /run/audio/a2-confusing-3.mp3
+> scrolls to web.radio.seek(count=4) Это песня «Битлз
+> scrolls to web.radio.signal.hold
+> plays /run/audio/a2-grammar-4.mp3
 - web.welcome.step(current=4, total=6)
 + web.welcome.step(current=5, total=6)
 - web.radio.signal.caught
@@ -530,66 +661,101 @@ focus Don't give up! You can do it.
 - button "web.translate.save: do" [pressed=false]
 - button "web.translate.save: it" [pressed=false]
 - button "web.radio.next"
-+ web.radio.signal.noise
++ web.radio.seek(count=4)
++ ## Это песня «Битлз»
++ web.radio.signal.hold
 + button "web.radio.lower"
-+ slider "web.radio.knob" [valuenow=97.1]
++ slider "web.radio.knob" [valuenow=94.3]
 + button "web.radio.higher"
-+ ## web.radio.seek
-+ web.radio.seek.how
++ button "web.radio.intercept"
 focus web.radio.knob
 
-== finds the wave
+== turns the knob to the bottom
+- web.radio.signal.hold
++ web.radio.signal.noise
+- slider "web.radio.knob" [valuenow=94.3]
++ slider "web.radio.knob" [valuenow=88]
+- button "web.radio.intercept"
++ button "web.radio.intercept" [disabled]
+
+== finds a voice
+> plays /run/audio/a2-grammar-6.mp3
+> plays /run/audio/a2-grammar-4.mp3
 - web.radio.signal.noise
 + web.radio.signal.hold
-- slider "web.radio.knob" [valuenow=97.1]
-+ slider "web.radio.knob" [valuenow=105.3]
+- slider "web.radio.knob" [valuenow=88]
++ slider "web.radio.knob" [valuenow=94.3]
+- button "web.radio.intercept" [disabled]
++ button "web.radio.intercept"
 
-== wait 700 ms
+== press web.radio.intercept
+> scrolls to web.radio.seek(count=4) Это песня «Битлз
+> scrolls to web.radio.signal.hold
+- web.radio.signal.hold
++ web.radio.signal.wrong
++ Это лучшее кафе в городе
+- button "web.radio.intercept"
++ button "web.radio.intercept" [disabled]
+focus web.radio.knob
+
+== finds a voice
 > plays /run/audio/a2-preposition-2.mp3
+- web.radio.signal.wrong
+- Это лучшее кафе в городе
++ web.radio.signal.hold
+- slider "web.radio.knob" [valuenow=94.3]
++ slider "web.radio.knob" [valuenow=101.5]
+- button "web.radio.intercept" [disabled]
++ button "web.radio.intercept"
+
+== press web.radio.intercept
+> scrolls to web.radio.signal.caught web.audio.listen
+- web.radio.seek(count=4)
+- ## Это песня «Битлз»
 - web.radio.signal.hold
 - button "web.radio.lower"
-- slider "web.radio.knob" [valuenow=105.3]
+- slider "web.radio.knob" [valuenow=101.5]
 - button "web.radio.higher"
-- ## web.radio.seek
-- web.radio.seek.how
+- button "web.radio.intercept"
 + web.radio.signal.caught
 + button "web.audio.listen"
 + button "web.radio.slow"
 + ## web.radio.ask
++ Это песня «Битлз»
 + button "by"
-+ button "these"
-+ button "Beatles"
-+ button "the"
 + button "song"
-+ button "is"
-+ button "this"
 + button "son"
++ button "the"
++ button "this"
++ button "is"
++ button "Beatles"
++ button "these"
 + button "web.rules.check" [disabled]
 + button "web.radio.show"
 focus web.radio.ask
 
 == says "this song is by the Beatles"
 - button "by"
-- button "these"
-- button "Beatles"
+- button "song"
+- button "son"
 - button "the"
-+ button "this"
-- button "this"
++ button "song"
 + button "by"
 + button "the"
-+ button "Beatles"
 + button "by" [disabled]
-+ button "these"
-+ button "Beatles" [disabled]
-+ button "the" [disabled]
 + button "song" [disabled]
-+ button "is" [disabled]
++ button "son"
++ button "the" [disabled]
 + button "this" [disabled]
++ button "is" [disabled]
++ button "Beatles" [disabled]
 - button "web.rules.check" [disabled]
 + button "web.rules.check"
 
 == press web.rules.check
 - ## web.radio.ask
++ web.snake.solved
++ ## This song is by the Beatles.
 - button "this"
 - button "song"
 - button "is"
@@ -597,18 +763,15 @@ focus web.radio.ask
 - button "the"
 - button "Beatles"
 - button "by" [disabled]
-- button "these"
-- button "Beatles" [disabled]
-- button "the" [disabled]
 - button "song" [disabled]
-- button "is" [disabled]
-- button "this" [disabled]
 - button "son"
+- button "the" [disabled]
+- button "this" [disabled]
+- button "is" [disabled]
+- button "Beatles" [disabled]
+- button "these"
 - button "web.rules.check"
 - button "web.radio.show"
-+ web.snake.solved
-+ ## This song is by the Beatles.
-+ Это песня «Битлз»
 + web.radio.words
 + button "web.translate.save: this" [pressed=false]
 + button "web.translate.save: song" [pressed=false]
@@ -620,9 +783,12 @@ focus web.radio.ask
 focus This song is by the Beatles.
 
 == press web.radio.next
+> GET /run/audio/a2-phrasal-11.mp3
 > GET /run/audio/a2-idiom-5.mp3
+> GET /run/audio/a2-grammar-1.mp3
+> GET /run/audio/a2-phrasal-2.mp3
+> scrolls to web.radio.seek(count=4) Лучше поздно, че
 > scrolls to web.radio.signal.noise
-> plays /run/audio/a2-idiom-5.mp3
 - web.welcome.step(current=5, total=6)
 + web.welcome.step(current=6, total=6)
 - web.radio.signal.caught
@@ -639,69 +805,104 @@ focus This song is by the Beatles.
 - button "web.translate.save: the" [pressed=false]
 - button "web.translate.save: Beatles" [pressed=false]
 - button "web.radio.next"
++ web.radio.seek(count=4)
++ ## Лучше поздно, чем никогда
 + web.radio.signal.noise
 + button "web.radio.lower"
-+ slider "web.radio.knob" [valuenow=105.4]
++ slider "web.radio.knob" [valuenow=101.5]
 + button "web.radio.higher"
-+ ## web.radio.seek
-+ web.radio.seek.how
++ button "web.radio.intercept" [disabled]
 focus web.radio.knob
 
-== finds the wave
+== turns the knob to the bottom
+- slider "web.radio.knob" [valuenow=101.5]
++ slider "web.radio.knob" [valuenow=88]
+
+== finds a voice
+> plays /run/audio/a2-phrasal-11.mp3
 - web.radio.signal.noise
 + web.radio.signal.hold
-- slider "web.radio.knob" [valuenow=105.4]
-+ slider "web.radio.knob" [valuenow=99.5]
+- slider "web.radio.knob" [valuenow=88]
++ slider "web.radio.knob" [valuenow=90]
+- button "web.radio.intercept" [disabled]
++ button "web.radio.intercept"
 
-== wait 700 ms
+== press web.radio.intercept
+> scrolls to web.radio.seek(count=4) Лучше поздно, че
+> scrolls to web.radio.signal.hold
+- web.radio.signal.hold
++ web.radio.signal.wrong
++ Моя машина сломалась, и я приехал на автобусе
+- button "web.radio.intercept"
++ button "web.radio.intercept" [disabled]
+focus web.radio.knob
+
+== finds a voice
 > plays /run/audio/a2-idiom-5.mp3
+- web.radio.signal.wrong
+- Моя машина сломалась, и я приехал на автобусе
++ web.radio.signal.hold
+- slider "web.radio.knob" [valuenow=90]
++ slider "web.radio.knob" [valuenow=95.3]
+- button "web.radio.intercept" [disabled]
++ button "web.radio.intercept"
+
+== press web.radio.intercept
+> scrolls to web.radio.signal.caught web.audio.listen
+- web.radio.seek(count=4)
+- ## Лучше поздно, чем никогда
 - web.radio.signal.hold
 - button "web.radio.lower"
-- slider "web.radio.knob" [valuenow=99.5]
+- slider "web.radio.knob" [valuenow=95.3]
 - button "web.radio.higher"
-- ## web.radio.seek
-- web.radio.seek.how
+- button "web.radio.intercept"
 + web.radio.signal.caught
 + button "web.audio.listen"
 + button "web.radio.slow"
 + ## web.radio.ask
-+ button "better"
-+ button "than"
-+ button "never"
-+ button "late"
-+ button "ever"
++ Лучше поздно, чем никогда
++ button "ate"
 + button "butter"
++ button "late"
++ button "better"
++ button "never"
++ button "than"
 + button "web.rules.check" [disabled]
 + button "web.radio.show"
 focus web.radio.ask
 
 == says "better late than never"
-+ button "late"
+- button "ate"
+- button "butter"
 - button "late"
-+ button "better" [disabled]
-+ button "than" [disabled]
-+ button "never" [disabled]
-+ button "late" [disabled]
+- button "never"
++ button "late"
 - button "web.rules.check" [disabled]
++ button "never"
++ button "ate"
++ button "butter"
++ button "late" [disabled]
++ button "better" [disabled]
++ button "never" [disabled]
++ button "than" [disabled]
 + button "web.rules.check"
 
 == press web.rules.check
 - ## web.radio.ask
++ web.snake.solved
++ ## Better late than never.
 - button "better"
 - button "late"
 - button "than"
 - button "never"
-- button "better" [disabled]
-- button "than" [disabled]
-- button "never" [disabled]
-- button "late" [disabled]
-- button "ever"
+- button "ate"
 - button "butter"
+- button "late" [disabled]
+- button "better" [disabled]
+- button "never" [disabled]
+- button "than" [disabled]
 - button "web.rules.check"
 - button "web.radio.show"
-+ web.snake.solved
-+ ## Better late than never.
-+ Лучше поздно, чем никогда
 + web.radio.words
 + button "web.translate.save: better" [pressed=false]
 + button "web.translate.save: late" [pressed=false]
@@ -711,8 +912,8 @@ focus web.radio.ask
 focus Better late than never.
 
 == press web.welcome.finish
-> POST /practice/steps {"mode":"radio","step":"finished","at":"2026-12-05T10:00:08Z"}
-> POST /games/radio/phrases/saved {"ids":["a2-idiom-10","a2-confusing-2","a2-collocation-8","a2-phrasal-1","a2-preposition-2","a2-idiom-5"]}
+> POST /practice/steps {"mode":"radio","step":"finished","at":"2026-12-05T10:00:05Z"}
+> POST /games/radio/phrases/saved {"ids":["a2-idiom-10","a2-grammar-6","a2-collocation-9","a2-idiom-1","a2-grammar-4","a2-phrasal-11","a2-confusing-2","a2-collocation-8","a2-phrasal-1","a2-preposition-2","a2-idiom-5"]}
 - web.welcome.step(current=6, total=6)
 - switch "web.run.sound" [checked=true]
 - web.radio.signal.caught
@@ -726,6 +927,26 @@ focus Better late than never.
 + Мир тесен: я тоже его знаю!
 + button "web.audio.listenLabel(text=It's a small world: I know him too!)"
 + button "web.translate.saved: It's a small world: I know him too!" [disabled=true]
++ Have you ever tried sushi?
++ Ты когда-нибудь пробовал суши?
++ button "web.audio.listenLabel(text=Have you ever tried sushi?)"
++ button "web.translate.save: Have you ever tried sushi?"
++ She got married last year.
++ Она вышла замуж в прошлом году
++ button "web.audio.listenLabel(text=She got married last year.)"
++ button "web.translate.save: She got married last year."
++ Take it easy!
++ Не напрягайся!
++ button "web.audio.listenLabel(text=Take it easy!)"
++ button "web.translate.save: Take it easy!"
++ This is the best café in town.
++ Это лучшее кафе в городе
++ button "web.audio.listenLabel(text=This is the best café in town.)"
++ button "web.translate.save: This is the best café in town."
++ My car broke down, so I came by bus.
++ Моя машина сломалась, и я приехал на автобусе
++ button "web.audio.listenLabel(text=My car broke down, so I came by bus.)"
++ button "web.translate.save: My car broke down, so I came by bus."
 + button "web.run.right(count=5)"
 + It's too expensive.
 + Это слишком дорого
@@ -780,6 +1001,7 @@ exports[`goes on in writing without the recordings 1`] = `
 button "web.beta.labelweb.beta.help"
 link "web.learn.hub.group.play" [/learn/games/]
 # web.learn.hub.radio.title
+web.radio.needsSound
 web.radio.intro
 web.run.level
 button "A1" [pressed=false]
@@ -811,7 +1033,11 @@ button "web.radio.start"
 == press web.radio.start
 > POST /practice/steps {"mode":"radio","step":"started","at":"2026-12-05T10:00:00Z"}
 > GET /run/audio/b1-phrasal-9.mp3
-> scrolls to web.radio.signal.noise
+> GET /run/audio/b1-irregular-5.mp3
+> GET /run/audio/b1-grammar-4.mp3
+> scrolls to web.radio.seek(count=3) Он забрал меня и
+> scrolls to web.radio.signal.someone
+- web.radio.needsSound
 - web.radio.intro
 - web.run.level
 - button "A1" [pressed=false]
@@ -825,48 +1051,75 @@ button "web.radio.start"
 - button "web.radio.start"
 + web.welcome.step(current=1, total=6)
 + switch "web.run.sound" [checked=true]
-+ web.radio.signal.noise
++ web.radio.seek(count=3)
++ ## Он забрал меня из аэропорта
++ web.radio.signal.someone
++ … took … taxi …
 + button "web.radio.lower"
 + slider "web.radio.knob" [valuenow=98]
 + button "web.radio.higher"
-+ ## web.radio.seek
-+ web.radio.seek.mute
++ button "web.radio.intercept" [disabled]
 focus web.radio.knob
 
-== finds the wave
+== finds a voice
+- web.radio.signal.someone
+- … took … taxi …
++ web.radio.signal.hold
++ … took … taxi … paid … card
+- slider "web.radio.knob" [valuenow=98]
++ slider "web.radio.knob" [valuenow=99]
+- button "web.radio.intercept" [disabled]
++ button "web.radio.intercept"
+
+== turns the knob to the bottom
+- web.radio.signal.hold
+- … took … taxi … paid … card
++ web.radio.signal.noise
+- slider "web.radio.knob" [valuenow=99]
++ slider "web.radio.knob" [valuenow=88]
+- button "web.radio.intercept"
++ button "web.radio.intercept" [disabled]
+
+== finds a voice
 - web.radio.signal.noise
 + web.radio.signal.hold
-- slider "web.radio.knob" [valuenow=98]
-+ slider "web.radio.knob" [valuenow=102.8]
++ he picked … the airport
+- slider "web.radio.knob" [valuenow=88]
++ slider "web.radio.knob" [valuenow=93.5]
+- button "web.radio.intercept" [disabled]
++ button "web.radio.intercept"
 
-== wait 700 ms
+== press web.radio.intercept
+> scrolls to web.radio.signal.caught
+- web.radio.seek(count=3)
+- ## Он забрал меня из аэропорта
 - web.radio.signal.hold
+- he picked … the airport
 - button "web.radio.lower"
-- slider "web.radio.knob" [valuenow=102.8]
+- slider "web.radio.knob" [valuenow=93.5]
 - button "web.radio.higher"
-- ## web.radio.seek
-- web.radio.seek.mute
+- button "web.radio.intercept"
 + web.radio.signal.caught
 + ## web.radio.ask.mute
 + alert ""
 + web.radio.noClip
 + Он забрал меня из аэропорта
-+ button "me"
-+ button "picked"
-+ button "the"
-+ button "he"
++ button "airport"
 + button "packed"
++ button "picked"
 + button "up"
++ button "the"
++ button "me"
++ button "he"
 + button "report"
 + button "at"
-+ button "airport"
 + button "web.rules.check" [disabled]
 + button "web.radio.show"
 focus web.radio.ask.mute
 "
 `;
 
-exports[`is played by the bar with the sound off, and by the translation when a recording does not come 1`] = `
+exports[`is played by reading with the sound off, and when a recording does not come 1`] = `
 "
 == open /learn/radio/
 > GET /settings
@@ -875,6 +1128,7 @@ exports[`is played by the bar with the sound off, and by the translation when a 
 button "web.beta.labelweb.beta.help"
 link "web.learn.hub.group.play" [/learn/games/]
 # web.learn.hub.radio.title
+web.radio.needsSound
 web.radio.intro
 web.run.level
 button "A1" [pressed=false]
@@ -889,7 +1143,9 @@ button "web.radio.start"
 
 == press web.radio.start
 > POST /practice/steps {"mode":"radio","step":"started","at":"2026-12-05T10:00:00Z"}
-> scrolls to web.radio.signal.noise
+> scrolls to web.radio.seek(count=3) Мир тесен: я тож
+> scrolls to web.radio.signal.close it's …
+- web.radio.needsSound
 - web.radio.intro
 - web.run.level
 - button "A1" [pressed=false]
@@ -903,40 +1159,67 @@ button "web.radio.start"
 - button "web.radio.start"
 + web.welcome.step(current=1, total=6)
 + switch "web.run.sound" [checked=false]
-+ web.radio.signal.noise
++ web.radio.seek(count=3)
++ ## Мир тесен: я тоже его знаю!
++ web.radio.signal.close
++ it's …
 + button "web.radio.lower"
 + slider "web.radio.knob" [valuenow=98]
 + button "web.radio.higher"
-+ ## web.radio.seek
-+ web.radio.seek.mute
++ button "web.radio.intercept" [disabled]
 focus web.radio.knob
 
-== finds the wave
+== finds a voice
+- web.radio.signal.close
+- it's …
++ web.radio.signal.hold
++ it's … you
+- slider "web.radio.knob" [valuenow=98]
++ slider "web.radio.knob" [valuenow=98.8]
+- button "web.radio.intercept" [disabled]
++ button "web.radio.intercept"
+
+== turns the knob to the bottom
+- web.radio.signal.hold
+- it's … you
++ web.radio.signal.noise
+- slider "web.radio.knob" [valuenow=98.8]
++ slider "web.radio.knob" [valuenow=88]
+- button "web.radio.intercept"
++ button "web.radio.intercept" [disabled]
+
+== finds a voice
 - web.radio.signal.noise
 + web.radio.signal.hold
-- slider "web.radio.knob" [valuenow=98]
-+ slider "web.radio.knob" [valuenow=90.3]
++ it's … small world … know …
+- slider "web.radio.knob" [valuenow=88]
++ slider "web.radio.knob" [valuenow=90]
+- button "web.radio.intercept" [disabled]
++ button "web.radio.intercept"
 
-== wait 700 ms
+== press web.radio.intercept
+> scrolls to web.radio.signal.caught
+- web.radio.seek(count=3)
+- ## Мир тесен: я тоже его знаю!
 - web.radio.signal.hold
+- it's … small world … know …
 - button "web.radio.lower"
-- slider "web.radio.knob" [valuenow=90.3]
+- slider "web.radio.knob" [valuenow=90]
 - button "web.radio.higher"
-- ## web.radio.seek
-- web.radio.seek.mute
+- button "web.radio.intercept"
 + web.radio.signal.caught
 + ## web.radio.ask.mute
 + Мир тесен: я тоже его знаю!
-+ button "smell"
 + button "world"
-+ button "too"
-+ button "small"
 + button "him"
-+ button "it's"
-+ button "know"
-+ button "now"
-+ button "a"
 + button "I"
++ button "it's"
++ button "small"
++ button "a"
++ button "know"
++ button "too"
++ button "is"
++ button "now"
 + button "web.rules.check" [disabled]
 + button "web.radio.show"
 focus web.radio.ask.mute
@@ -947,7 +1230,6 @@ focus web.radio.ask.mute
 - switch "web.run.sound" [checked=false]
 + switch "web.run.sound" [checked=true]
 - ## web.radio.ask.mute
-- Мир тесен: я тоже его знаю!
 + button "web.audio.listen"
 + button "web.radio.slow"
 + ## web.radio.ask
@@ -959,22 +1241,21 @@ focus web.radio.ask.mute
 - button "web.radio.slow"
 - ## web.radio.ask
 + ## web.radio.ask.mute
-+ Мир тесен: я тоже его знаю!
 
 == press web.radio.show
 - ## web.radio.ask.mute
 + web.radio.shown
 + ## It's a small world: I know him too!
-- button "smell"
 - button "world"
-- button "too"
-- button "small"
 - button "him"
-- button "it's"
-- button "know"
-- button "now"
-- button "a"
 - button "I"
+- button "it's"
+- button "small"
+- button "a"
+- button "know"
+- button "too"
+- button "is"
+- button "now"
 - button "web.rules.check" [disabled]
 - button "web.radio.show"
 + web.radio.words
@@ -990,6 +1271,7 @@ focus web.radio.ask.mute
 focus It's a small world: I know him too!
 
 == press web.radio.next
+> scrolls to web.radio.seek(count=3) Это слишком доро
 > scrolls to web.radio.signal.noise
 - web.welcome.step(current=1, total=6)
 + web.welcome.step(current=2, total=6)
@@ -1007,21 +1289,18 @@ focus It's a small world: I know him too!
 - button "web.translate.save: him" [pressed=false]
 - button "web.translate.save: too" [pressed=false]
 - button "web.radio.next"
++ web.radio.seek(count=3)
++ ## Это слишком дорого
 + web.radio.signal.noise
 + button "web.radio.lower"
-+ slider "web.radio.knob" [valuenow=90.5]
++ slider "web.radio.knob" [valuenow=90]
 + button "web.radio.higher"
-+ ## web.radio.seek
-+ web.radio.seek.mute
++ button "web.radio.intercept" [disabled]
 focus web.radio.knob
 
 == press web.run.sound
-> GET /run/audio/a2-confusing-2.mp3
-> plays /run/audio/a2-confusing-2.mp3
 - switch "web.run.sound" [checked=false]
 + switch "web.run.sound" [checked=true]
-- web.radio.seek.mute
-+ web.radio.seek.how
 
 == puts the page away and comes back
 "

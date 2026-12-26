@@ -868,8 +868,8 @@ async function lockWalk(page, shot) {
 }
 
 /**
- * "Radio intercept": the search, the voice near, a wrong answer, a right one with a word saved, the answer shown, a wave without sound, the end.
- * The knob is turned by the finger, by the arrow keys and by its buttons in turn: each of them alone must catch a wave.
+ * "Radio intercept": the search, a voice near, another voice taken for the wanted one, a wrong answer, a right one with a word saved, the answer shown, a wave without sound, the end.
+ * The knob is turned by the finger, by the arrow keys and by its buttons in turn: each of them alone must reach every voice.
  */
 async function radioWalk(page, shot) {
   const states = {};
@@ -881,7 +881,8 @@ async function radioWalk(page, shot) {
   const knob = page.locator(".game [role=slider]");
   const form = page.locator(".game form");
   const tiles = form.locator("[aria-labelledby=radio-task] button");
-  const waveCaught = () => form.waitFor({ timeout: 900 }).then(() => true, () => false);
+  const intercept = page.locator(".game .page-action .btn-primary");
+  const isTuned = async () => !(await form.count()) && (await intercept.isEnabled());
   const ways = {
     buttons: async (up) => page.locator(".radio .key").nth(up ? 1 : 0).click(),
     keys: async (up) => knob.press(up ? "ArrowUp" : "ArrowDown"),
@@ -898,16 +899,26 @@ async function radioWalk(page, shot) {
     },
   };
   const isNear = () => page.locator(".radio .level").evaluate((bar) => Number.parseFloat(bar.style.width));
+  let sawWrong = false;
+  /** From voice to voice, taking each for the wanted one, until it is. */
   const search = async (way, onNear) => {
     let up = true;
-    for (let turns = 0; turns < 200; turns++) {
-      const width = await isNear();
-      if (width >= 88 && (await waveCaught())) return;
-      if (width > 45 && onNear) {
+    for (let turns = 0; turns < 300; turns++) {
+      if ((await isNear()) > 45 && onNear) {
         await onNear();
         onNear = undefined;
       }
-      if (Number(await knob.getAttribute("aria-valuenow")) >= 107.9) up = false;
+      if (await isTuned()) {
+        await intercept.click();
+        if (await form.count()) return;
+        if (await intercept.isEnabled()) throw new Error("radio: the same wrong voice can be taken twice");
+        if (!(await knob.evaluate((dial) => dial === document.activeElement))) throw new Error("radio: the focus is lost after a wrong voice");
+        if (!sawWrong) await check("wrong-voice");
+        sawWrong = true;
+      }
+      const at = Number(await knob.getAttribute("aria-valuenow"));
+      if (at >= 107.9) up = false;
+      if (at <= 88.1) up = true;
       await ways[way](up);
     }
     throw new Error(`radio: ${way} never caught the wave`);
@@ -927,10 +938,10 @@ async function radioWalk(page, shot) {
   await page.locator("section > .card .btn-primary").click();
   await knob.waitFor();
   if (!(await knob.evaluate((dial) => dial === document.activeElement))) throw new Error("radio: the knob has no focus");
-  const inSight = await page.evaluate(() =>
-    [".radio .glass", ".radio .knob"].every((part) => {
+  const hidden = await page.evaluate(() =>
+    ["#radio-clue h2", ".radio .glass", ".radio .knob", ".game .page-action button"].filter((part) => {
       const box = document.querySelector(part).getBoundingClientRect();
-      return [box.top + 4, box.bottom - 4].every((y) => document.elementFromPoint(box.x + box.width / 2, y)?.closest(part));
+      return ![box.top + 4, box.bottom - 4].every((y) => document.elementFromPoint(box.x + box.width / 2, y)?.closest(part));
     }),
   );
   const isWider = await page.evaluate(() => {
@@ -938,7 +949,7 @@ async function radioWalk(page, shot) {
     return set.right > card.right || set.left < card.left;
   });
   if (isWider) throw new Error("radio: the receiver is wider than its card");
-  if (!inSight) throw new Error("radio: the dial or the knob is covered or off the screen");
+  if (hidden.length) throw new Error(`radio: covered or off the screen: ${hidden.join(", ")}`);
   await check("search");
   await search("finger", () => check("near"));
   await check("build");
@@ -2166,6 +2177,7 @@ async function stepsWalk(page, shot) {
   await sheet.locator(".page-action .btn-primary").click();
   await sheet.locator("#path-today").waitFor();
   if (!(await sheet.locator("#path-today").evaluate((heading) => heading === document.activeElement))) throw new Error("the plan did not take the focus");
+  if (await sheet.locator("[aria-haspopup=dialog], #plan-together, #plan-steps").count()) throw new Error("the plan in a sheet can open a sheet over it");
   await check("plan");
   await back(null, "the plan");
 

@@ -140,7 +140,7 @@ Behavioral invariants, not API surface — read source for signatures.
 - `paid-features.ts` holds the ids a plan sells. The browser reads it through `@polyglot/core/paid-features`, and
   `paid-features-browser-safe` keeps it free of imports. The web's buttons are in `web-design.md`, "Paid features".
 - **An open page follows a plan that changed elsewhere** (the bot, another tab, a late bank, an admin, the end of a
-  period). Every web answer to a signed-in learner carries `LEARNER_PLAN_HEADER`; `me-store` asks `/api/me` again when it
+  period). Every web answer to a signed-in learner carries `LEARNER_PLAN_HEADER`; `platform/server-plan.ts` has `/api/me` asked again when it
   differs from the plan it holds, and the plan page reloads when `me.plan` changes. Never keep a second copy of the plan.
 - Every daily limit is counted in the learner's calendar day (`learnerDay`, their timezone from the settings) and comes
   back whole at their midnight. Never count a sliding 24 hours: there is no moment to tell the learner. Someone who
@@ -326,11 +326,13 @@ Six folders, each knowing only what stands above it; `pnpm lint:deps` breaks the
   allowance used up; for English it is `joke` itself. A new meme needs its text in all ten files (a test asks for it). Which memes were seen is kept on the device (`client/meme-talk.ts`); those marked `famous` come first.
 - What is still being tried out is not shown until the server says who may open it; whoever had it on the last visit sees it at once
   (`apps/web/src/client/tried-out.ts`), or its tile would push the page down on every visit.
-- "Radio intercept" (for testers until it is opened in the admin panel) is a listening game: turn a knob until a voice comes through the noise,
-  then put its sentence together. It says the phrases of the run and plays the run's recordings (`public/run/audio`), a clip fetched only when its
-  wave comes, so listening costs nothing on any plan. In `apps/web/src`, `lib/radio/radio.ts` holds the rules (the dial, the tiles, the verdict),
+- "Radio intercept" is a listening game: among several voices in the noise find the one that says what the
+  learner was told in their own language, then put its sentence together. It says the phrases of the run and plays the run's recordings (`public/run/audio`), the clips of a wave fetched only when it
+  comes, so listening costs nothing on any plan. In `apps/web/src`, `lib/radio/radio.ts` holds the rules (the dial, who else is on the air, the tiles, the verdict),
   `lib/radio/sound-alikes.ts` the words an ear confuses, `client/radio-game.ts` the game and `platform/radio-sound.ts` the noise and the voice. Two tiles of every wave only sound like a word that was said; a word that
   sounds *the same* must never be one, and a test asks for two for every phrase the game may deal, so a new phrase may need a new group there.
+  The other voices share a word with the wanted one where they can, never its longest word, and never mean the same: one translation inside another
+  counts as the same, so two phrases of one level that mean the same need translations that show it.
   A single word is saved through `POST /api/games/radio/words`, only if it stands in that phrase, which is also its context.
 - The phrases of the run (the radio says them too) and the slope, and the books of "Crack the code" live in `packages/core/src/modules/game-phrases`, because both sides
   read them: the browser plays them (`@polyglot/core/run-phrases`, `/slope-pairs` and their `.json`, `/lock-books`), the server saves one by its id (`saveGamePhrase`), so nobody

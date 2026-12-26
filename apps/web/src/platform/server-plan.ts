@@ -3,7 +3,7 @@ import { LEARNER_PLAN_HEADER } from "@polyglot/core/web-release";
 type PlanListener = (plan: string) => void;
 let listener: PlanListener | null = null;
 
-/** `me-store` listens here: `api` cannot import it, as it asks through `api` itself. */
+/** The learner's account listens here: `api` cannot import it, as it asks through `api` itself. */
 export function onServerPlan(next: PlanListener): void {
   listener = next;
 }

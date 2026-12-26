@@ -1,10 +1,13 @@
 /**
  * Spec — "Wave" (what the screen shows is pinned in `test/screens/radio.test.ts`):
  *
- * 1. The sound is opened inside the tap. A knob swept past a wave catches nothing, a hand resting on it does.
- * 2. A phrase counts as known only at the first try and without the answer, and it is kept at once.
- * 3. A recording that did not come makes this wave a silent one; the next is tried with sound again.
- * 4. A hidden page is quiet, and everything ends with the screen.
+ * 1. The sound is opened inside the tap. A voice is caught by the learner's own word, never by the knob alone.
+ * 2. Another voice taken for the wanted one is marked, said to be the wrong one, and cannot be taken again; its phrase
+ *    is to be heard again.
+ * 3. The knob passing to another voice plays that one; between two voices there is only the noise.
+ * 4. A phrase counts as known only at the first try and without the answer, and it is kept at once.
+ * 5. A recording that did not come makes this wave a silent one; the next is tried with sound again.
+ * 6. A hidden page is quiet, and everything ends with the screen.
  */
 import type { RunPhrase } from "@polyglot/core/run-phrases";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -13,18 +16,20 @@ import type { Tile } from "../lib/radio/radio";
 import { createRadioGame } from "./radio-game";
 import { loadRadio } from "./radio-store";
 
-const PHRASES = ["bread", "milk", "rice", "soup", "fish", "salt", "corn", "meat"].map((word) => ({
+const PHRASES = ["bread", "milk", "rice", "soup", "fish", "salt", "corn", "meat", "eggs", "peas"].map((word) => ({
   id: word,
   level: "A1",
   topic: "sentence",
   parts: ["We eat ", [word, "sand"], " at home."],
-  hints: { ru: `${word} по-русски` },
+  hints: { en: `the ${word} one` },
 })) as unknown as readonly RunPhrase[];
 
 function visit(heard = async () => true) {
   const storage = keptIn(new Map());
   const sound = {
+    prepare: vi.fn(),
     seek: vi.fn(heard),
+    lock: vi.fn(),
     say: vi.fn(heard),
     saySlowly: vi.fn(heard),
     near: vi.fn(),
@@ -60,9 +65,15 @@ const waveOf = (game: Game) => {
   if (!wave) throw new Error("nothing is on the air");
   return wave;
 };
-async function catchWave(game: Game) {
+function catchWave(game: Game) {
   game.tune(waveOf(game).at);
-  await vi.advanceTimersByTimeAsync(1000);
+  game.intercept();
+}
+function lureOf(game: Game) {
+  const { phrase, voices } = waveOf(game);
+  const lure = voices.find((voice) => voice.phrase !== phrase);
+  if (!lure) throw new Error("the wanted voice is alone on the air");
+  return lure;
 }
 function rightTiles(game: Game): Tile[] {
   const { tiles, words } = waveOf(game);
@@ -80,32 +91,68 @@ beforeEach(() => void vi.useFakeTimers());
 afterEach(() => void vi.useRealTimers());
 
 describe("a game of waves", () => {
-  it("opens the sound inside the tap and catches only where the hand rests", async () => {
-    const { game, open } = visit();
+  it("opens the sound inside the tap and catches a voice only when told to", async () => {
+    const { game, open, sound } = visit();
     const begun = game.begin();
     expect(open).toHaveBeenCalledOnce();
     await begun;
-    const { at } = waveOf(game);
+    const { at, voices } = waveOf(game);
+    expect(sound.prepare).toHaveBeenCalledWith(voices.map(({ phrase }) => phrase.id));
     game.tune(at);
-    await vi.advanceTimersByTimeAsync(300);
-    game.tune(at + 10);
     await vi.advanceTimersByTimeAsync(2000);
     expect(game.get().stage).toBe("seek");
-    await catchWave(game);
+    game.tune(at + 0.2);
+    game.intercept();
     expect(game.get()).toMatchObject({ stage: "build", at });
+    expect(sound.lock).toHaveBeenCalledOnce();
+  });
+
+  it("marks a voice taken for the wanted one, and has its phrase heard again", async () => {
+    const { game, sound, storage } = visit();
+    await game.begin();
+    const { at, phrase } = lureOf(game);
+    game.tune(at);
+    expect(game.canIntercept()).toBe(true);
+    game.intercept();
+    expect(game.get().stage).toBe("seek");
+    expect(sound.lock).not.toHaveBeenCalled();
+    expect(game.canIntercept()).toBe(false);
+    expect(game.status()).toContain("wrong");
+    expect(game.readout()?.text).toBe(phrase.hints.en);
+    expect(game.spots()).toEqual([{ at, wrong: true }]);
+    expect(loadRadio(storage).known[phrase.id]?.good).toBe(0);
+    expect(game.missed().map(({ id }) => id)).toEqual([phrase.id]);
+    catchWave(game);
+    expect(game.get().stage).toBe("build");
+  });
+
+  it("plays the voice the knob came to, and only the noise between two", async () => {
+    const { game, sound } = visit();
+    await game.begin();
+    const [first, second] = waveOf(game).voices;
+    if (!first || !second) throw new Error("too few voices");
+    game.tune(first.at);
+    expect(sound.seek).toHaveBeenLastCalledWith(first.phrase.id);
+    const asked = sound.seek.mock.calls.length;
+    game.tune(first.at + 0.1);
+    expect(sound.seek).toHaveBeenCalledTimes(asked);
+    game.tune(first.at + 2);
+    expect(sound.seek).toHaveBeenLastCalledWith(undefined);
+    game.tune(second.at);
+    expect(sound.seek).toHaveBeenLastCalledWith(second.phrase.id);
   });
 
   it("knows a phrase only at the first try and without the answer, and keeps it at once", async () => {
     const { game, storage } = visit();
     await game.begin();
-    await catchWave(game);
+    catchWave(game);
     const first = waveOf(game).phrase.id;
     game.place(rightTiles(game));
     game.check();
     expect(game.get().stage).toBe("caught");
     expect(loadRadio(storage).known[first]?.good).toBe(1);
     game.next();
-    await catchWave(game);
+    catchWave(game);
     const second = waveOf(game).phrase.id;
     game.place(rightTiles(game).slice(0, 1));
     game.check();
@@ -114,7 +161,7 @@ describe("a game of waves", () => {
     game.check();
     expect(loadRadio(storage).known[second]?.good).toBe(0);
     game.next();
-    await catchWave(game);
+    catchWave(game);
     const third = waveOf(game).phrase.id;
     game.giveUp();
     expect(game.get().shown).toBe(true);
@@ -130,7 +177,7 @@ describe("a game of waves", () => {
     await vi.advanceTimersByTimeAsync(0);
     expect(game.mute()).toBe(true);
     expect(sound.hush).toHaveBeenCalled();
-    await catchWave(game);
+    catchWave(game);
     game.giveUp();
     comes = true;
     game.next();
