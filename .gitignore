@@ -22,3 +22,5 @@ coverage
 .visual-audit/
 voice-benchmark-out/
 
+
+__pycache__/
